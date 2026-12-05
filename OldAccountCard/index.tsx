@@ -9,7 +9,7 @@
 import { disableStyle, enableStyle } from "@api/Styles";
 import { fetchUserProfile } from "@utils/discord";
 import definePlugin from "@utils/types";
-import { Alerts, AuthenticationStore, ContextMenuApi, createRoot, FluxDispatcher, Menu, NavigationRouter, React, RestAPI, showToast, UserProfileStore, UserStore, useStateFromStores } from "@webpack/common";
+import { Alerts, AuthenticationStore, ContextMenuApi, createRoot, FluxDispatcher, GuildRoleStore, Menu, NavigationRouter, React, RestAPI, SelectedGuildStore, showToast, UserProfileStore, UserStore, useStateFromStores } from "@webpack/common";
 
 import style from "./style.css?managed";
 
@@ -445,6 +445,28 @@ function syncSearch() {
     }
 }
 
+// Permissions "Add: Role/Member" list: Discord no longer colors the role names, old Discord did
+function colorOverwriteRoles() {
+    const names = document.querySelectorAll<HTMLElement>(".createOverwritePopout_4T6RB7 .roleName_4T6RB7");
+    if (!names.length) return;
+    const guildId = SelectedGuildStore.getGuildId();
+    if (!guildId) return;
+    const roles = Object.values(GuildRoleStore.getRolesSnapshot(guildId) ?? {});
+    for (const el of names) {
+        const name = el.textContent ?? "";
+        if (el.dataset.odName === name) continue;
+        el.dataset.odName = name;
+        const color = roles.find(r => r.name === name)?.colorString;
+        if (color) {
+            el.style.setProperty("color", color, "important");
+            el.dataset.odColor = "1";
+        } else {
+            el.style.removeProperty("color");
+            delete el.dataset.odColor;
+        }
+    }
+}
+
 const roots = new Map<HTMLElement, ReturnType<typeof createRoot>>();
 let observer: MutationObserver | null = null;
 
@@ -488,6 +510,7 @@ export default definePlugin({
                 if (document.querySelector(ANCHOR)) mount();
                 syncDiscover();
                 syncSearch();
+                colorOverwriteRoles();
             });
         });
         observer.observe(document.body, { childList: true, subtree: true });

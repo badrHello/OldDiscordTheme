@@ -567,11 +567,13 @@ html { --my-colors: #e9a9d5, #a9ddf0, #b9a7ee, #b9eacb; --my-font: Journal; --my
 }
 .theme-dark .contentRegionScroller_jnk11m, .theme-dark.contentRegion_jnk11m .contentRegionScroller_jnk11m { background: #36393f; }
 [aria-labelledby="channel-settings-overview-heading"] {
-  & #channel-settings-overview-heading { font-size: 16px; line-height: 20px; font-weight: 700; text-transform: uppercase; color: #fff; }
+  & #channel-settings-overview-heading { font-size: 16px; line-height: 20px; font-weight: 600; text-transform: uppercase; color: #fff; }
+  /* old spacing: 20px between the title and the boxes, and between the boxes */
+  & .stack_TWWX0S[style*="--space-24"] { gap: 20px !important; }
   & .container_VhFsFg[data-layout="vertical"] > .labelContainer_VhFsFg > .label_VhFsFg {
     font-size: 12px;
     line-height: 16px;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
     color: #8e9297 !important;
   }
@@ -585,10 +587,11 @@ html { --my-colors: #e9a9d5, #a9ddf0, #b9a7ee, #b9eacb; --my-font: Journal; --my
   }
   & :is(.wrapper_UcGqzv, .topicContainer_ETPWMZ):hover { border-color: #040405 !important; }
   & :is(.wrapper_UcGqzv, .topicContainer_ETPWMZ):focus-within { border-color: #00aff4 !important; }
-  & .input_0PLWhS { color: #dcddde; }
+  & .input_0PLWhS { color: #dcddde; padding-inline-start: 10px; }
   /* No emoji button or text tools; the box is smaller */
   & .wrapper_UcGqzv > .icon_0PLWhS, & #slate-toolbar { display: none; }
-  & .topicContainer_ETPWMZ { height: 86px; min-height: 0; overflow: hidden; }
+  & .topicContainer_ETPWMZ { height: 85px; min-height: 0; overflow: hidden; }
+  & .topic_ETPWMZ :is(.placeholder_SHcSVi, .editor_SHcSVi) { padding-top: 10px !important; padding-bottom: 10px !important; line-height: 20px; }
   & .topic_ETPWMZ { height: 100%; min-height: 0; max-height: none; border: 0; border-radius: 3px; background: none; scrollbar-width: none; }
   & .topic_ETPWMZ .textArea_2x8-Qn { padding-inline-start: 0; margin-inline-start: -6px; }
   & .topicCharacterCount_ETPWMZ { right: 12px; bottom: 4px; }
@@ -1397,3 +1400,262 @@ html:is(.platform-win, .platform-osx, .platform-linux) .bar_3zSH5d {
   color: #fff !important;
 }
 /* ===== END TOP OF THE WINDOW ===== */
+
+/* ===== Permissions: "Add: Role/Member" popout, old look ===== */
+.createOverwritePopout_4T6RB7 {
+  width: 250px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #2f3136;
+  box-shadow: 0 0 0 1px rgb(32 34 37 / 60%), 0 2px 10px 0 rgb(0 0 0 / 20%);
+  /* Dark top bar: "ADD:" and the text box on one line */
+  & .searchBar_4T6RB7 {
+    display: flex;
+    align-items: center;
+    height: 54px;
+    box-sizing: border-box;
+    padding: 0 20px;
+    background: #202225;
+  }
+  & .searchBar_4T6RB7 .container_VhFsFg { display: flex; align-items: center; gap: 5px; width: 100%; }
+  & .searchBar_4T6RB7 .labelContainer_VhFsFg { flex: none; margin: 0; }
+  & .searchBar_4T6RB7 label {
+    font-size: 14px;
+    line-height: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #b9bbbe;
+  }
+  & .searchBar_4T6RB7 .control_VhFsFg { flex: 1; min-width: 0; }
+  & .searchBar_4T6RB7 .wrapper_UcGqzv {
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0;
+    background: none !important;
+    box-shadow: none !important;
+    outline: none !important; /* no blue focus frame */
+  }
+  & .searchBar_4T6RB7 input {
+    height: 21px;
+    padding: 0 !important;
+    font-size: 16px;
+    font-weight: 500;
+    color: #f6f6f7;
+  }
+  & .searchBar_4T6RB7 input::placeholder { color: #72767d; }
+  /* List: ROLES / MEMBERS headings and 54px rows */
+  & .listBox_b5PEJH { padding: 8px 0; background: #2f3136; }
+  & .listBoxSectionHeader_b5PEJH {
+    height: 44px;
+    padding: 0 20px;
+    font-size: 11px;
+    line-height: 44px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #72767d;
+    & * { font: inherit; text-transform: inherit; color: inherit; }
+  }
+  & .listBoxItem_b5PEJH {
+    min-height: 54px;
+    margin: 0 10px 0 8px;
+    border-radius: 4px;
+    background: none;
+    color: #b9bbbe;
+  }
+  & .listBoxItem_b5PEJH:is(:hover, :focus, [data-focus-visible="true"]) { background: rgb(79 84 92 / 32%) !important; color: #fff; }
+  & .listBoxItemContent_b5PEJH { min-height: 54px; padding: 12px; }
+  & .userRowAvatar_4T6RB7 { width: 30px !important; height: 30px !important; margin-inline-end: 8px; }
+  & .userRowAvatar_4T6RB7 svg, & .userRowAvatar_4T6RB7 img { width: 30px !important; height: 30px !important; }
+  & .userRowText_4T6RB7 { font-size: 16px; line-height: 16px; font-weight: 500; }
+  & .userRowText_4T6RB7 .defaultColor_MMUIw6 { color: inherit; }
+  & .roleRow_4T6RB7 { padding: 0; font-size: 16px; font-weight: 500; }
+  & .selectedIcon_b5PEJH { display: none; }
+}
+/* ===== END Permissions popout ===== */
+
+/* ===== Channel settings: Sync box, role list, Invites and Integrations, old look ===== */
+/* "Permissions (not) synced" box: dark box, 14px text, full-width blue "Sync Now" under the text */
+#permissions-tab > .card_Q6iJsn {
+  padding: 10px !important;
+  border: 1px solid #202225 !important;
+  border-radius: 5px !important;
+  background: rgb(32 34 37 / 60%) !important;
+  & > .flex_hkRWAH { flex-wrap: wrap !important; align-items: flex-start !important; gap: 0 5px !important; }
+  & .label_Q6iJsn { flex: 1 1 0 !important; min-width: 0; margin: 0 !important; }
+  & .label_Q6iJsn > div { font-size: 14px !important; line-height: 18px !important; font-weight: 400; color: #dcddde !important; }
+  & svg { flex: none; width: 18px; height: 18px; margin: 0 !important; }
+  & button {
+    flex: 1 1 100% !important;
+    width: 100%;
+    height: 32px;
+    min-height: 32px;
+    margin: 8px 0 0 !important;
+    border: 0 !important;
+    border-radius: 3px !important;
+    background: #7289da !important;
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: 500;
+    & * { color: #fff !important; font-size: 14px !important; font-weight: 500 !important; }
+    &:hover { background: #677bc4 !important; }
+  }
+}
+
+/* "Add: Role/Member": ROLES and MEMBERS headings, no "Role" tag on the right */
+.createOverwritePopout_4T6RB7 {
+  & .roleRow_4T6RB7 > :not(.roleName_4T6RB7) { display: none; }
+  & .roleName_4T6RB7 { font-size: 16px; line-height: 20px; font-weight: 500; color: #b9bbbe !important; }
+  & .listBoxItem_b5PEJH:is(:hover, :focus, [data-focus-visible="true"]) .roleName_4T6RB7:not([data-od-color]) { color: #fff !important; }
+  & .listBoxItem_b5PEJH { position: relative; }
+  & .listBoxItem_b5PEJH:nth-child(1 of .listBoxItem_b5PEJH:has(.roleRow_4T6RB7)),
+  & .listBoxItem_b5PEJH:nth-child(1 of .listBoxItem_b5PEJH:has(.userRowAvatar_4T6RB7)) { margin-top: 44px; }
+  & .listBoxItem_b5PEJH:nth-child(1 of .listBoxItem_b5PEJH:has(.roleRow_4T6RB7))::before,
+  & .listBoxItem_b5PEJH:nth-child(1 of .listBoxItem_b5PEJH:has(.userRowAvatar_4T6RB7))::before {
+    content: "Roles";
+    position: absolute;
+    left: 4px;
+    top: -44px;
+    height: 44px;
+    font-size: 11px;
+    line-height: 44px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #72767d;
+    pointer-events: none;
+    background: none;
+  }
+  & .listBoxItem_b5PEJH:nth-child(1 of .listBoxItem_b5PEJH:has(.userRowAvatar_4T6RB7))::before { content: "Members"; }
+  & .listBoxItem_b5PEJH:nth-child(1 of .listBoxItem_b5PEJH:has(.roleRow_4T6RB7)):is(:hover, :focus, [data-focus-visible="true"])::before,
+  & .listBoxItem_b5PEJH:nth-child(1 of .listBoxItem_b5PEJH:has(.userRowAvatar_4T6RB7)):is(:hover, :focus, [data-focus-visible="true"])::before { background: none; }
+}
+
+/* Invites page */
+.header_k0kUi1 {
+  padding-bottom: 20px !important;
+  & h2 { font-size: 16px !important; line-height: 20px !important; font-weight: 600 !important; text-transform: uppercase; color: #fff !important; }
+}
+.actions_k0kUi1 {
+  & > .body-sm\/normal_RAOoio { font-size: 14px; line-height: 20px; color: #b9bbbe !important; }
+  & .headerDivider_k0kUi1 { margin: 20px 0 19px; border-top: 1px solid rgb(79 84 92 / 48%); background: none; }
+  & button { height: 32px; min-height: 32px; border: 0 !important; border-radius: 3px !important; background: #f04747 !important;
+    & * { font-size: 14px !important; font-weight: 500 !important; }
+    &:hover { background: #d84040 !important; } }
+  /* No invites yet: the old paper plane picture and text */
+  &:last-child::after {
+    content: "No invites yet";
+    display: block;
+    margin: 20px auto 0;
+    padding-top: 170px;
+    width: 440px;
+    max-width: 100%;
+    background: url("https://discord.com/assets/712a0fd4d14a1caadd31cb0745e91238.svg") center top / 256px 130px no-repeat;
+    text-align: center;
+    font-size: 17px;
+    line-height: 22px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #72767d;
+  }
+}
+.content_tqapBM:has(> .actions_k0kUi1:last-child)::after {
+  content: "Feeling aimless? Like a paper plane drifting through the skies? Get some friends in here by creating an invite link!";
+  display: block;
+  width: 440px;
+  max-width: 100%;
+  margin: 8px auto 0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 20px;
+  color: #72767d;
+}
+
+/* Integrations page */
+.contentColumn_jnk11m:has(> .card_ZjaEbs) {
+  & > .flex_hkRWAH:first-child h2 { font-size: 16px !important; line-height: 20px !important; font-weight: 600 !important; text-transform: uppercase; color: #fff !important; }
+  & > .defaultColor_MMUIw6 { font-size: 14px; line-height: 20px; color: #b9bbbe !important; }
+  & > .divider_ZaYWLb { margin: 32px 0; border-top: 1px solid rgb(79 84 92 / 48%); background: none; }
+  & > .card_ZjaEbs {
+    padding: 20px 16px !important;
+    border: 1px solid #292b2f !important;
+    border-radius: 5px !important;
+    background: rgb(32 34 37 / 30%) !important;
+    & .iconWrapper__wphjE { background: #18191c !important; }
+    & .icon__wphjE { color: #b9bbbe !important; }
+    & h2 { font-size: 16px !important; line-height: 20px; font-weight: 500 !important; color: #fff !important; }
+    & .detailsWrapper__wphjE * { font-size: 12px; color: #b9bbbe !important; }
+    & button { height: 32px; min-height: 32px; border: 0 !important; border-radius: 3px !important; background: #7289da !important;
+      & * { font-size: 14px !important; font-weight: 500 !important; }
+      &:hover { background: #677bc4 !important; } }
+  }
+  /* the old picture at the bottom of the page */
+  position: relative;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding-bottom: 228px !important;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 188px;
+    background: url("https://discord.com/assets/36d0e0bb009fa362c2533003c0af67b5.svg") center bottom / contain no-repeat;
+    pointer-events: none;
+  }
+}
+/* ===== END Channel settings ===== */
+
+/* ===== Permissions page: exact old sizes (measured on old Discord) ===== */
+/* Left column: the Roles/Members list starts right under the synced box (8px), not under the Private switch */
+#permissions-tab {
+  & > .settingCard_1X7XDm { grid-area: 1 / 2 / 3 / 3 !important; }
+  & .sidebarScrollable_EDKX0U { grid-area: 2 / 1 / 4 / 2 !important; margin-top: -6px; }
+  & .content_EDKX0U { grid-area: 3 / 2 !important; }
+  /* synced box text: light 14px like before */
+  & > .card_Q6iJsn .label_Q6iJsn > div { font-weight: 300 !important; }
+  & > .card_Q6iJsn strong { font-weight: 600 !important; color: #dcddde !important; }
+  /* @everyone and the roles: 32px rows, 6px 10px, medium text, soft grey when open */
+  & .side_6zZYhF > .role_qs3nO2 { padding: 6px 10px !important; font-size: 16px; line-height: 20px; font-weight: 500 !important; }
+  & .side_6zZYhF > .role_qs3nO2 * { font-weight: 500 !important; }
+  & .side_6zZYhF > .role_qs3nO2:hover { background: rgb(79 84 92 / 16%) !important; }
+  & .side_6zZYhF > .role_qs3nO2.selected_6zZYhF { background: rgb(79 84 92 / 32%) !important; color: #fff !important; }
+}
+
+/* "Add: Role/Member" popout: Discord's own style loads after the theme, so these need to win */
+.createOverwritePopout_4T6RB7 {
+  border-radius: 5px !important;
+  background: #2f3136 !important;
+  & .searchBar_4T6RB7 label { color: #b9bbbe !important; }
+  & .listBox_b5PEJH { max-height: 280px !important; }
+  /* role rows: 40px, text 20px from the left, like before */
+  & .listBoxItem_b5PEJH:has(.roleRow_4T6RB7) { min-height: 40px !important; }
+  & .roleRow_4T6RB7 { min-height: 40px !important; padding: 12px !important; }
+  & .roleName_4T6RB7 { line-height: 16px !important; }
+  /* member rows: 54px, picture then the name 8px after it */
+  & .inline_4T6RB7 { gap: 0 !important; }
+  & .userRowText_4T6RB7 { color: #b9bbbe; }
+  & .listBoxItem_b5PEJH:is(:hover, :focus, [data-focus-visible="true"]) .userRowText_4T6RB7 { color: #fff; }
+}
+/* ===== END Permissions exact sizes ===== */
+
+/* ===== Settings side menu header "# GENERAL EVERYDAY": tight like old Discord, no trash icon ===== */
+.side_6zZYhF > .header_6zZYhF:has(.header_EMttMj) { padding: 0 10px 6px !important; }
+.header_EMttMj {
+  display: block !important;
+  gap: 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  color: #8e9297 !important;
+  & .channelIcon_EMttMj { display: inline-block !important; width: 11px !important; height: 11px !important; margin: 2px 2px 0 0 !important; vertical-align: top; color: #8e9297; }
+  & > span { display: inline !important; font-size: 12px !important; line-height: 16px !important; font-weight: 700 !important; color: #8e9297 !important; -webkit-line-clamp: unset; }
+  & > .category_EMttMj { margin-left: 4px !important; font-size: 10px !important; font-weight: 600 !important; }
+}
+/* "Delete Channel" without the new trash icon */
+.side_6zZYhF .tabBarItemContainer_QdesSd svg { display: none !important; }
