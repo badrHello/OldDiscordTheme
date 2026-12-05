@@ -1,5 +1,7 @@
 # OldDiscord 2021
 
+**English** | [العربية](Languages/README.ar.md)
+
 A [Vencord](https://vencord.dev) theme that makes the new Discord look like Discord in 2021.
 
 > **Important:** this project has **two parts: the theme and the OldAccountCard plugin. You need both.** Without the plugin, parts of the theme will not work (for example the My Account card will look empty and the old badges, picture and avatar menu will be missing).
@@ -13,6 +15,8 @@ A [Vencord](https://vencord.dev) theme that makes the new Discord look like Disc
 - Discover page: old picture, search box inside it, categories in the left menu with icons, small cards
 - Old search results page ("N communities for ...", category chips, server list) — from the plugin
 - Top of the window: no new title bar in the browser (thin old bar in the desktop app), Inbox and Help in the channel header, the old Home logo always (light and dark)
+- Channel settings: old Overview, Permissions (synced box, Sync Now, Roles/Members, the "ADD: Role/Member" box with ROLES and MEMBERS), Invites (old "No invites yet" picture) and Integrations (old picture at the bottom)
+- Avatar crop window: the old "EDIT MEDIA" window (no rotate or Reset buttons)
 
 Nothing is deleted from Discord: new features stay, they are just restyled.
 
@@ -35,6 +39,7 @@ Install **both** steps below: first the theme, then the plugin.
 1. Download [`OldDiscord2021.theme.css`](OldDiscord2021.theme.css) (click the file, then the download button).
 2. In Discord open **User Settings → Vencord → Themes**.
 3. Click **Open Themes Folder** and put the file there.
+   - Browser version: click **Upload Theme** and choose the file.
 4. Go back to **Themes**, click **Load missing Themes** (or restart Discord), and turn **OldDiscord 2021** on.
 
 ### Option B: online theme link
@@ -54,7 +59,10 @@ Open **Vencord → Themes → Edit QuickCSS**, paste the whole content of `OldDi
 
 ## 2. Install the plugin (required)
 
-The theme needs the plugin **OldAccountCard** to work fully. It adds the old header at the top of **Settings → My Account**: your picture (click it to change it), your name, your old-style badges (HypeSquad, Early Supporter, Nitro, Boost...) with a black tooltip, and a **⋯** menu with **Change Avatar / Delete Avatar**. It also keeps the Discover categories in the left menu on the search page and shows the old Discover search results page.
+The theme needs the plugin **OldAccountCard** to work fully. It adds the old header at the top of **Settings → My Account**: your picture (click it to change it), your name, your old-style badges (HypeSquad, Early Supporter, Nitro, Boost...) with a black tooltip, and a **⋯** menu with **Change Avatar / Delete Avatar**. It also:
+- opens the old **EDIT MEDIA** window when you change your picture from that card, so you can move and zoom it before it is saved (GIFs are uploaded as they are, to keep the animation)
+- keeps the Discover categories in the left menu on the search page and shows the old Discover search results page
+- colors the role names in the **ADD: Role/Member** list in channel permissions, like before
 
 Vencord only loads extra plugins when you build it yourself, so this part needs a few commands (see Requirements above). The normal Vencord installer or the store extension **cannot** load this plugin.
 
@@ -78,7 +86,7 @@ Vencord only loads extra plugins when you build it yourself, so this part needs 
      pnpm inject
      ```
      Choose your Discord install when asked, then fully restart Discord.
-   - **Browser (Chrome / Edge):**
+   - **Browser (Chrome / Edge / Brave):**
      ```
      pnpm buildWeb
      ```
