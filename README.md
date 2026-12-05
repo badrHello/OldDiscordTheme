@@ -22,6 +22,16 @@ Nothing is deleted from Discord: new features stay, they are just restyled.
 
 ---
 
+## Screenshots
+
+| Server and channels | Discover |
+| --- | --- |
+| ![Server and channel list](images/server.jpg) | ![Discover page](images/discover.jpg) |
+| **Channel permissions** | **Channel overview** |
+| ![Permissions and the ADD: Role/Member box](images/permissions.jpg) | ![Channel overview](images/channel-overview.jpg) |
+
+---
+
 ## Requirements
 
 - Vencord built from source (needed for the plugin, see step 2)
