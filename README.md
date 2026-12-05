@@ -30,6 +30,10 @@ Nothing is deleted from Discord: new features stay, they are just restyled.
 | **Channel permissions** | **Channel overview** |
 | ![Permissions and the ADD: Role/Member box](images/permissions.jpg) | ![Channel overview](images/channel-overview.jpg) |
 
+**My Account card (from the OldAccountCard plugin)**
+
+![Old My Account card from the plugin](images/account-card.png)
+
 ---
 
 ## Requirements

@@ -32,6 +32,10 @@
 | **صلاحيات القناة** | **نظرة عامة على القناة** |
 | ![الصلاحيات ونافذة ADD: Role/Member](../images/permissions.jpg) | ![نظرة عامة على القناة](../images/channel-overview.jpg) |
 
+**بطاقة My Account (من بلوقن OldAccountCard)**
+
+![بطاقة My Account القديمة من البلوقن](../images/account-card.png)
+
 ---
 
 ## المتطلبات
