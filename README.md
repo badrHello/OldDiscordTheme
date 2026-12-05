@@ -36,7 +36,7 @@ Install **both** steps below: first the theme, then the plugin.
 ## 1. Install the theme
 
 ### Option A: theme file (recommended)
-1. Download [`OldDiscord2021.theme.css`](OldDiscord2021.theme.css) (click the file, then the download button).
+1. Download [`OldDiscordTheme.theme.css`](OldDiscordTheme.theme.css) (click the file, then the download button).
 2. In Discord open **User Settings → Vencord → Themes**.
 3. Click **Open Themes Folder** and put the file there.
    - Browser version: click **Upload Theme** and choose the file.
@@ -46,12 +46,12 @@ Install **both** steps below: first the theme, then the plugin.
 1. Open **User Settings → Vencord → Themes → Online Themes**.
 2. Paste this link and save:
    ```
-   https://raw.githubusercontent.com/badrHello/OldDiscordTheme/main/OldDiscord2021.theme.css
+   https://raw.githubusercontent.com/badrHello/OldDiscordTheme/main/OldDiscordTheme.theme.css
    ```
    The theme updates by itself when this repository changes.
 
 ### Option C: QuickCSS
-Open **Vencord → Themes → Edit QuickCSS**, paste the whole content of `OldDiscord2021.theme.css`, and save.
+Open **Vencord → Themes → Edit QuickCSS**, paste the whole content of `OldDiscordTheme.theme.css`, and save.
 
 > Tip: use **only one** of these options, not two at the same time.
 

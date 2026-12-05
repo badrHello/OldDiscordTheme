@@ -38,7 +38,7 @@
 ## 1. تثبيت الثيم
 
 ### الطريقة الأولى: ملف الثيم (الطريقة المفضّلة)
-1. حمّل الملف [`OldDiscord2021.theme.css`](../OldDiscord2021.theme.css) (اضغط على الملف، ثم على زر التحميل).
+1. حمّل الملف [`OldDiscordTheme.theme.css`](../OldDiscordTheme.theme.css) (اضغط على الملف، ثم على زر التحميل).
 2. في ديسكورد افتح **User Settings ← Vencord ← Themes**.
 3. اضغط **Open Themes Folder** وضع الملف داخل المجلد.
    - في نسخة المتصفح: اضغط **Upload Theme** واختر الملف.
@@ -48,12 +48,12 @@
 1. افتح **User Settings ← Vencord ← Themes ← Online Themes**.
 2. الصق هذا الرابط واحفظ:
    ```
-   https://raw.githubusercontent.com/badrHello/OldDiscordTheme/main/OldDiscord2021.theme.css
+   https://raw.githubusercontent.com/badrHello/OldDiscordTheme/main/OldDiscordTheme.theme.css
    ```
    يتحدّث الثيم تلقائيًا كلما تغيّر شيء في هذا المستودع.
 
 ### الطريقة الثالثة: QuickCSS
-افتح **Vencord ← Themes ← Edit QuickCSS**، والصق محتوى الملف `OldDiscord2021.theme.css` كاملًا، ثم احفظ.
+افتح **Vencord ← Themes ← Edit QuickCSS**، والصق محتوى الملف `OldDiscordTheme.theme.css` كاملًا، ثم احفظ.
 
 > نصيحة: استخدم **طريقة واحدة فقط**، ولا تستخدم طريقتين في الوقت نفسه.
 
