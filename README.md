@@ -17,7 +17,7 @@ A [Vencord](https://vencord.dev) theme that makes the new Discord look like Disc
 - Top of the window: no new title bar in the browser (thin old bar in the desktop app), Inbox and Help in the channel header, the old Home logo always (light and dark)
 - Channel settings: old Overview, Permissions (synced box, Sync Now, Roles/Members, the "ADD: Role/Member" box with ROLES and MEMBERS), Invites (old "No invites yet" picture) and Integrations (old picture at the bottom)
 - Avatar crop window: the old "EDIT MEDIA" window (no rotate or Reset buttons)
-- Friends page: old header and tabs, green Add Friend, the old Add Friend box and Wumpus picture, old Online / All / Pending / Blocked lists
+- Friends page: old header and tabs (all the same size), old red number on Pending, green Add Friend, the old Add Friend box (the request note gets the same old box), old small search box, old Online / All / Pending / Blocked lists, and the old Wumpus pictures when a list is empty. "Other Places to Make Friends" is hidden
 - Old "New Group DM" icon, and the old small "SELECT FRIENDS" box under it
 - Quick switcher (Ctrl+K): the old window with the big grey search field, the white arrows and "Search for servers, channels or DMs"
 
@@ -66,6 +66,7 @@ The theme needs the plugin **OldAccountCard** to work fully. It adds the old hea
 - opens the old **EDIT MEDIA** window when you change your picture from that card, so you can move and zoom it before it is saved (GIFs are uploaded as they are, to keep the animation)
 - keeps the Discover categories in the left menu on the search page and shows the old Discover search results page
 - colors the role names in the **ADD: Role/Member** list in channel permissions, like before
+- brings back the Online, All and Pending tabs on the Friends page when Discord hides them (when you have no friends yet), each with its old Wumpus picture. They go away by themselves once Discord shows its own tabs
 
 Vencord only loads extra plugins when you build it yourself, so this part needs a few commands (see Requirements above). The normal Vencord installer or the store extension **cannot** load this plugin.
 

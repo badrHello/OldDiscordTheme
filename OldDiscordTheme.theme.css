@@ -2096,3 +2096,184 @@ body:has(.searchBar_Xe75gx) .scrim_od1dl1 { background: transparent !important; 
   }
 }
 /* ===== END New Group DM ===== */
+
+/* ===== Friends search box + Add Friend boxes, old look (second pass) ===== */
+/* search above the friends list: small dark box, magnifier on the right */
+.peopleColumn_zrUwGA > .searchBar_wVFOQW {
+  margin: 16px 20px 8px 30px !important;
+  & .wrapper_UcGqzv {
+    flex-direction: row-reverse !important;
+    box-sizing: border-box;
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 1px !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    background: #202225 !important;
+    box-shadow: none !important;
+  }
+  & .wrapper_UcGqzv:focus-within { box-shadow: none !important; outline: none !important; }
+  & .icon_0PLWhS { width: 28px !important; height: 28px !important; margin: 0 !important; }
+  & .icon_0PLWhS svg { width: 18px !important; height: 18px !important; }
+  & .icon_0PLWhS svg path { fill: #72767d !important; }
+  & input {
+    height: 28px !important;
+    padding: 0 8px !important;
+    font-size: 16px !important;
+    line-height: 32px !important;
+    font-weight: 500 !important;
+    color: #dcddde !important;
+    &::placeholder { color: #72767d !important; }
+  }
+}
+
+/* Add Friend: the username row is the old box; the request note under it gets the same box */
+.header_zRLjtn {
+  & .addFriendInputWrapper_jF-DiS {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  & .addFriendInputWrapper_jF-DiS:focus-within { border-color: transparent !important; }
+  & [class*="ring_jF-DiS"] { display: none !important; }
+  & .addFriendUsernameRow_jF-DiS,
+  & .friendNoteTextContainer_jF-DiS {
+    box-sizing: border-box;
+    border: 1px solid rgb(0 0 0 / 30%) !important;
+    border-radius: 8px !important;
+    background: rgb(0 0 0 / 10%) !important;
+    &:focus-within { border-color: #00b0f4 !important; }
+  }
+  & .addFriendUsernameRow_jF-DiS { padding: 0 12px 0 16px !important; min-height: 52px; }
+  & .friendNoteTextContainer_jF-DiS {
+    position: relative;
+    margin-top: 8px !important;
+    padding: 0 60px 0 16px !important;
+  }
+  & .friendNoteTextArea_jF-DiS {
+    display: block;
+    box-sizing: border-box;
+    field-sizing: content;
+    height: auto !important;
+    min-height: 52px !important;
+    max-height: 120px;
+    overflow: auto;
+    padding: 16px 0 !important;
+    font-size: 16px !important;
+    line-height: 20px !important;
+    font-weight: 500 !important;
+    letter-spacing: .04em;
+    color: #dcddde !important;
+    &::placeholder { color: #72767d !important; }
+  }
+  & .characterCount_jF-DiS { position: absolute !important; right: 16px; bottom: 17px; left: auto; width: auto; margin: 0 !important; }
+  & .marginTop8_cWXVcV { margin-top: 8px !important; }
+}
+/* ===== END Friends search box + Add Friend boxes ===== */
+
+/* ===== Friends: old empty pictures (Online, All, Pending, Blocked) + no "Other Places" ===== */
+/* Add Friend: hide "Other Places to Make Friends" (the old Wumpus picture stays under the box) */
+#add_friend-tab > :is(.header_OlkxSE, .grid_OlkxSE) { display: none !important; }
+
+/* only when the list is really empty (not "No one with that name could be found" while searching) */
+.tabBody_zrUwGA:not(:has(.searchBar_wVFOQW input:not(:placeholder-shown))) .friendsEmpty_Bb-Yop {
+  & .wrapper_PDJTSB { max-width: 440px; }
+  /* picture: hide the new one, show the old one */
+  & .wrapper_PDJTSB > :not(:has(.text_PDJTSB, .title_PDJTSB, button)) {
+    flex: none !important;
+    margin-bottom: 40px;
+    background: var(--od-empty-img) center / contain no-repeat;
+    width: var(--od-empty-w);
+    height: var(--od-empty-h);
+    & > * { display: none !important; }
+  }
+  /* old text: 16px grey */
+  & .text_PDJTSB {
+    margin-top: 8px !important;
+    font-size: 0 !important;
+    line-height: 20px !important;
+    &::after { content: var(--od-empty-text); font-size: 16px; color: #72767d; }
+  }
+  /* All: old blue "Add Friend" button */
+  & .button_Bb-Yop, & .wrapper_PDJTSB button {
+    height: 38px !important;
+    min-height: 38px !important;
+    margin-top: 20px !important;
+    padding: 2px 16px !important;
+    border: 0 !important;
+    border-radius: 3px !important;
+    background: #7289da !important;
+    color: #fff !important;
+    & * { font-size: 14px !important; font-weight: 500 !important; color: #fff !important; }
+    &:hover { background: #677bc4 !important; }
+  }
+}
+.tabBody_zrUwGA:has(#online-tab) {
+  --od-empty-img: url("https://discord.com/assets/a12ff54c4c5c03b41006fd96a4709c29.svg");
+  --od-empty-w: 421px; --od-empty-h: 218px;
+  --od-empty-text: "No one\2019s around to play with Wumpus.";
+}
+.tabBody_zrUwGA:has(#all-tab) {
+  --od-empty-img: url("https://discord.com/assets/b5eb2f7d6b3f8cc9b60be4a5dcf28015.svg");
+  --od-empty-w: 376px; --od-empty-h: 162px;
+  --od-empty-text: "Wumpus is waiting on friends. You don\2019t have to though!";
+}
+.tabBody_zrUwGA:has(#pending-tab) {
+  --od-empty-img: url("https://discord.com/assets/b669713872b43ca42333264abf9c858e.svg");
+  --od-empty-w: 415px; --od-empty-h: 200px;
+  --od-empty-text: "There are no pending friend requests. Here\2019s Wumpus for now.";
+}
+.tabBody_zrUwGA:has(#blocked-tab) {
+  --od-empty-img: url("https://discord.com/assets/8c998f8fb62016fcfb4901e424ff378b.svg");
+  --od-empty-w: 433px; --od-empty-h: 232px;
+  --od-empty-text: "You can\2019t unblock the Wumpus.";
+}
+/* ===== END Friends empty pictures ===== */
+
+/* ===== Friends tabs: old red number on "Pending" ===== */
+section.container_ybUK7Z .tabBar_zrUwGA .item_zrUwGA :is(.badge_zrUwGA, [class*="numberBadge"]):is(.badge_zrUwGA, [class*="numberBadge"]) {
+  box-sizing: border-box;
+  min-width: 16px !important;
+  height: 16px !important;
+  margin-inline-start: 4px !important;
+  padding: 0 4px !important;
+  border-radius: 8px !important;
+  background: #f04747 !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  text-align: center;
+}
+section.container_ybUK7Z .tabBar_zrUwGA .item_zrUwGA :is(.badge_zrUwGA, [class*="numberBadge"]) * {
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+}
+/* ===== END Friends tabs number ===== */
+
+/* ===== Friends tabs: all the same size, like old Discord (24px tall, 2px 8px padding, 8px apart) ===== */
+section.container_ybUK7Z .tabBar_zrUwGA {
+  align-items: center !important;
+  gap: 0 !important;
+  & .item_zrUwGA {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    margin: 0 8px !important;
+    padding: 2px 8px !important;
+    border-radius: 4px !important;
+    font-size: 16px !important;
+    line-height: 20px !important;
+    font-weight: 500 !important;
+  }
+  & .item_zrUwGA > * { line-height: 20px !important; }
+}
+/* ===== END Friends tabs size ===== */

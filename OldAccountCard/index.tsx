@@ -558,6 +558,120 @@ function colorOverwriteRoles() {
     }
 }
 
+// ---- Friends page: when you have nobody yet, Discord hides Online / All / Pending.
+// Old Discord always showed them, with a Wumpus picture. We add the missing ones back;
+// as soon as Discord shows its own tab (you added someone), ours goes away.
+const FAKE_TABS: { name: string; img: string; w: number; h: number; text: string; button?: boolean; }[] = [
+    { name: "Online", img: "a12ff54c4c5c03b41006fd96a4709c29", w: 421, h: 218, text: "No one’s around to play with Wumpus." },
+    { name: "All", img: "b5eb2f7d6b3f8cc9b60be4a5dcf28015", w: 376, h: 162, text: "Wumpus is waiting on friends. You don’t have to though!", button: true },
+    { name: "Pending", img: "b669713872b43ca42333264abf9c858e", w: 415, h: 200, text: "There are no pending friend requests. Here’s Wumpus for now." },
+];
+let activeFake: string | null = null;
+
+function friendsBar() {
+    return document.querySelector<HTMLElement>("section .tabBar_zrUwGA:has(.addFriend_zrUwGA)");
+}
+
+function renderFakeEmpty() {
+    const bar = friendsBar();
+    const body = document.querySelector<HTMLElement>(".tabBody_zrUwGA");
+    const tab = FAKE_TABS.find(t => t.name === activeFake && bar?.querySelector(`.vc-od-ftab[data-name="${t.name}"]`));
+    if (!tab) activeFake = null;
+
+    bar?.classList.toggle("vc-od-fake-active", !!tab);
+    bar?.querySelectorAll<HTMLElement>(".vc-od-ftab").forEach(el => {
+        const on = el.dataset.name === activeFake;
+        el.classList.toggle("selected_6zZYhF", on);
+        el.setAttribute("aria-selected", String(on));
+    });
+
+    let view = document.querySelector<HTMLElement>(".vc-od-fempty");
+    if (!tab || !body) {
+        view?.remove();
+        body?.classList.remove("vc-od-fake-active");
+        return;
+    }
+    body.classList.add("vc-od-fake-active");
+    if (view?.dataset.name === tab.name && view.parentElement === body) return;
+    view?.remove();
+
+    view = document.createElement("div");
+    view.className = "vc-od-fempty";
+    view.dataset.name = tab.name;
+    const img = document.createElement("div");
+    img.className = "vc-od-fempty-img";
+    img.style.backgroundImage = `url("${OLD(tab.img)}")`;
+    img.style.width = `${tab.w}px`;
+    img.style.height = `${tab.h}px`;
+    const text = document.createElement("div");
+    text.className = "vc-od-fempty-text";
+    text.textContent = tab.text;
+    view.append(img, text);
+    if (tab.button) {
+        const btn = document.createElement("button");
+        btn.className = "vc-od-fempty-button";
+        btn.textContent = "Add Friend";
+        btn.onclick = () => friendsBar()?.querySelector<HTMLElement>(".addFriend_zrUwGA")?.click();
+        view.append(btn);
+    }
+    body.prepend(view);
+}
+
+function syncFriendTabs() {
+    const bar = friendsBar();
+    if (!bar) {
+        activeFake = null;
+        document.querySelector(".vc-od-fempty")?.remove();
+        return;
+    }
+    const real = [...bar.querySelectorAll<HTMLElement>(".item_zrUwGA:not(.vc-od-ftab)")];
+    const addFriend = bar.querySelector<HTMLElement>(".addFriend_zrUwGA");
+    // the name without the red number (Discord's "Pending" tab reads "Pending1" when you have a request)
+    const realNames = real.map(el => el.textContent?.replace(/\d+/g, "").trim().toLowerCase());
+    const noFriendTabs = real.every(el => el === addFriend);
+
+    for (const t of FAKE_TABS) {
+        const need = noFriendTabs || !realNames.includes(t.name.toLowerCase());
+        let el = bar.querySelector<HTMLElement>(`.vc-od-ftab[data-name="${t.name}"]`);
+        if (!need) {
+            el?.remove();
+            continue;
+        }
+        if (!el) {
+            el = document.createElement("div");
+            el.className = "item_zrUwGA vc-od-ftab";
+            el.dataset.name = t.name;
+            el.setAttribute("role", "tab");
+            el.tabIndex = 0;
+            el.textContent = t.name;
+            el.onclick = () => { activeFake = t.name; renderFakeEmpty(); };
+        }
+        // keep the old order: Online, All, Pending, then the rest, then Add Friend
+        const after = FAKE_TABS.slice(0, FAKE_TABS.indexOf(t)).map(p => bar.querySelector(`.vc-od-ftab[data-name="${p.name}"]`)).filter(Boolean).pop();
+        const want = after ? after.nextSibling : (t.name === "Online" ? bar.firstChild : addFriend);
+        if (el !== want && !(el.isConnected && el.nextSibling === want)) bar.insertBefore(el, want);
+    }
+
+    // clicking one of Discord's own tabs closes ours
+    if (!bar.dataset.odFtabs) {
+        bar.dataset.odFtabs = "1";
+        bar.addEventListener("click", e => {
+            const item = (e.target as HTMLElement).closest(".item_zrUwGA");
+            if (item && !item.classList.contains("vc-od-ftab") && activeFake) {
+                activeFake = null;
+                renderFakeEmpty();
+            }
+        }, true);
+    }
+    renderFakeEmpty();
+}
+
+function removeFriendTabs() {
+    activeFake = null;
+    document.querySelectorAll(".vc-od-ftab, .vc-od-fempty").forEach(el => el.remove());
+    document.querySelectorAll(".vc-od-fake-active").forEach(el => el.classList.remove("vc-od-fake-active"));
+}
+
 const roots = new Map<HTMLElement, ReturnType<typeof createRoot>>();
 let observer: MutationObserver | null = null;
 
@@ -598,7 +712,7 @@ export default definePlugin({
             requestAnimationFrame(() => {
                 queued = false;
                 // each part on its own, so a problem in one never breaks Discord or the others
-                for (const step of [cleanup, () => document.querySelector(ANCHOR) && mount(), syncDiscover, syncSearch, colorOverwriteRoles]) {
+                for (const step of [cleanup, () => document.querySelector(ANCHOR) && mount(), syncDiscover, syncSearch, colorOverwriteRoles, syncFriendTabs]) {
                     try { step(); } catch (e) { console.error("[OldAccountCard]", e); }
                 }
             });
@@ -613,6 +727,7 @@ export default definePlugin({
         observer = null;
         document.querySelector(".vc-od-discover-cats")?.remove();
         removeSearch();
+        removeFriendTabs();
         for (const [el, root] of roots) {
             root.unmount();
             el.remove();
