@@ -7,9 +7,10 @@
  */
 
 import { disableStyle, enableStyle } from "@api/Styles";
+import { ModalRoot } from "@utils/modal";
 import { fetchUserProfile } from "@utils/discord";
 import definePlugin from "@utils/types";
-import { Alerts, AuthenticationStore, ContextMenuApi, createRoot, FluxDispatcher, GuildRoleStore, Menu, NavigationRouter, React, RestAPI, SelectedGuildStore, showToast, UserProfileStore, UserStore, useStateFromStores } from "@webpack/common";
+import { Alerts, AuthenticationStore, ContextMenuApi, createRoot, FluxDispatcher, GuildRoleStore, Menu, NavigationRouter, openModal, React, RestAPI, SelectedGuildStore, showToast, UserProfileStore, UserStore, useStateFromStores } from "@webpack/common";
 
 import style from "./style.css?managed";
 
@@ -87,6 +88,89 @@ async function setAvatar(avatar: string | null) {
     }
 }
 
+// ---- Old "EDIT MEDIA" window: move and zoom the picture inside the circle, then Apply ----
+const AREA_W = 550, AREA_H = 400, CIRCLE = 400, OUT = 512;
+const Root = ModalRoot as any;
+const ImageIcon = ({ size }: { size: number; }) => (
+    <svg className="vc-old-crop-icon" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+        <path fill="currentColor" d="M56 50.6667V13.3333C56 10.4 53.6 8 50.6667 8H13.3333C10.4 8 8 10.4 8 13.3333V50.6667C8 53.6 10.4 56 13.3333 56H50.6667C53.6 56 56 53.6 56 50.6667ZM22.6667 36L29.3333 44.0267L38.6667 32L50.6667 48H13.3333L22.6667 36Z" />
+    </svg>
+);
+
+function CropModal({ src, modalProps }: { src: string; modalProps: any; }) {
+    const [img, setImg] = React.useState<HTMLImageElement | null>(null);
+    const [zoom, setZoom] = React.useState(1);
+    const [pos, setPos] = React.useState({ x: 0, y: 0 });
+    const drag = React.useRef<{ x: number; y: number; px: number; py: number; } | null>(null);
+
+    React.useEffect(() => {
+        const i = new Image();
+        i.onload = () => setImg(i);
+        i.src = src;
+    }, [src]);
+
+    const base = img ? CIRCLE / Math.min(img.naturalWidth, img.naturalHeight) : 1;
+    const scale = base * zoom;
+    const w = img ? img.naturalWidth * scale : 0;
+    const h = img ? img.naturalHeight * scale : 0;
+
+    // keep the circle always covered by the picture
+    const clamp = (p: { x: number; y: number; }) => {
+        const mx = Math.max(0, (w - CIRCLE) / 2), my = Math.max(0, (h - CIRCLE) / 2);
+        return { x: Math.min(mx, Math.max(-mx, p.x)), y: Math.min(my, Math.max(-my, p.y)) };
+    };
+    const shown = clamp(pos);
+    const left = (AREA_W - w) / 2 + shown.x;
+    const top = (AREA_H - h) / 2 + shown.y;
+
+    function apply() {
+        if (!img) return;
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = OUT;
+        const cx = (AREA_W - CIRCLE) / 2, cy = (AREA_H - CIRCLE) / 2;
+        canvas.getContext("2d")!.drawImage(img, (cx - left) / scale, (cy - top) / scale, CIRCLE / scale, CIRCLE / scale, 0, 0, OUT, OUT);
+        modalProps.onClose();
+        setAvatar(canvas.toDataURL("image/png"));
+    }
+
+    return (
+        <Root {...modalProps} className="vc-old-crop-root">
+            <div className="vc-old-crop-header">Edit Media</div>
+            <div
+                className="vc-old-crop-area"
+                onPointerDown={e => {
+                    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+                    drag.current = { x: e.clientX, y: e.clientY, px: shown.x, py: shown.y };
+                }}
+                onPointerMove={e => {
+                    const d = drag.current;
+                    if (d) setPos({ x: d.px + e.clientX - d.x, y: d.py + e.clientY - d.y });
+                }}
+                onPointerUp={() => { drag.current = null; }}
+            >
+                {img && <img src={src} alt="" draggable={false} style={{ width: w, height: h, left, top }} />}
+                <div className="vc-old-crop-circle" />
+            </div>
+            <div className="vc-old-crop-zoom">
+                <ImageIcon size={24} />
+                <input
+                    type="range"
+                    min={1}
+                    max={3}
+                    step={0.01}
+                    value={zoom}
+                    onChange={e => setZoom(Number(e.currentTarget.value))}
+                />
+                <ImageIcon size={48} />
+            </div>
+            <div className="vc-old-crop-footer">
+                <button className="vc-old-crop-cancel" onClick={modalProps.onClose}>Cancel</button>
+                <button className="vc-old-crop-apply" onClick={apply} disabled={!img}>Apply</button>
+            </div>
+        </Root>
+    );
+}
+
 function pickAndUpload() {
     const input = document.createElement("input");
     input.type = "file";
@@ -94,7 +178,10 @@ function pickAndUpload() {
     input.onchange = async () => {
         const file = input.files?.[0];
         if (!file) return;
-        setAvatar(await readFile(file));
+        const data = await readFile(file);
+        // GIFs keep their animation, so they are uploaded as they are; other pictures open the crop window first
+        if (file.type === "image/gif") return void setAvatar(data);
+        openModal(props => <CropModal src={data} modalProps={props} />);
     };
     input.click();
 }

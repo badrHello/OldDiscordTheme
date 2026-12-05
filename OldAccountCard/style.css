@@ -420,3 +420,114 @@
     font-size: 15px;
     color: #b9bbbe;
 }
+
+/* ===== Old "EDIT MEDIA" window (avatar crop), sizes from old Discord ===== */
+.vc-old-crop-root {
+    width: 600px !important;
+    max-width: 600px !important;
+    min-height: 0 !important;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 5px !important;
+    background: #36393f !important;
+    box-shadow: 0 0 0 1px rgb(32 34 37 / 60%), 0 2px 10px 0 rgb(0 0 0 / 20%) !important;
+    padding: 0 !important;
+}
+.vc-old-crop-header {
+    padding: 16px;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #fff;
+}
+.vc-old-crop-area {
+    position: relative;
+    width: 550px;
+    height: 400px;
+    margin: 0 20px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #000;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+}
+.vc-old-crop-area img { position: absolute; max-width: none; pointer-events: none; }
+.vc-old-crop-circle {
+    position: absolute;
+    top: 0;
+    left: 75px;
+    width: 400px;
+    height: 400px;
+    box-sizing: border-box;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 9999px rgb(47 49 54 / 60%);
+    pointer-events: none;
+}
+.vc-old-crop-zoom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    margin: 20px 59px;
+}
+.vc-old-crop-icon { flex: none; padding: 0 20px; color: #dcddde; }
+.vc-old-crop-zoom input {
+    flex: none;
+    width: 340px;
+    height: 26px;
+    margin: 0;
+    background: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+.vc-old-crop-zoom input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: #4f545c; }
+.vc-old-crop-zoom input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 26px;
+    margin-top: -9px;
+    box-sizing: border-box;
+    border: 1px solid #dcddde;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: 0 3px 1px 0 rgb(0 0 0 / 5%), 0 2px 2px 0 rgb(0 0 0 / 10%), 0 3px 3px 0 rgb(0 0 0 / 5%);
+}
+.vc-old-crop-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 0 0 5px 5px;
+    background: #2f3136;
+    box-shadow: inset 0 1px 0 rgb(47 49 54 / 60%);
+}
+.vc-old-crop-footer button {
+    height: 32px;
+    min-width: 60px;
+    padding: 2px 16px;
+    border: 0;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    cursor: pointer;
+}
+.vc-old-crop-cancel { background: none; }
+.vc-old-crop-cancel:hover { text-decoration: underline; }
+.vc-old-crop-apply { background: #7289da; }
+.vc-old-crop-apply:hover { background: #677bc4; }
+.vc-old-crop-apply:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Badges: 4px under the name like before, boost badge as big as the Nitro one next to it */
+.vc-old-account-badges { margin-top: 4px; }
+.vc-old-account-badge img[src*="fbb6f1e1"], .vc-old-account-badge img[src*="b4b741be"], .vc-old-account-badge img[src*="93f5a393"],
+.vc-old-account-badge img[src*="4c380650"], .vc-old-account-badge img[src*="438dd7ec"], .vc-old-account-badge img[src*="7a5f78de"],
+.vc-old-account-badge img[src*="5a24b20b"], .vc-old-account-badge img[src*="f31d590e"], .vc-old-account-badge img[src*="9ba64f1f"] {
+    width: 28px;
+    height: 28px;
+    margin: -2px 0;
+}

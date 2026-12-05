@@ -1659,3 +1659,79 @@ html:is(.platform-win, .platform-osx, .platform-linux) .bar_3zSH5d {
 }
 /* "Delete Channel" without the new trash icon */
 .side_6zZYhF .tabBarItemContainer_QdesSd svg { display: none !important; }
+
+/* ===== Avatar crop window ("Edit Image"): the old "EDIT MEDIA" look (sizes measured on old Discord) ===== */
+.container_dvN-MP:has(.modalContent_tvT5v-) {
+  width: 600px !important;
+  max-width: 600px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: #36393f !important;
+  box-shadow: 0 0 0 1px rgb(32 34 37 / 60%), 0 2px 10px 0 rgb(0 0 0 / 20%) !important;
+  /* title bar: "EDIT MEDIA", 16px padding, no X (old had none) */
+  & .modalHeader_tvT5v- { padding: 16px !important; margin: 0 !important; min-height: 0 !important; }
+  & :is(.modalHeader_tvT5v-, .header_dvN-MP) { padding: 16px !important; margin: 0 !important; min-height: 0 !important; }
+  & :is(.modalHeader_tvT5v-, .header_dvN-MP) :is(h1, h2, h3, [class*="title"], [class*="Title"]) {
+    font-size: 16px !important;
+    line-height: 20px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+  }
+  & :is(.modalCloseButton_tvT5v-, .headerTrailing_dvN-MP, .headerTrailingAbsolute_dvN-MP, [aria-label="Close"]) { display: none !important; }
+  /* the old title text: "EDIT MEDIA" */
+  & :is(.modalHeader_tvT5v-, .header_dvN-MP) :is(h1, h2) { font-size: 0 !important; }
+  & :is(.modalHeader_tvT5v-, .header_dvN-MP) :is(h1, h2)::after { content: "Edit Media"; font-size: 16px; line-height: 20px; }
+  & .body_dvN-MP, & .bodyInner_dvN-MP { padding: 0 !important; margin: 0 !important; }
+  & .modalContent_tvT5v- { padding: 0 !important; }
+  /* the black picture area: 400px tall, 20px from the sides */
+  & .editingContainer_tvT5v- { height: 400px !important; margin: 0 20px !important; border-radius: 4px !important; background: #000 !important; }
+  /* zoom row: small picture icon, the bar (340px), big picture icon; no rotate button */
+  & .toolsContainer_tvT5v- { margin: 20px 59px !important; padding: 0 !important; justify-content: center; }
+  & .rotateButton_tvT5v- { display: none !important; }
+  & .zoomControls_tvT5v- { gap: 0 !important; margin: 0 auto !important; }
+  & .zoomIcon_tvT5v- { width: auto !important; padding: 0 20px; color: #dcddde !important; }
+  & .zoomIcon_tvT5v- svg { width: 24px; height: 24px; }
+  & .zoomControls_tvT5v- > :last-child, & .zoomControls_tvT5v- > :last-child svg { width: 28px !important; height: 28px !important; background: none !important; border-radius: 0 !important; }
+  & .zoomControls_tvT5v- > :last-child { box-sizing: content-box; padding: 0 20px; }
+  & .slider_tvT5v- { width: 340px !important; }
+  & [class*="bar_"]:not([class*="actionBar"]) { height: 8px !important; border-radius: 4px !important; background: #4f545c !important; }
+  & [class*="barFill_"] { background: none !important; border: 0 !important; }
+  & [class*="grabber_"] {
+    width: 10px !important;
+    height: 24px !important;
+    box-sizing: content-box !important;
+    border: 1px solid #dcddde !important;
+    border-radius: 3px !important;
+    background: #fff !important;
+    box-shadow: 0 3px 1px 0 rgb(0 0 0 / 5%), 0 2px 2px 0 rgb(0 0 0 / 10%), 0 3px 3px 0 rgb(0 0 0 / 5%) !important;
+  }
+  /* bottom bar: darker, 16px padding, only Cancel and Apply (no Reset) */
+  & .actionBar_dvN-MP {
+    margin: 0 !important;
+    padding: 16px !important;
+    gap: 12px !important;
+    background: #2f3136;
+    box-shadow: inset 0 1px 0 rgb(47 49 54 / 60%);
+  }
+  & .actionBarLeading_dvN-MP { display: none !important; }
+  & .actionBarTrailing_dvN-MP { margin-left: auto; gap: 12px !important; }
+  & .actionBar_dvN-MP button {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 2px 16px !important;
+    border: 0 !important;
+    border-radius: 3px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    & * { font-size: 14px !important; font-weight: 500 !important; }
+  }
+  /* Cancel: plain white text; Apply: old blue */
+  & .actionBarTrailing_dvN-MP button { background: #7289da !important; color: #fff !important; }
+  & .actionBarTrailing_dvN-MP button:hover { background: #677bc4 !important; }
+  & .actionBarTrailing_dvN-MP > :first-child:not(:last-child) button, & .actionBarTrailing_dvN-MP > button:first-child:not(:last-child) { background: none !important; }
+  & .actionBarTrailing_dvN-MP > :first-child:not(:last-child) button:hover *, & .actionBarTrailing_dvN-MP > button:first-child:not(:last-child):hover * { text-decoration: underline; }
+}
+/* ===== END avatar crop window ===== */
