@@ -11,6 +11,8 @@ A [Vencord](https://vencord.dev) theme that makes the new Discord look like Disc
 - My Account card, Subscriptions page with the old Nitro section, old Select Plan window
 - Profiles: old badge position, About Me
 - Discover page: old picture, search box inside it, categories in the left menu with icons, small cards
+- Old search results page ("N communities for ...", category chips, server list) — from the plugin
+- Top of the window: no new title bar in the browser (thin old bar in the desktop app), Inbox and Help in the channel header, the old Home logo always (light and dark)
 
 Nothing is deleted from Discord: new features stay, they are just restyled.
 
@@ -52,7 +54,7 @@ Open **Vencord → Themes → Edit QuickCSS**, paste the whole content of `OldDi
 
 ## 2. Install the plugin (required)
 
-The theme needs the plugin **OldAccountCard** to work fully. It adds the old header at the top of **Settings → My Account**: your picture (click it to change it), your name, your old-style badges (HypeSquad, Early Supporter, Nitro, Boost...) with a black tooltip, and a **⋯** menu with **Change Avatar / Delete Avatar**.
+The theme needs the plugin **OldAccountCard** to work fully. It adds the old header at the top of **Settings → My Account**: your picture (click it to change it), your name, your old-style badges (HypeSquad, Early Supporter, Nitro, Boost...) with a black tooltip, and a **⋯** menu with **Change Avatar / Delete Avatar**. It also keeps the Discover categories in the left menu on the search page and shows the old Discover search results page.
 
 Vencord only loads extra plugins when you build it yourself, so this part needs a few commands (see Requirements above). The normal Vencord installer or the store extension **cannot** load this plugin.
 
