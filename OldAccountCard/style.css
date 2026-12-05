@@ -1,0 +1,211 @@
+/* The card makes room above the rows for the header, and draws the outer gray frame
+   around both (8px corners like before). Works with any version of the theme. */
+[data-nav-anchor-key="account_info_category"] > :last-child:has(> .vc-old-account-header) {
+    position: relative !important;
+    isolation: isolate;
+    margin-top: 116px !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: none !important;
+}
+
+/* The lighter inner box behind the rows */
+[data-nav-anchor-key="account_info_category"] > :last-child:has(> .vc-old-account-header)::after {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    inset: 0 !important;
+    border-radius: 8px !important;
+    background: #36393f !important;
+    pointer-events: none;
+}
+
+[data-nav-anchor-key="account_info_category"] > :last-child:has(> .vc-old-account-header)::before {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    inset: -116px -16px -16px !important;
+    border-radius: 8px !important;
+    background: #2f3136 !important;
+    pointer-events: none;
+}
+
+.vc-old-account-header {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Picture: click to change it */
+.vc-old-account-avatar {
+    position: relative;
+    flex: none;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.vc-old-account-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.vc-old-account-avatar-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 55%);
+    color: #fff;
+    font-size: 10px;
+    line-height: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.1s;
+}
+
+.vc-old-account-avatar:hover .vc-old-account-avatar-hint {
+    opacity: 1;
+}
+
+/* Small picture badge on the top right of the picture */
+.vc-old-account-avatar-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #dcddde url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2218%22 height=%2218%22 viewBox=%220 0 18 18%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Crect width=%2218%22 height=%2218%22/%3E%3Cpath fill=%22%234F545C%22 d=%22M13.5,8.25 L13.5,12.75 C13.5,13.5784271 12.8284271,14.25 12,14.25 L1.5,14.25 C0.671572875,14.25 0,13.5784271 0,12.75 L0,2.25 C0,1.42157288 0.671572875,0.75 1.5,0.75 L9,0.75 L6,0.75 L6,2.25 L1.5,2.25 L1.5,12.75 L12,12.75 L12,8.25 L13.5,8.25 Z M8.22,7.7175 L10.875,11.25 L2.625,11.25 L4.6875,8.6025 L6.1575,10.3725 L8.22,7.7175 Z M12,2.25 L14.25,2.25 L14.25,3.75 L12,3.75 L12,6 L10.5,6 L10.5,3.75 L8.25,3.75 L8.25,2.25 L10.5,2.25 L10.5,0 L12,0 L12,2.25 Z%22 transform=%22translate(2.25 1.5)%22/%3E%3C/g%3E%3C/svg%3E") 50% 50% / 18px 18px no-repeat;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
+}
+
+.vc-old-account-details {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.vc-old-account-name {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Old badge size: 24px, Nitro and Early Supporter a bit wider */
+.vc-old-account-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.vc-old-account-badges img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+.vc-old-account-badges img.vc-old-account-badge-wide {
+    width: 28px;
+}
+
+/* ⋯ menu button */
+.vc-old-account-more {
+    flex: none;
+    width: 32px;
+    height: 24px;
+    cursor: pointer;
+    background:
+        radial-gradient(circle, #b9bbbe 2px, transparent 2.5px) 4px 50% / 8px 8px no-repeat,
+        radial-gradient(circle, #b9bbbe 2px, transparent 2.5px) 12px 50% / 8px 8px no-repeat,
+        radial-gradient(circle, #b9bbbe 2px, transparent 2.5px) 20px 50% / 8px 8px no-repeat;
+}
+
+.vc-old-account-more:hover {
+    filter: brightness(1.4);
+}
+
+/* Shown when you have no picture yet */
+.vc-old-account-upload {
+    flex: none;
+    height: 32px;
+    padding: 2px 16px;
+    border: 0;
+    border-radius: 3px;
+    background: #747f8d;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.vc-old-account-upload:hover {
+    background: #68727f;
+}
+
+/* Old black tooltip above a badge, with the date ("Subscriber since ...") */
+.vc-old-account-badge {
+    position: relative;
+    display: flex;
+}
+
+.vc-old-account-badge::after,
+.vc-old-account-badge::before {
+    position: absolute;
+    left: 50%;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s;
+}
+
+.vc-old-account-badge::after {
+    content: attr(data-tip);
+    bottom: calc(100% + 10px);
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 150px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    background: #18191c;
+    box-shadow: 0 8px 16px rgb(0 0 0 / 24%);
+    color: #dcddde;
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 500;
+    text-align: left;
+    white-space: normal;
+}
+
+.vc-old-account-badge::before {
+    content: "";
+    bottom: calc(100% + 5px);
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-bottom-width: 0;
+    border-top-color: #18191c;
+}
+
+.vc-old-account-badge:hover::after,
+.vc-old-account-badge:hover::before {
+    opacity: 1;
+}

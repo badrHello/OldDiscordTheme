@@ -1,0 +1,90 @@
+# OldDiscord 2021
+
+A [Vencord](https://vencord.dev) theme that makes the new Discord look like Discord in 2021, plus an optional plugin that brings back the old "My Account" card.
+
+**What it changes**
+- Server list: 48px round icons, green Add / Discover buttons, old separators
+- Channel list, server banner, server menu (old black menu)
+- User settings and server settings: old layout and order, old colors
+- My Account card, Subscriptions page with the old Nitro section, old Select Plan window
+- Profiles: old badge position, About Me
+- Discover page: old picture, search box inside it, categories in the left menu with icons, small cards
+
+Nothing is deleted from Discord: new features stay, they are just restyled.
+
+---
+
+## 1. Install the theme
+
+You need Vencord (desktop) or the Vencord browser extension.
+
+### Option A: theme file (recommended)
+1. Download [`OldDiscord2021.theme.css`](OldDiscord2021.theme.css) (click the file, then the download button).
+2. In Discord open **User Settings → Vencord → Themes**.
+3. Click **Open Themes Folder** and put the file there.
+4. Go back to **Themes**, click **Load missing Themes** (or restart Discord), and turn **OldDiscord 2021** on.
+
+### Option B: online theme link
+1. Open **User Settings → Vencord → Themes → Online Themes**.
+2. Paste this link and save:
+   ```
+   https://raw.githubusercontent.com/badrHello/OldDiscordTheme/main/OldDiscord2021.theme.css
+   ```
+   The theme updates by itself when this repository changes.
+
+### Option C: QuickCSS
+Open **Vencord → Themes → Edit QuickCSS**, paste the whole content of `OldDiscord2021.theme.css`, and save.
+
+> Tip: use **only one** of these options, not two at the same time.
+
+---
+
+## 2. Install the plugin (optional)
+
+The plugin **OldAccountCard** adds the old header at the top of **Settings → My Account**: your picture (click it to change it), your name, your old-style badges (HypeSquad, Early Supporter, Nitro, Boost...) with a black tooltip, and a **⋯** menu with **Change Avatar / Delete Avatar**.
+
+Vencord only loads extra plugins when you build it yourself, so this part needs a few commands.
+
+### Requirements
+- [Git](https://git-scm.com/downloads)
+- [Node.js](https://nodejs.org) (LTS)
+- pnpm: `npm install -g pnpm`
+
+### Steps
+1. Get the Vencord source and install its packages:
+   ```
+   git clone https://github.com/Vendicated/Vencord
+   cd Vencord
+   pnpm install --frozen-lockfile
+   ```
+2. Create the folder `src/userplugins` inside Vencord (if it does not exist).
+3. Copy the **`OldAccountCard`** folder from this repository into `src/userplugins`, so you have:
+   ```
+   Vencord/src/userplugins/OldAccountCard/index.tsx
+   Vencord/src/userplugins/OldAccountCard/style.css
+   ```
+4. Build Vencord:
+   - **Desktop app:**
+     ```
+     pnpm build
+     pnpm inject
+     ```
+     Choose your Discord install when asked, then fully restart Discord.
+   - **Browser (Chrome / Edge):**
+     ```
+     pnpm buildWeb
+     ```
+     Then open `chrome://extensions`, turn on **Developer mode**, remove the store version of Vencord if you have it, and **Load unpacked** the `dist/chromium-unpacked` folder (or install `dist/extension-chrome.zip`).
+5. In Discord open **User Settings → Vencord → Plugins**, search **OldAccountCard** and turn it on.
+
+When you update Vencord later (`git pull`), run the build step again; the plugin folder stays in `src/userplugins`.
+
+---
+
+## Problems?
+- **Nothing changed:** make sure the theme is turned on and that you don't have another theme fighting with it.
+- **Some parts look new again:** Discord changes its class names from time to time. Open an issue with a screenshot.
+- **Category icons missing in Discover:** the icons are matched by the English names, so they only show when Discord is in English.
+
+## License
+Theme: free to use and change. Plugin: GPL-3.0-or-later (same as Vencord).
