@@ -20,22 +20,6 @@ A [Vencord](https://vencord.dev) theme that makes the new Discord look like Disc
 
 Nothing is deleted from Discord: new features stay, they are just restyled.
 
----
-
-## Screenshots
-
-| Server and channels | Discover |
-| --- | --- |
-| ![Server and channel list](images/server.jpg) | ![Discover page](images/discover.jpg) |
-| **Channel permissions** | **Channel overview** |
-| ![Permissions and the ADD: Role/Member box](images/permissions.jpg) | ![Channel overview](images/channel-overview.jpg) |
-
-**My Account card (from the OldAccountCard plugin)**
-
-![Old My Account card from the plugin](images/account-card.png)
-
----
-
 ## Requirements
 
 - Vencord built from source (needed for the plugin, see step 2)
