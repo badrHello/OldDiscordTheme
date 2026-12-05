@@ -17,8 +17,13 @@ A [Vencord](https://vencord.dev) theme that makes the new Discord look like Disc
 - Top of the window: no new title bar in the browser (thin old bar in the desktop app), Inbox and Help in the channel header, the old Home logo always (light and dark)
 - Channel settings: old Overview, Permissions (synced box, Sync Now, Roles/Members, the "ADD: Role/Member" box with ROLES and MEMBERS), Invites (old "No invites yet" picture) and Integrations (old picture at the bottom)
 - Avatar crop window: the old "EDIT MEDIA" window (no rotate or Reset buttons)
+- Friends page: old header and tabs, green Add Friend, the old Add Friend box and Wumpus picture, old Online / All / Pending / Blocked lists
+- Old "New Group DM" icon, and the old small "SELECT FRIENDS" box under it
+- Quick switcher (Ctrl+K): the old window with the big grey search field, the white arrows and "Search for servers, channels or DMs"
 
 Nothing is deleted from Discord: new features stay, they are just restyled.
+
+---
 
 ## Requirements
 

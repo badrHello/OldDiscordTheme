@@ -1,6 +1,6 @@
 /**
  * @name OldDiscord 2021
- * @description Makes new Discord look like Discord in 2021: server list, channels, menus, settings, profiles, Nitro and Discover.
+ * @description Makes new Discord look like Discord in 2021: server list, channels, menus, settings, profiles, Nitro, Discover, Friends and the quick switcher.
  * @author badr
  * @version 1.0.0
  */
@@ -1365,7 +1365,8 @@ html:is(.platform-win, .platform-osx, .platform-linux) .bar_3zSH5d {
   & svg { width: 24px; height: 24px; }
 }
 /* Pages without a channel header (Discover, Nitro...) did not have them */
-.base_pog62O:not(:has(.container_ybUK7Z)) .bar_3zSH5d .trailing_3zSH5d > :is(.iconWrapper_8_fPij, a[class*="anchor_"]) { display: none; }
+/* (checks only the page itself, not the whole app, so typing and scrolling stay fast) */
+.base_pog62O:has(> .content_pog62O > .page_pog62O > .container_I4BhVZ) .bar_3zSH5d .trailing_3zSH5d > :is(.iconWrapper_8_fPij, a[class*="anchor_"]) { display: none; }
 
 /* Channel header: 48px, no line, the old soft shadow, room on the right for Inbox and Help */
 .container_ybUK7Z {
@@ -1735,3 +1736,363 @@ html:is(.platform-win, .platform-osx, .platform-linux) .bar_3zSH5d {
   & .actionBarTrailing_dvN-MP > :first-child:not(:last-child) button:hover *, & .actionBarTrailing_dvN-MP > button:first-child:not(:last-child):hover * { text-decoration: underline; }
 }
 /* ===== END avatar crop window ===== */
+
+/* ===== Friends page and "Add Friend", old look (sizes measured on old Discord) ===== */
+/* Header: old friends icon, "Friends", a thin line, then the tabs */
+section.container_ybUK7Z:has(.tabBar_zrUwGA) {
+  & .children_ybUK7Z > .iconWrapper_ybUK7Z:first-child { width: 24px; height: 24px; margin: 0 8px; }
+  & .children_ybUK7Z > .iconWrapper_ybUK7Z:first-child svg { width: 24px; height: 24px; color: #8e9297; }
+  & .children_ybUK7Z > .iconWrapper_ybUK7Z:first-child svg > * { display: none; }
+  & .children_ybUK7Z > .iconWrapper_ybUK7Z:first-child svg {
+    background: #8e9297;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='translate(2 4)' d='M0.5,0 L0.5,1.5 C0.5,5.65 2.71,9.28 6,11.3 L6,16 L21,16 L21,14 C21,11.34 15.67,10 13,10 C13,10 12.83,10 12.75,10 C8,10 4,6 4,1.5 L4,0 L0.5,0 Z M13,0 C10.790861,0 9,1.790861 9,4 C9,6.209139 10.790861,8 13,8 C15.209139,8 17,6.209139 17,4 C17,1.790861 15.209139,0 13,0 Z'/%3E%3C/svg%3E") center / 24px no-repeat;
+  }
+  & .titleWrapper_ybUK7Z { margin: 0 8px 0 0; }
+  & .titleWrapper_ybUK7Z h1 { font-size: 16px; line-height: 20px; font-weight: 600; color: #fff; }
+  & svg.dot_ybUK7Z { width: 1px; height: 24px; margin: 0 8px; background: rgb(255 255 255 / 6%); }
+  & svg.dot_ybUK7Z > * { display: none; }
+  & .tabBar_zrUwGA { gap: 0; }
+  & .tabBar_zrUwGA .item_zrUwGA {
+    height: 24px;
+    box-sizing: border-box;
+    margin: 0 8px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: none;
+    color: #b9bbbe;
+    & * { font-size: 16px !important; line-height: 20px !important; font-weight: 500 !important; color: inherit !important; }
+    &:hover { background: rgb(79 84 92 / 16%); color: #dcddde; }
+    &.selected_6zZYhF { background: rgb(79 84 92 / 32%); color: #fff; cursor: default; }
+  }
+  /* "Add Friend": green button, light green when open */
+  & .tabBar_zrUwGA .addFriend_zrUwGA { background: #3ba55d; color: #fff; }
+  & .tabBar_zrUwGA .addFriend_zrUwGA.selected_6zZYhF { background: rgb(67 181 129 / 20%); color: #43b581; }
+}
+
+/* Add Friend box */
+.header_zRLjtn {
+  padding: 8px 30px 20px !important;
+  border-bottom: 1px solid rgb(79 84 92 / 48%);
+  & > h2 { margin: 9px 0 !important; font-size: 16px !important; line-height: 16px !important; font-weight: 700 !important; text-transform: uppercase; color: #fff !important; }
+  /* old text, with "username" instead of "Discord Tag" */
+  & .addFriendWumpusWrapper_jF-DiS { padding: 0 !important; }
+  & .addFriendWumpusWrapper_jF-DiS > div { font-size: 0 !important; line-height: 17px; }
+  & .addFriendWumpusWrapper_jF-DiS > div::after { content: "You can add a friend with their Discord username. It's cAsE sEnSitIvE!"; font-size: 14px; font-weight: 500; color: #dcddde; }
+  & .addFriendWumpusWrapper_jF-DiS img { display: none; }
+  & .addFriendInputWrapper_jF-DiS {
+    margin: 13px 0 0 !important;
+    padding: 0 16px !important;
+    border: 1px solid rgb(0 0 0 / 30%) !important;
+    border-radius: 8px !important;
+    background: rgb(0 0 0 / 10%) !important;
+    box-shadow: none !important;
+  }
+  & .addFriendInputWrapper_jF-DiS:focus-within { border-color: #00b0f4 !important; }
+  & .addFriendUsernameRow_jF-DiS { padding: 0 !important; min-height: 52px; align-items: center; }
+  & .addFriendInput_jF-DiS { padding: 0 !important; }
+  & .addFriendInput_jF-DiS input { height: 52px; font-size: 16px; font-weight: 500; letter-spacing: .04em; color: #dcddde; }
+  & .addFriendInput_jF-DiS input::placeholder { color: #72767d; }
+  & .addFriendUsernameRow_jF-DiS button {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 2px 16px !important;
+    border: 0 !important;
+    border-radius: 3px !important;
+    background: #7289da !important;
+    & * { font-size: 14px !important; font-weight: 500 !important; }
+    &:hover { background: #677bc4 !important; }
+    &:disabled { opacity: .5; }
+  }
+  /* the new "Personalize your request" field stays, with a thin line above it */
+  & .friendNoteTextContainer_jF-DiS { border-top: 1px solid rgb(0 0 0 / 30%) !important; padding: 10px 0 !important; }
+  & .friendNoteTextArea_jF-DiS { font-size: 14px; color: #dcddde; }
+  & .characterCount_jF-DiS * { font-size: 12px; color: #72767d !important; }
+  & .marginTop8_cWXVcV { font-size: 12px; line-height: 16px; color: #b9bbbe !important; }
+}
+/* "Other Places to Make Friends" stays, in the old style */
+.header_OlkxSE {
+  padding: 20px 30px 8px !important;
+  & > h2 { font-size: 16px !important; line-height: 16px !important; font-weight: 700 !important; text-transform: uppercase; color: #fff !important; margin-bottom: 8px; }
+  & > div { font-size: 14px !important; line-height: 17px; font-weight: 500 !important; color: #dcddde !important; }
+}
+.grid_OlkxSE {
+  padding: 0 30px !important;
+  & .container_OlkxSE { border: 1px solid rgb(0 0 0 / 30%) !important; border-radius: 8px !important; background: rgb(0 0 0 / 10%) !important; }
+  & .container_OlkxSE:hover { background: rgb(79 84 92 / 16%) !important; }
+}
+/* the old Wumpus picture under it */
+.peopleColumn_zrUwGA:has(> .header_zRLjtn) {
+  display: flex;
+  flex-direction: column;
+  &::after {
+    content: "Wumpus is waiting on friends. You don\2019t have to though!";
+    margin: auto;
+    padding: 202px 0 30px;
+    width: 440px;
+    max-width: calc(100% - 60px);
+    background: url("https://discord.com/assets/b5eb2f7d6b3f8cc9b60be4a5dcf28015.svg") center top / 376px 162px no-repeat;
+    text-align: center;
+    font-size: 16px;
+    line-height: 20px;
+    color: #72767d;
+  }
+}
+/* Active Now column: old title and colors */
+.nowPlayingColumn_zrUwGA {
+  border-left: 1px solid rgb(79 84 92 / 48%);
+  background: #36393f !important;
+  & h2.heading-lg\/semibold_RAOoio { font-size: 20px !important; line-height: 24px; font-weight: 800 !important; text-transform: uppercase; color: #fff !important; }
+  & .emptyCard_-7KzVR { border-radius: 8px; background: #2f3136 !important; }
+  & .emptyCard_-7KzVR h2 { color: #fff !important; }
+  & .emptyCard_-7KzVR .emptyText_-7KzVR { color: #b9bbbe !important; }
+}
+/* ===== END Friends page ===== */
+
+/* ===== Friends lists (Online, All, Pending, Blocked): old look, sizes from old Discord ===== */
+.peopleList_wVFOQW {
+  /* search box: small and dark like before */
+  & .searchBar_wVFOQW { margin: 16px 20px 8px 30px !important; }
+  & .searchBar_wVFOQW :is([class*="wrapper_"], [class*="container_"]):has(> input),
+  & .searchBar_wVFOQW [class*="inputWrapper"] {
+    min-height: 30px !important;
+    height: 30px !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    background: #202225 !important;
+    box-shadow: none !important;
+  }
+  & .searchBar_wVFOQW input { height: 30px !important; font-size: 16px; font-weight: 500; color: #dcddde; }
+  & .searchBar_wVFOQW input::placeholder { color: #72767d; }
+  /* "ALL FRIENDS — 1": small grey capitals */
+  & .sectionTitle_wVFOQW { margin: 16px 20px 8px 30px !important; padding: 0 !important; }
+  & .sectionTitle_wVFOQW :is(h2, h3, div, span) { font-size: 12px !important; line-height: 16px !important; font-weight: 600 !important; letter-spacing: .02em; text-transform: uppercase; color: #b9bbbe !important; }
+}
+/* rows: 62px tall, a thin line between them, soft grey on hover */
+.peopleListItem_y75PxA {
+  height: 62px;
+  min-height: 62px;
+  box-sizing: border-box;
+  margin-inline: 20px 10px !important;
+  padding: 0 10px !important;
+  align-items: center;
+  border-radius: 8px !important;
+  &:hover, &.active_y75PxA { background: rgb(79 84 92 / 16%) !important; }
+  /* picture 32px, name 16px white, status 14px grey */
+  & [class*="avatar"]:not([class*="avatarDecoration"]) { width: 32px !important; height: 32px !important; }
+  & [class*="avatar"] + * { margin-inline-start: 12px; }
+  & [class*="discriminator"], & [class*="nameTag"] [class*="username"] + * { font-size: 14px !important; font-weight: 500 !important; color: #b9bbbe !important; }
+  & [class*="subtext"], & [class*="subtext"] * { font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; color: #b9bbbe !important; }
+  /* round action buttons: 36px, dark, grey icon */
+  & [class*="actions"] { gap: 10px; }
+  & [class*="actions"] :is([role="button"], button) {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #2f3136 !important;
+    color: #b9bbbe !important;
+    box-shadow: none !important;
+  }
+  & [class*="actions"] :is([role="button"], button) svg { width: 20px !important; height: 20px !important; color: inherit !important; }
+  &:hover [class*="actions"] :is([role="button"], button) { background: #202225 !important; }
+  & [class*="actions"] :is([role="button"], button):hover { color: #dcddde !important; }
+  /* Pending: accept turns green, ignore / cancel turn red; Blocked: unblock turns red */
+  & [class*="actions"] [aria-label="Accept"]:hover { color: #43b581 !important; }
+  & [class*="actions"] :is([aria-label="Ignore"], [aria-label="Cancel"], [aria-label="Decline"], [aria-label="Unblock"]):hover { color: #f04747 !important; }
+}
+.divider_y75PxA { margin-inline: 30px 20px !important; background: rgb(255 255 255 / 6%) !important; }
+/* ===== END Friends lists ===== */
+
+/* ===== Quick switcher (Ctrl+K / "Find or start a conversation"), old look ===== */
+.container_dvN-MP:has(> .quickswitcher_a1DYes) {
+  position: relative;
+  width: 570px !important;
+  min-width: 0 !important;
+  max-width: 570px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: #2f3136 !important;
+  box-shadow: 0 0 0 1px rgb(32 34 37 / 60%), 0 2px 10px 0 rgb(0 0 0 / 20%) !important;
+  overflow: visible !important;
+  /* old white arrows around the box (left side; the right side is the same, mirrored) */
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    top: -70px;
+    left: -65px;
+    width: 105px;
+    height: 140px;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='105' height='140' fill='white'%3E%3Cpath transform='translate(6 118)' d='M41.8955,6.4844 C38.5795,4.1654 35.1515,1.3384 31.2645,0.0774 C29.5885,-0.4666 28.0285,1.9834 29.4745,3.1524 C30.7365,4.1734 32.0435,5.1814 33.3675,6.1744 C29.8075,6.0614 26.1445,6.4264 22.7405,6.3914 C15.5325,6.3154 8.3125,6.0134 1.1085,6.3704 C-0.3705,6.4434 -0.3695,8.5874 1.1085,8.6674 C12.4545,9.2824 23.8295,9.0644 35.1635,9.5704 C33.9465,10.2614 32.6935,10.8984 31.4725,11.5974 C29.3935,12.7874 27.5165,13.9784 27.2475,16.5184 C27.1795,17.1514 27.8485,17.7294 28.4425,17.7134 C30.9825,17.6494 33.1195,15.8274 35.3035,14.7004 C37.8305,13.3974 40.2415,12.0914 42.3735,10.1864 C43.5865,9.1014 43.0645,7.3014 41.8955,6.4844'/%3E%3Cpath transform='translate(28 48) rotate(40) translate(-24 -10)' d='M46.4192,6.9457 C42.5172,2.3257 35.3672,1.9567 30.0112,0.0797 C28.5182,-0.4433 27.7342,1.7487 28.9732,2.5427 C32.8212,5.0147 37.6642,5.5097 41.4122,8.0087 C37.5862,9.1017 32.9032,8.4557 28.9902,8.4737 C26.1072,8.4867 23.2442,8.5267 20.3662,8.7137 C14.3562,9.1057 8.1142,9.8597 2.2602,8.0517 C0.9812,7.6567 0.4702,9.6077 1.7122,10.0407 C7.2152,11.9607 13.1482,11.4887 18.8722,11.1737 C21.9372,11.0047 24.9702,10.9327 28.0392,10.9477 C31.3022,10.9637 35.2752,10.5267 38.7852,10.9127 C37.0452,12.2227 35.1672,13.7497 34.1542,15.6417 C33.0262,17.7487 35.7212,19.9197 37.4852,18.2127 C39.0812,16.6687 40.2902,14.7887 41.9622,13.2807 C43.1292,12.2277 44.5512,11.3527 45.7012,10.2577 C46.7842,9.7217 47.4532,8.1697 46.4192,6.9457'/%3E%3Cpath transform='translate(89 24.5) rotate(70) translate(-21.5 -9)' d='M41.5586,5.2463 C38.0176,3.9283 34.9546,1.4883 31.4206,0.1143 C29.6516,-0.5737 28.8646,2.0283 30.2096,2.9843 C31.4546,3.8673 32.7566,4.6713 34.0656,5.4693 C29.6646,5.1613 25.0376,5.2973 20.8916,5.0283 C14.4266,4.6103 7.3736,3.7043 0.9746,4.9843 C-0.5684,5.2923 -0.1524,7.6173 1.3356,7.6543 C8.1316,7.8243 14.8496,7.7553 21.6496,8.2403 C25.4026,8.5083 29.9026,9.3283 34.1256,9.4503 C31.9166,10.5963 30.0106,11.9463 30.4836,14.8063 C30.6966,16.0943 32.3146,16.4763 33.3066,15.9543 C34.2136,15.4763 34.7196,14.6453 35.5106,14.0203 C36.3526,13.3553 37.3716,12.9033 38.3086,12.3903 C40.0696,11.4273 41.9536,10.3373 42.8696,8.4683 C43.5316,7.1163 42.9486,5.7633 41.5586,5.2463'/%3E%3C/svg%3E") 0 0 / 105px 140px no-repeat;
+  }
+  &::after { left: auto; right: -65px; transform: scaleX(-1); }
+}
+.quickswitcher_a1DYes {
+  position: relative;
+  padding: 20px 20px 0 !important;
+  border-radius: 8px;
+  /* old text above the box */
+  &::before {
+    content: "Search for servers, channels or DMs";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 30px);
+    text-align: center;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 500;
+    color: #fff;
+    pointer-events: none;
+  }
+  /* big grey input */
+  & .input_a1DYes {
+    box-sizing: border-box;
+    height: 70px !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    background: #72767d !important;
+    box-shadow: 0 8px 16px rgb(0 0 0 / 24%) !important;
+    font-size: 22px !important;
+    line-height: 70px !important;
+    font-weight: 400 !important;
+    color: #dcddde !important;
+    outline: none !important;
+    &::placeholder { color: rgb(255 255 255 / 30%) !important; }
+  }
+  & .scroller_a1DYes { margin-top: 16px !important; }
+  /* "LAST CHANNEL"-style section headers */
+  & .header_hm_rAU {
+    margin-top: 4px !important;
+    font-size: 12px !important;
+    line-height: 30px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    color: #b9bbbe !important;
+  }
+  /* result rows */
+  & .result_hm_rAU {
+    height: 34px;
+    border-radius: 3px !important;
+    background: none !important;
+    & .content_hm_rAU { padding: 0 10px !important; color: #b9bbbe !important; }
+    & .contentUnread_hm_rAU { color: #fff !important; }
+    & .name_hm_rAU, & .match_hm_rAU { font-size: 16px !important; font-weight: 500 !important; color: inherit !important; }
+    & .iconContainer_hm_rAU { width: 20px; margin-right: 5px !important; }
+    & .note_hm_rAU { margin-left: 0 !important; font-size: 10px !important; font-weight: 600 !important; text-transform: uppercase; color: #72767d !important; }
+    & .misc_hm_rAU, & .miscContainer_a1DYes { font-size: 14px !important; font-weight: 500 !important; color: #b9bbbe !important; }
+    &[aria-selected="true"] { background: rgb(79 84 92 / 32%) !important; }
+    &[aria-selected="true"] .content_hm_rAU { color: #dcddde !important; }
+    &[aria-selected="true"] .contentUnread_hm_rAU { color: #fff !important; }
+  }
+  /* PROTIP line */
+  & .protip_a1DYes {
+    padding: 10px 0 !important;
+    & .pro_xW8MJW { margin-right: 3px; font-size: 12px !important; line-height: 16px; font-weight: 600 !important; text-transform: uppercase; color: #43b581 !important; }
+    & .tip_xW8MJW { font-size: 12px !important; line-height: 16px; color: #dcddde !important; }
+    & .autocompleteQuerySymbol_a1DYes { padding: 2px !important; border-radius: 4px !important; background: #202225 !important; color: #dcddde !important; }
+    & a { color: #00b0f4 !important; }
+  }
+}
+/* darker backdrop behind it, like before */
+body:has(.quickswitcher_a1DYes) .scrim_od1dl1 { background: rgb(0 0 0 / 85%) !important; }
+/* ===== END Quick switcher ===== */
+
+/* ===== Friends list titles + New Group DM, old look ===== */
+/* "ONLINE — 1" / "ALL FRIENDS — 1": in line with the rows (Discord adds its own margin on the title) */
+.peopleList_wVFOQW .sectionTitle_wVFOQW > :is(h2, h3, div) { margin: 0 !important; padding: 0 !important; }
+.peopleListItem_y75PxA { padding: 12px 10px !important; }
+
+/* old "New Group DM" icon (speech bubble with a +) */
+.inviteToolbar_zrUwGA [aria-label="New Group DM"] svg {
+  background: currentColor;
+  color: #b9bbbe;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M20.998 0V3H23.998V5H20.998V8H18.998V5H15.998V3H18.998V0H20.998ZM2.99805 20V24L8.33205 20H14.998C16.102 20 16.998 19.103 16.998 18V9C16.998 7.896 16.102 7 14.998 7H1.99805C0.894047 7 -0.00195312 7.896 -0.00195312 9V18C-0.00195312 19.103 0.894047 20 1.99805 20H2.99805Z'/%3E%3C/svg%3E") center / 24px no-repeat;
+  & > * { display: none; }
+}
+.inviteToolbar_zrUwGA [aria-label="New Group DM"] { anchor-name: --od-gdm; }
+.inviteToolbar_zrUwGA [aria-label="New Group DM"]:hover svg { color: #dcddde; }
+
+/* the window: a small box under the icon, like the old "Select Friends" popout */
+body:has(.searchBar_Xe75gx) .scrim_od1dl1 { background: transparent !important; }
+.container_dvN-MP:has(.searchBar_Xe75gx) {
+  position: fixed !important;
+  position-anchor: --od-gdm;
+  top: calc(anchor(bottom) + 8px);
+  right: anchor(right);
+  left: auto;
+  width: 440px !important;
+  min-width: 0 !important;
+  max-width: 440px !important;
+  max-height: calc(100vh - 80px) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: #36393f !important;
+  box-shadow: 0 0 0 1px rgb(32 34 37 / 60%), 0 2px 10px 0 rgb(0 0 0 / 20%) !important;
+  /* "SELECT FRIENDS" */
+  & .header_dvN-MP { padding: 16px 16px 0 !important; }
+  & .headerTrailing_dvN-MP { display: none !important; }
+  & .header_dvN-MP h1 { display: block !important; height: 20px !important; font-size: 0 !important; line-height: 20px !important; }
+  & .header_dvN-MP h1::after { content: "Select Friends"; font-size: 16px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; color: #fff; }
+  & .bodySpacerTop_dvN-MP { padding-top: 4px !important; }
+  & .bodyControls_dvN-MP { padding: 0 16px 16px !important; }
+  & .subtitle_qdcC1y { margin: 0 !important; padding: 0 0 20px !important; }
+  & .subtitle_qdcC1y * { font-size: 12px !important; line-height: 16px !important; font-weight: 400 !important; color: #b9bbbe !important; }
+  /* search box */
+  & .searchBar_Xe75gx .wrapper_UcGqzv {
+    min-height: 34px !important;
+    padding: 1px !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    background: #202225 !important;
+    box-shadow: none !important;
+  }
+  & .searchBar_Xe75gx input { height: 32px !important; padding: 0 8px !important; font-size: 16px !important; color: #dcddde !important; }
+  & .searchBar_Xe75gx input::placeholder { color: #72767d !important; }
+  & .helperTextContainer_VhFsFg { display: none !important; }
+  /* friends list */
+  & .bodyList_dvN-MP { padding: 0 4px 0 12px !important; min-height: 0 !important; max-height: 252px !important; flex: 0 1 auto !important; height: auto !important; }
+  & .scrollerInner_Xe75gx { margin: 0 !important; }
+  & .friendWrapper_45OTue { height: auto !important; padding: 1px 0 !important; }
+  & .friendWrapper_45OTue > div {
+    height: 40px;
+    box-sizing: border-box;
+    padding: 6px 8px !important;
+    border-radius: 3px !important;
+    background: none !important;
+    color: #b9bbbe !important;
+  }
+  & .friendWrapper_45OTue:is(:hover, [aria-selected="true"], :focus-visible) > div,
+  & .friendWrapper_45OTue > div:hover { background: rgb(79 84 92 / 30%) !important; color: #fff !important; }
+  & .avatar_45OTue { width: 32px !important; height: 32px !important; }
+  & .match_45OTue { display: flex !important; flex-direction: row !important; align-items: baseline !important; margin: 0 10px !important; height: auto !important; }
+  & .nickname_45OTue { margin-right: 4px !important; font-size: 14px !important; line-height: 18px !important; font-weight: 600 !important; color: #dcddde !important; }
+  & .match_45OTue > :not(.nickname_45OTue), & .match_45OTue .discordTag_45OTue { font-size: 15px !important; line-height: 17px !important; font-weight: 500 !important; color: inherit !important; }
+  /* square checkbox */
+  & .checkboxOption_vTUVyc, & .checkboxIndicator_vTUVyc { width: 22px !important; height: 22px !important; }
+  & .checkboxIndicator_vTUVyc { box-sizing: border-box; border: 1px solid #72767d !important; border-radius: 3px !important; background: transparent !important; }
+  & .checkmark_vTUVyc { display: none !important; }
+  & .friendWrapper_45OTue[aria-checked="true"] .checkboxIndicator_vTUVyc { border-color: #7289da !important; background: #7289da !important; }
+  /* thin line, then the button */
+  & .bodySpacerBottom_dvN-MP { margin: 0 10px !important; padding: 0 !important; border-top: 1px solid rgb(255 255 255 / 4%) !important; }
+  & .actionBar_dvN-MP { padding: 20px !important; }
+  & .actionBar_dvN-MP .secondary_F7qvhY { display: none !important; }
+  & .actionBar_dvN-MP .primary_F7qvhY {
+    flex: 1 1 auto;
+    width: 100% !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    border: 0 !important;
+    border-radius: 3px !important;
+    background: #7289da !important;
+    & * { font-size: 14px !important; font-weight: 500 !important; }
+    &:hover { background: #677bc4 !important; }
+    &:disabled, &[aria-disabled="true"] { opacity: .5; }
+  }
+}
+/* ===== END New Group DM ===== */

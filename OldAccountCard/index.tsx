@@ -7,10 +7,12 @@
  */
 
 import { disableStyle, enableStyle } from "@api/Styles";
+import ErrorBoundary from "@components/ErrorBoundary";
 import { ModalRoot } from "@utils/modal";
 import { fetchUserProfile } from "@utils/discord";
 import definePlugin from "@utils/types";
-import { Alerts, AuthenticationStore, ContextMenuApi, createRoot, FluxDispatcher, GuildRoleStore, Menu, NavigationRouter, openModal, React, RestAPI, SelectedGuildStore, showToast, UserProfileStore, UserStore, useStateFromStores } from "@webpack/common";
+import { findByPropsLazy } from "@webpack";
+import { Alerts, ContextMenuApi, createRoot, FluxDispatcher, GuildRoleStore, Menu, NavigationRouter, openModal, React, RestAPI, SelectedGuildStore, showToast, UserProfileStore, UserStore, useStateFromStores } from "@webpack/common";
 
 import style from "./style.css?managed";
 
@@ -353,15 +355,17 @@ function goBackFromSearch() {
     document.querySelector<HTMLElement>('.container_67Xl1N .headerBar_Y0eJLL [aria-label="Back"]')?.click();
 }
 
+// Discord's own "join as a preview" action (the same one its Discover cards use), so the client
+// knows about the server before we open it. Opening an unknown server directly can crash Discord.
+const GuildActions = findByPropsLazy("joinGuild");
+
 async function openFoundGuild(g: FoundGuild) {
     try {
-        await RestAPI.put({
-            url: `/guilds/${g.id}/members/@me`,
-            query: { lurker: true, session_id: AuthenticationStore.getSessionId?.(), location: "Guild Discovery" },
-            body: {}
-        });
-    } catch { /* already in it, or it can't be previewed: just try to open it */ }
-    NavigationRouter.transitionTo(`/channels/${g.id}`);
+        await GuildActions.joinGuild(g.id, { lurker: true, source: "Guild Discovery" });
+        NavigationRouter.transitionToGuild(g.id);
+    } catch {
+        showToast({ text: "Could not open this server preview", variant: "critical" });
+    }
 }
 
 function splashUrl(g: FoundGuild) {
@@ -528,7 +532,7 @@ function syncSearch() {
     }
     if (query !== searchQuery) {
         searchQuery = query;
-        searchRoot!.render(<SearchView query={query} />);
+        searchRoot!.render(<ErrorBoundary noop><SearchView query={query} /></ErrorBoundary>);
     }
 }
 
@@ -566,7 +570,7 @@ function mount() {
     el.className = HEADER_CLASS;
     card.prepend(el);
     const root = createRoot(el);
-    root.render(<Header />);
+    root.render(<ErrorBoundary noop><Header /></ErrorBoundary>);
     roots.set(el, root);
 }
 
@@ -593,11 +597,10 @@ export default definePlugin({
             queued = true;
             requestAnimationFrame(() => {
                 queued = false;
-                cleanup();
-                if (document.querySelector(ANCHOR)) mount();
-                syncDiscover();
-                syncSearch();
-                colorOverwriteRoles();
+                // each part on its own, so a problem in one never breaks Discord or the others
+                for (const step of [cleanup, () => document.querySelector(ANCHOR) && mount(), syncDiscover, syncSearch, colorOverwriteRoles]) {
+                    try { step(); } catch (e) { console.error("[OldAccountCard]", e); }
+                }
             });
         });
         observer.observe(document.body, { childList: true, subtree: true });
