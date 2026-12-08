@@ -9,10 +9,10 @@
 import { disableStyle, enableStyle } from "@api/Styles";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { ModalRoot } from "@utils/modal";
-import { fetchUserProfile, openPrivateChannel } from "@utils/discord";
+import { fetchUserProfile } from "@utils/discord";
 import definePlugin from "@utils/types";
 import { filters, find, findByPropsLazy, findComponentByCodeLazy, waitFor } from "@webpack";
-import { Alerts, createRoot, DisplayProfileUtils, Menu, Tooltip, NavigationRouter, PresenceStore, FluxDispatcher, GuildMemberStore, GuildStore, openModal, React, RestAPI, SelectedGuildStore, showToast, UserProfileStore, UserStore, useStateFromStores } from "@webpack/common";
+import { Alerts, ChannelActionCreators, createRoot, DisplayProfileUtils, Menu, Tooltip, NavigationRouter, PresenceStore, FluxDispatcher, GuildMemberStore, GuildStore, openModal, React, RestAPI, SelectedGuildStore, showToast, UserProfileStore, UserStore, useStateFromStores } from "@webpack/common";
 
 import { PENCIL } from "./pencil";
 import { SHOP_ART, SHOP_BG } from "./shopArt";
@@ -1403,13 +1403,19 @@ function profileUserId(): string | null {
     }
     return null;
 }
+// Discord now wants { recipientIds } here: given just the id (the old way) it made a group with only you in it
+function openDM(userId: string) {
+    const actions = ChannelActionCreators as any;
+    try { actions.openPrivateChannel({ recipientIds: userId }); }
+    catch { actions.openPrivateChannel(userId); }
+}
 const profileMenuPatch = (children: any[]) => {
     const id = profileUserId();
     if (!id || id === UserStore.getCurrentUser()?.id) return;
     children.unshift(
         <Menu.MenuGroup>
             <Menu.MenuItem id="vc-od-message" label="Message" action={() => {
-                openPrivateChannel(id);
+                openDM(id);
                 document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", keyCode: 27, bubbles: true }));
             }} />
         </Menu.MenuGroup>
