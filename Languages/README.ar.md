@@ -16,6 +16,7 @@
 | [`main.css`](../main.css) | **الثيم كامل.** يحمّل الملفين الموجودين في مجلد `components/` باستخدام `@import`. استخدمه إذا لم تكن متأكدًا. |
 | [`components/layout.theme.css`](../components/layout.theme.css) | التصميم فقط (انظر بالأسفل). |
 | [`components/ProfileCard.theme.css`](../components/ProfileCard.theme.css) | بطاقات الملف الشخصي فقط (انظر بالأسفل). |
+| [`components/disabled-effects/profile-frame.css`](../components/disabled-effects/profile-frame.css) | يخفي إطارات البروفايل (الزينة المرسومة حول البطاقة كاملة) في كل البروفايلات. |
 | [`OldDiscover/`](../OldDiscover) | بلوقن صفحة بحث Discover القديمة. |
 | [`OldProfileCard/`](../OldProfileCard) | بلوقن تحتاجه بطاقات الملف الشخصي (صفحة الإعدادات ← Profiles وغيرها). |
 
@@ -35,6 +36,11 @@
 - **إيموجي الحالة:** كبير إذا كانت الحالة إيموجي فقط، ويظهر اسمه عند وضع الماوس عليه.
 - **الحسابات الخاصة (Private Profile):** شريط "Private Profile" فوق أعلى البنر، فيبقى كل شيء في مكانه.
 - **بطاقتك أنت:** قائمة صغيرة فقط عند الضغط على صورتك في الأسفل، و**Edit Profile** يفتح **الإعدادات ← Profiles**.
+
+### بدون إطارات البروفايل (`components/disabled-effects/profile-frame.css`)
+- إطارات البروفايل (مثل آذان القطة أو الذيل حول البطاقة كاملة) مخفية في كل البروفايلات: البطاقة الصغيرة، ونافذة البروفايل الكبيرة، واللوحة الجانبية، بدون أي مسافة زائدة حول البطاقة.
+- نافذة اختيار "Change Profile Frame" ما زالت تعرضها، فتقدر تختار إطارًا.
+- `main.css` يشغّل هذا الملف. تريد رؤية الإطارات؟ استخدم ملفات `components/` بدل `main.css` ولا تضف هذا الملف.
 
 ### الإعدادات ← Profiles (بلوقن `OldProfileCard`)
 - صفحة **Profiles** القديمة مع تبويبي **User Profile** / **Server Profiles** و**بطاقة معاينة** مباشرة.

@@ -14,6 +14,7 @@ New Discord features are not removed, they are only restyled.
 | [`main.css`](main.css) | **The whole theme.** It loads the two files in `components/` with `@import`. Use this one if you are not sure. |
 | [`components/layout.theme.css`](components/layout.theme.css) | Only the layout (see below). |
 | [`components/ProfileCard.theme.css`](components/ProfileCard.theme.css) | Only the profile cards (see below). |
+| [`components/disabled-effects/profile-frame.css`](components/disabled-effects/profile-frame.css) | Hides profile frames (decorations drawn around the whole card) on every profile. |
 | [`OldDiscover/`](OldDiscover) | Plugin for the old Discover search page. |
 | [`OldProfileCard/`](OldProfileCard) | Plugin needed by the profile cards (Settings → Profiles page and more). |
 
@@ -33,6 +34,11 @@ Use **either** `main.css` **or** the files in `components/`, not both. `main.css
 - **Status emoji:** big when your status is only an emoji, and its name shows when you point at it.
 - **Private profiles:** the "Private Profile" bar sits over the top of the banner, so everything else stays in place.
 - **Your own card:** only a small menu when you click your picture at the bottom; **Edit Profile** opens **Settings → Profiles**.
+
+### No profile frames (`components/disabled-effects/profile-frame.css`)
+- Profile frames (like cat ears or a tail around the whole card) are hidden on every profile: the small card, the big profile window and the side panel, with no extra space left around the card.
+- The "Change Profile Frame" picker still shows them, so you can still choose one.
+- `main.css` turns this on. Want to see frames? Use the files in `components/` instead of `main.css` and leave this one out.
 
 ### Settings → Profiles (`OldProfileCard` plugin)
 - The old **Profiles** page with a **User Profile** / **Server Profiles** tab and a live **preview card**.
