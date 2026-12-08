@@ -616,6 +616,11 @@ html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-pro
 /* long cards (many roles, activities, widgets): the parts keep their full height and the card scrolls,
    instead of the panel being squeezed so the roles slide under the message box */
 .user-profile-popout .inner_P1YEjQ > :is(.header_NOlkhE, .body_NOlkhE, .footer_NOlkhE) { flex-shrink: 0 !important; }
+/* cards with a profile frame: only the middle part scrolls (like Discord), so the frame stays on the card's edges.
+   (When the whole card scrolled, the frame scrolled with it and its bottom part, like a tail, landed on the roles.) */
+.user-profile-popout.custom-profile-frame .inner_P1YEjQ { overflow: visible !important; }
+.user-profile-popout.custom-profile-frame .inner_P1YEjQ > .body_NOlkhE { flex: 1 1 auto !important; min-height: 0 !important; overflow-x: hidden !important; overflow-y: auto !important; scrollbar-width: none !important; }
+.user-profile-popout.custom-profile-frame .inner_P1YEjQ > .body_NOlkhE::-webkit-scrollbar { display: none !important; }
 /* no "1 Mutual Server / Mutual Friends" line (old Discord had none) */
 .user-profile-popout .body_NOlkhE > .mutuals_PXYMZ1 { display: none !important; }
 /* your own card: no big "Edit Profile" button at the bottom (the pencil at the top still opens Settings > Profiles) */
