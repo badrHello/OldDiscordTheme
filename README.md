@@ -11,22 +11,22 @@ New Discord features are not removed, they are only restyled.
 
 | File | What it is |
 | --- | --- |
-| [`main.css`](main.css) | **Everything in one file** (layout + profile cards). Use this one if you are not sure. |
-| [`layout.theme.css`](layout.theme.css) | Only the layout (see below). |
-| [`ProfileCard.theme.css`](ProfileCard.theme.css) | Only the profile cards (see below). |
+| [`main.css`](main.css) | **The whole theme.** It loads the two files in `components/` with `@import`. Use this one if you are not sure. |
+| [`components/layout.theme.css`](components/layout.theme.css) | Only the layout (see below). |
+| [`components/ProfileCard.theme.css`](components/ProfileCard.theme.css) | Only the profile cards (see below). |
 | [`OldAccountCard/`](OldAccountCard) | Plugin needed by the layout (Discover search page and more). |
 | [`OldProfileCard/`](OldProfileCard) | Plugin needed by the profile cards (Settings → Profiles page and more). |
 
-Use **either** `main.css` **or** the two separate files, not both.
+Use **either** `main.css` **or** the files in `components/`, not both. `main.css` loads the two files from the internet (jsDelivr), so it always gets the newest version (jsDelivr can take up to 12 hours to show a new change).
 
-### Layout (`layout.theme.css`)
+### Layout (`components/layout.theme.css`)
 - **Server header:** the server banner without the glass effect, the server name on the left with a thin arrow on the right (it turns into an X while the menu is open), and the old black server menu with its icons on the right.
 - **Category names:** small capital letters, with the arrow first (like `▾ IMPORTANT STUFFS`).
 - **Channel list and server list:** the old colors, 48px round server icons (a rounded square on hover), green Add Server and Discover buttons, the old separators, a fixed channel list width.
 - **Your bar at the bottom:** flat, only under the channel list, your username under your name, the small mic and sound arrows only on hover.
 - **Discover page:** the old picture with the search box inside it, the categories in the left menu with icons, small server cards, and the old search results page (from the OldAccountCard plugin).
 
-### Profile cards (`ProfileCard.theme.css`)
+### Profile cards (`components/ProfileCard.theme.css`)
 - **Small card** (click someone in the member list): the old card with the banner, the picture with its ring, the badges in a small box under the banner, the status under the name, **BIO**, roles, and the message box. With Nitro profile colors you get the tall banner and the colored edge, like before. All-black profiles stay fully black.
 - **Big profile:** the old 600px window with the tall banner, the old **User Info** tab, Board and Activity that fit inside the window, **Add Friend** without the icon, and **Message** in the **⋯** menu.
 - **Badges:** the box fits 1, 2 or many badges, and Discord's own tooltips show when you point at a badge.
@@ -56,12 +56,18 @@ Pick **one** way:
    ```
    https://raw.githubusercontent.com/badrHello/OldDiscordTheme/main/main.css
    ```
-   Want only one part? Use `layout.theme.css` or `ProfileCard.theme.css` in the link instead of `main.css`.
+   Want only one part? Use one of these links instead:
+   ```
+   https://raw.githubusercontent.com/badrHello/OldDiscordTheme/main/components/layout.theme.css
+   https://raw.githubusercontent.com/badrHello/OldDiscordTheme/main/components/ProfileCard.theme.css
+   ```
 
 **B. Theme file**
 1. Download [`main.css`](main.css) (open the file, then the download button).
 2. Open **User Settings → Vencord → Themes → Open Themes Folder** and put the file there (browser: **Upload Theme**).
 3. Click **Load missing Themes** (or restart Discord) and turn **OldDiscordTheme** on.
+
+   `main.css` needs the internet (it loads the two files in `components/`). To use the theme offline, put the two files from `components/` in the themes folder instead.
 
 ### 2. The plugins
 The theme needs two plugins: **OldAccountCard** (for the layout) and **OldProfileCard** (for the profile cards). Vencord only loads extra plugins when you build it yourself:
@@ -92,14 +98,14 @@ When you update Vencord later (`git pull`), build again. The plugin folders stay
 ---
 
 ## What's new (version 2.0)
-- The theme is now split in two: **`layout.theme.css`** and **`ProfileCard.theme.css`**, plus **`main.css`** with both together.
+- The theme is now split in two: **`components/layout.theme.css`** and **`components/ProfileCard.theme.css`**, and **`main.css`** loads both.
 - The layout file only keeps the server header, category names, server list, channel list, your bar and Discover. The other restyles (settings, friends, calls, quick switcher...) were removed.
 - New **OldProfileCard** plugin and profile cards (see above).
 
 ---
 
 ## Problems?
-- **Nothing changed:** make sure the theme is on, and that only one copy of it is on (not `main.css` and the separate files together).
+- **Nothing changed:** make sure the theme is on, and that only one copy of it is on (not `main.css` and the `components/` files together).
 - **Settings → Profiles looks like new Discord / no preview card:** the OldProfileCard plugin is not installed or not turned on.
 - **Discover search page looks new:** the OldAccountCard plugin is not installed or not turned on.
 - **Some parts look new again:** Discord changes its class names from time to time. Open an issue with a screenshot.
