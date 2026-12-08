@@ -548,7 +548,7 @@
 .vc-od-status * { all: revert; font: inherit; color: inherit; }
 .vc-od-status img { width: 16px; height: 16px; flex: none; object-fit: contain; }
 /* a status that is only an emoji: the emoji big (48px), like old Discord */
-.vc-od-status.vc-od-status-big img { width: 48px; height: 48px; }
+.vc-od-status.vc-od-status-big img { width: 48px !important; height: 48px !important; max-width: none !important; max-height: none !important; }
 .vc-od-status svg { width: 16px; height: 16px; flex: none; }
 .vc-od-status-add { display: none !important; }
 .theme-light .vc-od-status { color: #313338; }

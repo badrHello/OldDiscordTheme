@@ -1241,6 +1241,8 @@ function syncStatusLine() {
         line.dataset.key = key;
         line.append(...[...source.childNodes].map(n => n.cloneNode(true)));
         for (const img of line.querySelectorAll<HTMLImageElement>("img[alt]")) if (img.alt.trim()) img.dataset.odTip = img.alt;
+        // big emoji: a sharper copy of the picture (Discord loads it at 44px)
+        if (onlyEmoji) for (const img of line.querySelectorAll<HTMLImageElement>("img")) img.src = img.src.replace(/([?&]size=)\d+/, (_, p) => p + "96");
         line.onclick = () => clickRealStatus(card, modal ? ".profileHeader_s3DB6Y" : ".header_NOlkhE");
         place.append(line);
     }
