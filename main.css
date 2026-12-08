@@ -7,7 +7,7 @@
  */
 
 /* Layout: server header and menu, category names, server list, channel list, your bar, Discover */
-@import url("https://cdn.jsdelivr.net/gh/badrHello/OldDiscordTheme@2fa74bc/components/layout.theme.css");
+@import url("https://cdn.jsdelivr.net/gh/badrHello/OldDiscordTheme@21839a9/components/layout.theme.css");
 
 /* Profile cards: small card, big profile, badges, status, private profiles */
-@import url("https://cdn.jsdelivr.net/gh/badrHello/OldDiscordTheme@2fa74bc/components/ProfileCard.theme.css");
+@import url("https://cdn.jsdelivr.net/gh/badrHello/OldDiscordTheme@21839a9/components/ProfileCard.theme.css");
