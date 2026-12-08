@@ -430,6 +430,7 @@ function finishPicker() {
         if (pickerState) return;
         if (editorRoot() && ++tries < 30) return void setTimeout(done, 100);
         document.documentElement.removeAttribute("data-vc-od-picker");
+        document.documentElement.removeAttribute("data-vc-od-saving");
     };
     setTimeout(done, 100);
 }
@@ -451,6 +452,7 @@ function syncPickerMode() {
         return;
     }
     pickerState.closing = true;
+    document.documentElement.setAttribute("data-vc-od-saving", "");
     // the change is saved right away (Discord's own Save, in the hidden editor), then the editor closes
     if (!hasDiscordChanges()) { finishPicker(); return; }
     clickEditorButton("Save").then(clicked => (clicked ? waitSaved() : Promise.resolve(false)).then(() => finishPicker()));
@@ -458,8 +460,10 @@ function syncPickerMode() {
 
 // Discord sometimes asks "Wait! Are you human?" when a profile is saved: while that check is open we keep waiting
 // (it is yours to answer), and only then close the hidden editor
-const humanCheckOpen = () => !!document.querySelector('iframe[src*="hcaptcha"], iframe[title*="hCaptcha"]')
-    || [...document.querySelectorAll<HTMLElement>('[role="dialog"]')].some(d => /are you human/i.test(d.textContent ?? ""));
+// (only a real, visible "Are you human?" window counts: hCaptcha keeps a hidden frame on the page all the time,
+// which made saving wait for minutes behind a dark screen)
+const humanCheckOpen = () => [...document.querySelectorAll<HTMLElement>('[role="dialog"]')]
+    .some(d => /are you human/i.test(d.textContent ?? "") && d.getBoundingClientRect().height > 0);
 function waitSaved() {
     return new Promise<boolean>(resolve => {
         const start = Date.now();
@@ -524,6 +528,7 @@ function usePending() {
 function runEditorButton(text: "Save" | "Reset") {
     return new Promise<boolean>(resolve => {
         document.documentElement.setAttribute("data-vc-od-picker", "");
+        document.documentElement.setAttribute("data-vc-od-saving", "");
         pickerState = null;
         openDiscordEditor();
         clickEditorButton(text, 8000).then(async clicked => {
@@ -922,7 +927,8 @@ function MainProfile({ user, profile }: { user: any; profile: any; }) {
     const [draft, setDraft] = React.useState(init);
     const [saving, setSaving] = React.useState(false);
     React.useEffect(() => setDraft(init), [init]);
-    const set = (k: keyof typeof init) => (e: any) => setDraft(d => ({ ...d, [k]: e.currentTarget.value }));
+    // read the text right away: by the time React runs the update, the event is already gone (that blanked the page)
+    const set = (k: keyof typeof init) => (e: any) => { const value = e.currentTarget.value; setDraft(d => ({ ...d, [k]: value })); };
     const setColor = (k: "primary" | "accent" | "color", hex: string) => setDraft(d => ({ ...d, [k]: hex.toLowerCase() }));
     const ownDirty = (Object.keys(init) as (keyof typeof init)[]).some(k => draft[k] !== init[k]);
     // what you picked in Discord's pickers (decoration, nameplate, effect, name style) and haven't saved yet
@@ -1126,9 +1132,10 @@ function renderProfiles() {
         removeProfilesPage();
         const el = document.createElement("div");
         el.className = "vc-od-profiles";
+        for (const type of ["keydown", "keypress", "keyup"]) el.addEventListener(type, e => { if ((e as KeyboardEvent).key !== "Escape") e.stopPropagation(); });
         content.append(el);
         const root = createRoot(el);
-        root.render(<ErrorBoundary noop><ProfilesPage /></ErrorBoundary>);
+        root.render(<ErrorBoundary><ProfilesPage /></ErrorBoundary>);
         profilesRoot = { el, root };
     } else {
         removeProfilesPage();
@@ -1388,6 +1395,7 @@ export default definePlugin({
         document.documentElement.removeAttribute("data-vc-od");
         document.querySelectorAll(".vc-od-status-item").forEach(e => e.remove());
         document.documentElement.removeAttribute("data-vc-od-picker");
+        document.documentElement.removeAttribute("data-vc-od-saving");
         pickerState = null;
         profilesOpen = false;
         removeProfilesPage();

@@ -566,6 +566,8 @@ html[data-vc-od-picker] .root_ZhNJfE:has(.layoutContainer_s3DB6Y > .editingPanel
 /* ...and its dark backdrop too, so the page doesn't go dim while it saves; clicks go through to the page */
 html[data-vc-od-picker] .scrim_od1dl1:has(+ .layer_C_WHpX .editingPanel_s3DB6Y) { opacity: 0 !important; pointer-events: none !important; }
 html[data-vc-od-picker] .layer_C_WHpX:has(.editingPanel_s3DB6Y) { pointer-events: none !important; }
+/* while the plugin saves your pick in the background: no dark screen at all (the picker windows keep theirs) */
+html[data-vc-od-saving] .scrim_od1dl1 { opacity: 0 !important; pointer-events: none !important; transition: none !important; }
 
 /* your status line in the account menu: emoji and text on one line, cut with "..." when it is long */
 .vc-od-status-item-text { display: flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
