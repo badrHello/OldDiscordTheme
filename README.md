@@ -17,7 +17,7 @@ New Discord features are not removed, they are only restyled.
 | [`OldDiscover/`](OldDiscover) | Plugin for the old Discover search page. |
 | [`OldProfileCard/`](OldProfileCard) | Plugin needed by the profile cards (Settings → Profiles page and more). |
 
-Use **either** `main.css` **or** the files in `components/`, not both. `main.css` loads the two files from the internet (jsDelivr), so it always gets the newest version (jsDelivr can take up to 12 hours to show a new change).
+Use **either** `main.css` **or** the files in `components/`, not both. `main.css` loads the two files from the internet (jsDelivr). Its links point to the exact newest version, and they are updated with every change, so new fixes show up right away.
 
 ### Layout (`components/layout.theme.css`)
 - **Server header:** the server banner without the glass effect, the server name on the left with a thin arrow on the right (it turns into an X while the menu is open), and the old black server menu with its icons on the right.
