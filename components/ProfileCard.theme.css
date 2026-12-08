@@ -90,8 +90,8 @@
 /* Custom status: the plugin shows it as a line under the name (old Discord); Discord's bubble is hidden.
    The bio keeps Discord's own "Bio" title. */
 
-/* ===== Profile popout: the 2022 user card ===== */
-/* Exact values from the 2022 Discord client:
+/* ===== Profile popout: the old user card ===== */
+/* Exact values from old Discord:
    - no Nitro colors: #232428 card, 60px banner (banner color), #111214 inner panel
    - Nitro colors: 4px gradient edge, 90px banner without a picture / 120px with one,
      the primary color behind the banner fading to the accent color, 60% dark (or light) layer,
@@ -127,7 +127,7 @@
     --od-pill-line: rgb(255 255 255 / 20%);
     padding: 4px !important;
     background: linear-gradient(var(--profile-gradient-primary-color), var(--profile-gradient-secondary-color)) !important;
-    /* no grey edge: an all-black profile stays all black, like 2022 */
+    /* no grey edge: an all-black profile stays all black, like old Discord */
     box-shadow: 0 0 16px 3px rgb(0 0 0 / 20%) !important;
   }
   &.custom-user-profile-theme .inner_P1YEjQ {
@@ -160,7 +160,7 @@
   & .body_NOlkhE { max-height: none !important; overflow: visible !important; mask: none !important; -webkit-mask: none !important; }
 
   /* banner and picture */
-  /* header: banner + 22px without profile colours, banner + 30px with them (2022) */
+  /* header: banner + 22px without profile colours, banner + 30px with them (old Discord) */
   & .header_NOlkhE { height: calc(var(--od-bh) + 22px) !important; min-height: 0 !important; }
   &.custom-user-profile-theme .header_NOlkhE { height: calc(var(--od-bh) + 30px) !important; }
   & .banner_vNEdYY { height: var(--od-bh) !important; min-height: 0 !important; }
@@ -237,7 +237,7 @@
   & section:has(> .headings_NcvRRg) > .roleListContainer_xL50-d::before { display: none; }
   /* empty bits Discord leaves in the panel make gaps: hide them */
   & :is(.body_NOlkhE, .body_nitlyF) > :empty { display: none !important; }
-  /* role pills like 2022: 22px, 4px corners, a thin border */
+  /* role pills like old Discord: 22px, 4px corners, a thin border */
   & .role_xL50-d {
     box-sizing: border-box !important;
     height: 22px !important;
@@ -262,7 +262,7 @@
     border-radius: 0 0 8px 8px;
     background: var(--od-panel);
   }
-  /* the message box: 42px with a thin line, like 2022 */
+  /* the message box: 42px with a thin line, like old Discord */
   & .footer_NOlkhE .channelTextArea_2x8-Qn {
     min-height: 40px !important;
     border: 1px solid var(--od-line) !important;
@@ -271,7 +271,7 @@
     box-shadow: none !important;
   }
 
-  /* your own card from the account panel: only the menu, like the 2022 account menu (picture, name and bio are hidden) */
+  /* your own card from the account panel: only the menu, like the old account menu (picture, name and bio are hidden) */
   &:has(> .inner_P1YEjQ > .body_nitlyF > .menus_nitlyF) {
     width: 220px !important;
     padding: 0 !important;
@@ -305,8 +305,8 @@
 /* ===== END Profile popout ===== */
 
 
-/* ===== Big profile window: the 2022 profile ===== */
-/* One 600px card like 2022: banner across the top (106px, 212px with a picture), 120px picture with a ring,
+/* ===== Big profile window: the old profile ===== */
+/* One 600px card like old Discord: banner across the top (106px, 212px with a picture), 120px picture with a ring,
    badges next to it, Send Message on the right, then one panel: name, tabs (User Info first), the open tab.
    Nitro profile colors are kept, like on the small card. (The profile editor is left as it is.) */
 :is(.layoutContainer_s3DB6Y:not(:has(> .editingPanel_s3DB6Y)), html[data-vc-od]:not([data-vc-od-picker]) .layoutContainer_s3DB6Y) > .user-profile-modal-v2 {
@@ -393,25 +393,25 @@
      (8px banner corners inside a 6px box left light gaps in the top corners) */
   &.custom-user-profile-theme .inner_P1YEjQ { border-radius: 4px !important; }
   &.custom-user-profile-theme :is(.profileHeaderBannerContainer_s3DB6Y, .profileHeader_s3DB6Y .container_Pi_vdk, .profileHeader_s3DB6Y .banner_vNEdYY, .profileHeader_s3DB6Y .banner_s9bWOi) { border-radius: 4px 4px 0 0 !important; }
-  /* 120px picture with an 8px ring: 22px from the left, its middle 5px above the bottom of the banner (2022) */
+  /* 120px picture with an 8px ring: 22px from the left, its middle 5px above the bottom of the banner (old Discord) */
   & .profileHeader_s3DB6Y .avatar_WRLIGC {
     top: calc(var(--od-bh) - 65px) !important;
     left: 22px !important;
     border-radius: 50% !important;
     background: var(--od-ring);
-    /* Discord draws it at 96px: made 120px like 2022 (the ring is 8px after scaling) */
+    /* Discord draws it at 96px: made 120px like old Discord (the ring is 8px after scaling) */
     transform: scale(1.25);
     transform-origin: 0 0;
     box-shadow: 0 0 0 6.4px var(--od-ring);
   }
   & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA img { width: 24px !important; height: 24px !important; max-width: none !important; }
-  /* badges: a box next to the picture, like 2022 (Send Message sits on the right) */
+  /* badges: a box next to the picture, like old Discord (Send Message sits on the right) */
   & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA:not(:empty) { position: absolute !important; top: calc(var(--od-bh) + 21px) !important; left: 160px !important; right: auto !important; border-radius: 8px !important; background: var(--od-panel) !important; padding: 2px 4px !important; gap: 2px !important; max-width: none !important; }
 
   /* your own profile: Discord's banner pencil, moved off the close button */
   & .editButton_Pi_vdk { top: 12px !important; right: 48px !important; }
 
-  /* Discord's first button (Message / Add Friend) in 2022 green, and the ⋮ button: on the right, level with the badges */
+  /* Discord's first button (Message / Add Friend) in the old green, and the ⋮ button: on the right, level with the badges */
   & .profileButtons_s3DB6Y {
     position: absolute !important;
     z-index: 2;
@@ -443,14 +443,14 @@
     color: var(--od-head) !important;
   }
 
-  /* one panel, like 2022: name, then the tabs (User Info, Mutual Friends, Mutual Servers...), then the open tab */
+  /* one panel, like old Discord: name, then the tabs (User Info, Mutual Friends, Mutual Servers...), then the open tab */
   & .profileContentColumns_s3DB6Y {
     display: flex !important;
     flex-direction: column !important;
     min-height: calc(var(--od-bh) + 472px) !important;
   }
   & :is(.profile_s3DB6Y, .profileBody_s3DB6Y, .container_y4ZEM5, .tabListScroller_y4ZEM5, .tabBarPanel_y4ZEM5) { display: contents !important; }
-  /* header: banner + 63px, then the panel 16px lower (2022) */
+  /* header: banner + 63px, then the panel 16px lower (old Discord) */
   & .profileHeader_s3DB6Y { order: 0; flex: none; height: calc(var(--od-bh) + 79px) !important; }
   & .profileBody_s3DB6Y > *, & .top_6zZYhF, & .tabBarPanel_y4ZEM5 > :not(.hiddenVisually_FX8kaC) {
     box-sizing: border-box;
@@ -470,7 +470,7 @@
     overflow-x: auto !important;
     scrollbar-width: none !important;
     border: 0 !important;
-    /* the line under the tabs stops 12px from each side, like 2022 */
+    /* the line under the tabs stops 12px from each side, like old Discord */
     background: linear-gradient(var(--od-line), var(--od-line)) 12px 100% / calc(100% - 24px) 1px no-repeat, var(--od-panel) !important;
     & > [role="tab"] {
       flex: none !important;
@@ -490,11 +490,11 @@
       &:hover { color: #dbdee1 !important; }
     }
   }
-  /* 2022 had 3 tabs 40px apart; with more tabs the space between them shrinks so they all fit */
+  /* old Discord had 3 tabs 40px apart; with more tabs the space between them shrinks so they all fit */
   & .top_6zZYhF:has(> [role="tab"]:nth-child(5)) { gap: 28px !important; }
   & .top_6zZYhF:has(> [role="tab"]:nth-child(6)) { gap: 20px !important; }
   & .top_6zZYhF:has(> [role="tab"]:nth-child(7)) { gap: 10px !important; }
-  /* light profile colours: dark gray tabs like 2022 (light gray could not be seen) */
+  /* light profile colours: dark gray tabs like old Discord (light gray could not be seen) */
   &.theme-light .top_6zZYhF > [role="tab"] { color: #4e5058 !important; }
   &.theme-light .top_6zZYhF > [role="tab"]:hover { color: #060607 !important; }
   &[data-od-tab] .top_6zZYhF > .selected_6zZYhF,
@@ -502,7 +502,7 @@
   /* User Info: titles 8px over their text, 16px between the parts */
   & .profileBody_s3DB6Y > section { order: 3; padding-top: 0 !important; padding-bottom: 16px !important; }
   & .profileBody_s3DB6Y > section:nth-child(1 of section) { padding-top: 16px !important; }
-  /* the buttons are not part of the panel: no panel margin or padding, so they sit 16px from the right like 2022 */
+  /* the buttons are not part of the panel: no panel margin or padding, so they sit 16px from the right like old Discord */
   & .profileBody_s3DB6Y > .profileButtons_s3DB6Y { margin: 0 !important; padding: 0 !important; background: none !important; }
   & .tabBarPanel_y4ZEM5 > * { order: 4; height: auto !important; max-height: none !important; padding-top: 16px !important; padding-bottom: 16px !important; overflow: visible !important; }
   /* (the panel's "0 12px" padding above is more specific, so the 16px top and bottom are set again here: Board text was stuck to the tabs) */
@@ -510,11 +510,11 @@
   /* User Info open: your info shows, Discord's tab is hidden; another tab open: the other way round */
   &:not([data-od-tab]) .tabBarPanel_y4ZEM5 > * { display: none !important; }
   &[data-od-tab] .profileBody_s3DB6Y > section { display: none !important; }
-  /* the bottom of the panel stretches down, so the window keeps its 2022 height */
+  /* the bottom of the panel stretches down, so the window keeps its old height */
   & .profileContentColumns_s3DB6Y::after { content: ""; order: 9; flex: 1 0 16px; margin: 0 16px 16px; border-radius: 0 0 8px 8px; background: var(--od-panel); }
   & .profileBody_s3DB6Y > :empty { display: none !important; }
 
-  /* titles and text like 2022 */
+  /* titles and text like old Discord */
   & .profileBody_s3DB6Y .section_NcvRRg h2,
   & .profileBody_s3DB6Y :is(h1, h2, h3).defaultColor_MMUIw6:not([class*="heading-xl"]) {
     margin-bottom: 8px !important;
@@ -526,14 +526,14 @@
     color: var(--od-head) !important;
   }
   & .profileBody_s3DB6Y :is(.userTag_C2XpHA, .userTagUsername_C2XpHA) { font-size: 14px !important; font-weight: 500 !important; color: var(--od-head) !important; }
-  /* role pills like 2022: 22px, 4px corners, a thin border */
+  /* role pills like old Discord: 22px, 4px corners, a thin border */
   & .profileBody_s3DB6Y .role_xL50-d { height: 22px !important; border: 1px solid var(--od-pill-line) !important; border-radius: 4px !important; background: var(--od-pill) !important; font-size: 12px !important; }
   & .profileBody_s3DB6Y .role_xL50-d > .roleName_xL50-d { font-weight: 500 !important; color: var(--od-head) !important; }
   & .profileBody_s3DB6Y .role_xL50-d > :is(.roleCircle_7RsUnm, .roleCircle_qs3nO2)::after { display: none !important; }
 }
 .layoutContainer_s3DB6Y:not(:has(> .editingPanel_s3DB6Y)):has(> .user-profile-modal-v2) { display: grid !important; place-items: center; width: auto !important; }
 /* your own full profile: Discord opens it as the editor. With the plugin, editing happens in
-   Settings > Profiles, so it is shown like everyone else's 2022 profile instead */
+   Settings > Profiles, so it is shown like everyone else's old profile instead */
 html[data-vc-od]:not([data-vc-od-picker]) .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) {
   display: grid !important;
   grid-template-columns: auto !important;
@@ -553,9 +553,9 @@ html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-pro
 .root_ZhNJfE:has(.user-profile-modal-v2) .modalHeaderButtons_ZhNJfE { display: none !important; }
 /* no Message icon next to Add Friend: "Message" is in the ⋮ menu instead (OldProfileCard plugin) */
 .user-profile-modal-v2 .profileButtons_s3DB6Y > span:has(> button[aria-label="Message"]) { display: none !important; }
-/* Add Friend without the icon, like 2022 */
+/* Add Friend without the icon, like old Discord */
 .user-profile-modal-v2 .profileButtons_s3DB6Y > button.primary_F7qvhY:first-child .icon_F7qvhY { display: none !important; }
-/* badges: only the 2022 box, no extra soft box from Discord behind it */
+/* badges: only the old box, no extra soft box from Discord behind it */
 :is(.user-profile-modal-v2, .user-profile-popout) .usernameAndPronounsRow_C2XpHA > .container_IqWmhA::before { display: none !important; }
 /* tab pages (Board, Activity...): as wide as the panel, not the whole card, so nothing sticks out */
 .user-profile-modal-v2 .tabBarPanel_y4ZEM5 > * { width: auto !important; min-width: 0 !important; max-width: none !important; align-self: stretch !important; }
@@ -572,13 +572,13 @@ html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-pro
   text-transform: uppercase;
   color: var(--od-head, #f2f3f5);
 }
-/* the section already puts 8px between its parts: 6px under the heading on the small card, like 2022 */
+/* the section already puts 8px between its parts: 6px under the heading on the small card, like old Discord */
 .user-profile-popout section.section_NcvRRg:has(> .descriptionClamp_BcddaK)::before { margin-bottom: -2px; }
 
 /* no Nitro icon next to section titles (like SERVER BIO) on the big profile */
 .user-profile-modal-v2 .profileBody_s3DB6Y .section_NcvRRg > :first-child > :first-child > :not(:first-child) { display: none !important; }
 /* the small previews inside Discord's own pickers (Change Profile Effect, Display Name Style...) use another picture
-   element: it gets the same 2022 ring and place as the real cards (without it the round edge looked cut) */
+   element: it gets the same old ring and place as the real cards (without it the round edge looked cut) */
 .user-profile-popout .avatar_zNeEEq { top: calc(var(--od-bh) - 44px) !important; left: 22px !important; border-radius: 50% !important; background: var(--od-ring); box-shadow: 0 0 0 6px var(--od-ring); }
 .user-profile-popout.custom-user-profile-theme .avatar_zNeEEq { top: calc(var(--od-bh) - 48px) !important; left: 18px !important; }
 /* small card of a private profile: the "Private Profile" bar lies over the top of the banner, so the badges and
@@ -586,7 +586,7 @@ html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-pro
 .user-profile-popout .banner_B_p0HC { position: absolute !important; top: 0 !important; inset-inline: 0 !important; z-index: 3 !important; margin: 0 !important; border-radius: 8px 8px 0 0 !important; }
 .user-profile-popout.custom-user-profile-theme .banner_B_p0HC { border-radius: 4px 4px 0 0 !important; }
 
-/* the "What's on your mind?" / "Add a status" prompt bubble: 2022 had none, so it is never shown on the banner
+/* the "What's on your mind?" / "Add a status" prompt bubble: old Discord had none, so it is never shown on the banner
    (with the OldProfileCard plugin you add a status from the line under your name instead) */
 :is(.user-profile-popout, .user-profile-modal-v2) :is(.container_rmCN9_, .referenceContainer_rmCN9_):has(.addStatusPrompt_rmCN9_, .italicPrompt_rmCN9_) { display: none !important; }
 
@@ -594,15 +594,15 @@ html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-pro
 /* long cards (many roles, activities, widgets): the parts keep their full height and the card scrolls,
    instead of the panel being squeezed so the roles slide under the message box */
 .user-profile-popout .inner_P1YEjQ > :is(.header_NOlkhE, .body_NOlkhE, .footer_NOlkhE) { flex-shrink: 0 !important; }
-/* no "1 Mutual Server / Mutual Friends" line (2022 had none) */
+/* no "1 Mutual Server / Mutual Friends" line (old Discord had none) */
 .user-profile-popout .body_NOlkhE > .mutuals_PXYMZ1 { display: none !important; }
 /* your own card: no big "Edit Profile" button at the bottom (the pencil at the top still opens Settings > Profiles) */
 .user-profile-popout .footer_NOlkhE:has(> button.fullWidth_F7qvhY) { display: none !important; }
-/* badge box sized to the badges, 1, 2 or many: 22px badges 2px apart, 4px around (2022) */
+/* badge box sized to the badges, 1, 2 or many: 22px badges 2px apart, 4px around (old Discord) */
 .user-profile-popout .usernameAndPronounsRow_C2XpHA > .container_IqWmhA:not(:empty) { padding: 4px !important; gap: 2px !important; }
 .user-profile-popout .usernameAndPronounsRow_C2XpHA > .container_IqWmhA > :not(.hiddenVisually_FX8kaC) { flex: none !important; }
 .user-profile-popout .usernameAndPronounsRow_C2XpHA > .container_IqWmhA img { width: 22px !important; height: 22px !important; max-width: none !important; }
-/* big profile: 24px badges 2px apart, 2px 4px around (2022) */
+/* big profile: 24px badges 2px apart, 2px 4px around (old Discord) */
 .user-profile-modal-v2 .usernameAndPronounsRow_C2XpHA > .container_IqWmhA > :not(.hiddenVisually_FX8kaC) { flex: none !important; }
 
 /* ===== Discord's profile editor: only a small window now ===== */

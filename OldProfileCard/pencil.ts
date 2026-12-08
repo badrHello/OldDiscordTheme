@@ -1,5 +1,5 @@
 /*
- * The pencil picture Discord showed in the "Customizing My Profile" preview (2022).
+ * The pencil picture Discord showed in the "Customizing My Profile" preview (old Discord).
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 

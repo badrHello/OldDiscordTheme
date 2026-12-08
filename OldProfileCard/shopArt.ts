@@ -1,5 +1,5 @@
 /*
- * Pictures of the 2022 "Give your profile a fresh look" box on Settings > Profiles.
+ * Pictures of the old "Give your profile a fresh look" box on Settings > Profiles.
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 

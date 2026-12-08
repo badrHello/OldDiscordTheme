@@ -99,8 +99,8 @@
 .vc-old-crop-apply:hover { background: #677bc4; }
 .vc-old-crop-apply:disabled { opacity: .5; cursor: not-allowed; }
 
-/* ===== Settings > Profiles (the 2022 page) ===== */
-/* exact values from the 2022 client: 307px form + 348px preview, sections with a thin line,
+/* ===== Settings > Profiles (the old page) ===== */
+/* exact values from old Discord: 307px form + 348px preview, sections with a thin line,
    12px gray titles, #1e1f22 boxes, #5865f2 buttons */
 .container_NdjzJd.vc-od-profiles-on .item_xyJHva.active_xyJHva:not(.vc-od-profiles-item) { background: none !important; color: #b5bac1 !important; }
 .vc-od-profiles-item { cursor: pointer; }
@@ -168,7 +168,7 @@
 .vc-od-prof-button:active { background: #3c45a5; }
 .vc-od-prof-link { height: 32px; padding: 2px 16px; border: 0; background: none; color: #fff; font-size: 14px; font-weight: 500; cursor: pointer; }
 .vc-od-prof-link:hover { text-decoration: underline; }
-/* banner color (no Nitro) and Profile Theme swatches, copied from 2022:
+/* banner color (no Nitro) and Profile Theme swatches, copied from old Discord:
    69x50 swatch, 4px corners, 14px pencil 4px from the corner, 12px label 4px under, 16px apart */
 .vc-od-prof-swatches { display: flex; margin-top: 8px; }
 .vc-od-swatch-wrap { position: relative; width: 69px; margin-right: 16px; text-align: center; }
@@ -186,7 +186,7 @@
 }
 .vc-od-swatch svg { position: absolute; top: 4px; right: 4px; }
 .vc-od-swatch-label { margin-top: 4px; font-size: 12px; line-height: 16px; color: #b5bac1; cursor: pointer; }
-/* the 2022 colour picker: 220px wide, 16px padding, #313338 with a #1e1f22 edge, opens 8px to the right of the swatch */
+/* the old colour picker: 220px wide, 16px padding, #313338 with a #1e1f22 edge, opens 8px to the right of the swatch */
 .vc-od-cp {
     position: absolute;
     top: 0;
@@ -274,7 +274,7 @@
 .vc-od-prof-save:hover { background: #1a6334; }
 .vc-od-prof-savebar button:disabled { opacity: .5; cursor: default; }
 
-/* the 2022 preview card, measured on the 2022 client:
+/* the old preview card, measured on old Discord:
    no profile colours: 340px, #232428, 60px banner, picture 22px from the left and 16px from the top
    profile colours: 348px with a 4px gradient edge, 90px banner (120px with a picture), 60% dark (or light) layer */
 .vc-od-card {
@@ -459,7 +459,7 @@
 .vc-od-card-badges > div { display: flex !important; flex-wrap: wrap; justify-content: flex-end; gap: 2px !important; margin: 0 !important; padding: 0 !important; background: none !important; }
 .vc-od-card-badges > div > * { display: flex; }
 .vc-od-card-badges > div img { width: 22px !important; height: 22px !important; }
-/* Discord gives its badge row its own soft box (the "fog") and padding: the 2022 box is enough */
+/* Discord gives its badge row its own soft box (the "fog") and padding: the old box is enough */
 .vc-od-card-badges > div::before { display: none !important; }
 .vc-od-card-badges :is(.unreadDot_IqWmhA, .editButton_IqWmhA) { display: none !important; }
 /* avatar decoration: 96px over the 80px picture (Discord makes it 1.2x the picture), under the status dot */
@@ -470,7 +470,7 @@
 .vc-od-card-effect { position: absolute; inset: 0; z-index: 3; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .vc-od-card-example { display: flex; align-items: center; justify-content: center; height: 32px; margin-top: 12px; border-radius: 3px; background: var(--od-btn); color: #fff; font-size: 14px; line-height: 16px; font-weight: 500; }
 
-/* 2022 "Give your profile a fresh look" box */
+/* Old "Give your profile a fresh look" box */
 .vc-od-shop {
     display: flex;
     align-items: center;
@@ -547,7 +547,7 @@
 }
 .vc-od-status * { all: revert; font: inherit; color: inherit; }
 .vc-od-status img { width: 16px; height: 16px; flex: none; object-fit: contain; }
-/* a status that is only an emoji: the emoji big (48px), like 2022 */
+/* a status that is only an emoji: the emoji big (48px), like old Discord */
 .vc-od-status.vc-od-status-big img { width: 48px; height: 48px; }
 .vc-od-status svg { width: 16px; height: 16px; flex: none; }
 .vc-od-status-add { display: none !important; }
@@ -566,3 +566,8 @@ html[data-vc-od-picker] .root_ZhNJfE:has(.layoutContainer_s3DB6Y > .editingPanel
 /* ...and its dark backdrop too, so the page doesn't go dim while it saves; clicks go through to the page */
 html[data-vc-od-picker] .scrim_od1dl1:has(+ .layer_C_WHpX .editingPanel_s3DB6Y) { opacity: 0 !important; pointer-events: none !important; }
 html[data-vc-od-picker] .layer_C_WHpX:has(.editingPanel_s3DB6Y) { pointer-events: none !important; }
+
+/* your status line in the account menu: emoji and text on one line, cut with "..." when it is long */
+.vc-od-status-item-text { display: flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vc-od-status-item-text * { all: revert; font: inherit; color: inherit; }
+.vc-od-status-item-text img { flex: none; width: 18px; height: 18px; object-fit: contain; }

@@ -1,6 +1,6 @@
 /*
- * OldProfileCard - a Vencord user plugin, the profile part of the "OldDiscord 2021" theme.
- * Settings > Profiles in the 2022 style (form + preview card), avatar upload with the old crop window,
+ * OldProfileCard - a Vencord user plugin, the profile part of OldDiscordTheme.
+ * Settings > Profiles in the old style (form + preview card), avatar upload with the old crop window,
  * the custom status as a line under the name, the "User Info" tab on the big profile, and a marker
  * for cards with a banner picture. Use it with OldProfileCard.theme.css.
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -213,7 +213,7 @@ function labToRgb(L: number, A: number, B: number) {
     const g = (v: number) => Math.round(255 * Math.min(1, Math.max(0, v <= 0.00304 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)));
     return [g(3.2404542 * x - 1.5371385 * y - 0.4985314 * z), g(-0.9692660 * x + 1.8760108 * y + 0.0415560 * z), g(0.0556434 * x - 0.2040259 * y + 1.0572252 * z)];
 }
-// the "Example Button" colour of the 2022 preview
+// the "Example Button" colour of the old preview
 function buttonColor(hex: string) {
     const n = parseInt(hex.replace("#", ""), 16) || 0;
     let c = [n >> 16 & 255, n >> 8 & 255, n & 255];
@@ -227,7 +227,7 @@ function buttonColor(hex: string) {
     }
     return `rgb(${c.join(", ")})`;
 }
-// Nitro users who never picked profile colours: 2022 used the two main colours of their picture
+// Nitro users who never picked profile colours: old Discord used the two main colours of their picture
 // (white and see-through pixels left out), so their card still had the coloured Nitro look
 const paletteCache = new Map<string, string[]>();
 function useAvatarPalette(url: string | undefined) {
@@ -277,7 +277,7 @@ const hexColor = (n: number | null | undefined) => n == null ? "" : "#" + n.toSt
 const hexNum = (hex: string) => parseInt(hex.replace("#", ""), 16) || 0;
 const isHex = (s: string) => /^#[0-9a-f]{6}$/i.test(s);
 
-// ---- the 2022 colour swatch and colour picker (copied from the 2022 client, our own code so it can't crash) ----
+// ---- the old colour swatch and colour picker (copied from old Discord, our own code so it can't crash) ----
 function hexToHsv(hex: string) {
     const n = hexNum(hex);
     const r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
@@ -290,7 +290,7 @@ function hsvToHex(h: number, s: number, v: number) {
     const f = (n: number) => { const k = (n + h / 60) % 6; return Math.round(255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1)))); };
     return "#" + [f(5), f(3), f(1)].map(x => x.toString(16).padStart(2, "0")).join("");
 }
-// the three extra suggested colours 2022 made from the picture's main colour (hues spread around the wheel)
+// the three extra suggested colours old Discord made from the picture's main colour (hues spread around the wheel)
 function complementary(hex: string) {
     const n = hexNum(hex);
     let r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
@@ -711,7 +711,7 @@ function RealBadges({ userId, fallback }: { userId: string; fallback: React.Reac
     return <DiscordBadgeRow displayProfile={displayProfile} onClose={() => { }} />;
 }
 
-// the custom status emoji, like 2022: 48px when there is no text, 20px before the text; its :name: on hover
+// the custom status emoji, like old Discord: 48px when there is no text, 20px before the text; its :name: on hover
 function StatusEmoji({ emoji, big }: { emoji: any; big: boolean; }) {
     const label = emoji.id ? `:${emoji.name}:` : emoji.name;
     const cls = "vc-od-card-status-emoji" + (big ? " vc-od-card-status-emoji-big" : "");
@@ -746,7 +746,7 @@ function BioText({ text }: { text: string; }) {
     return <>{parts.map((p, i) => /^https?:\/\//.test(p) ? <a key={i} href={p} target="_blank" rel="noreferrer noopener">{p}</a> : <React.Fragment key={i}>{p}</React.Fragment>)}</>;
 }
 
-// The 2022 preview card on Settings > Profiles, with the same sizes and colours as Discord had:
+// The old Discord preview card on Settings > Profiles, with the same sizes and colours as Discord had:
 // banner (60px, 90px with profile colours, 120px with a picture), 80px picture with a ring, badges in a box,
 // then the panel: name, status, a line, "Customizing My Profile" and the Example Button.
 interface Extras { decoration?: any; nameStyles?: any; effectSku?: string | null; }
@@ -830,7 +830,7 @@ function OldCard({ user, profile, name, pronouns, bio, color, premium, theme: th
     );
 }
 
-// The 2022 "Give your profile a fresh look" box at the top of Settings > Profiles
+// The old Discord "Give your profile a fresh look" box at the top of Settings > Profiles
 function ShopBox() {
     return (
         <div className="vc-od-shop" style={{ backgroundImage: `url("${SHOP_BG}")` }}>
@@ -971,7 +971,7 @@ function MainProfile({ user, profile }: { user: any; profile: any; }) {
         }
     }
 
-    // the picture's colours: the default Nitro colours and, with 3 more made from them, the 5 suggested colours (2022)
+    // the picture's colours: the default Nitro colours and, with 3 more made from them, the 5 suggested colours (old Discord)
     const palette = useAvatarPalette(user.getAvatarURL(undefined, 80, false));
     const suggested = React.useMemo(() => palette ? [palette[0], palette[1] ?? palette[0], ...complementary(palette[0])] : undefined, [palette]);
     const primary = draft.primary || draft.accent || palette?.[0] || "#5865f2";
@@ -1235,7 +1235,50 @@ function syncStatusLine() {
     }
 }
 
-// Big profile: the 2022 "User Info" tab before Discord's own tabs. While it is open the panel shows
+// Your account menu (click your picture at the bottom): the card part is hidden there, so the custom status gets
+// its own line in the menu, like old Discord: your status (or "Set Custom Status"); a click opens Discord's status window
+const SMILE = '<path fill="currentColor" fill-rule="evenodd" d="M12 23a11 11 0 1 0 0-22 11 11 0 0 0 0 22ZM8.5 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm8.5-1.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm-9.5 4.4a1 1 0 0 0-.9 1.4A5.5 5.5 0 0 0 12 17.5a5.5 5.5 0 0 0 5.4-2.7 1 1 0 0 0-.9-1.4h-9Z"/>';
+function syncStatusMenuItem() {
+    for (const card of document.querySelectorAll<HTMLElement>(".user-profile-popout")) {
+        const menus = card.querySelector<HTMLElement>(".menus_nitlyF");
+        if (!menus) continue;
+        const edit = [...menus.querySelectorAll<HTMLElement>("*")].find(e => e.childElementCount === 0 && e.textContent?.trim() === "Edit Profile");
+        const editItem = edit?.closest<HTMLElement>(".menuItem_nitlyF") ?? edit?.closest<HTMLElement>('button, [role="button"], [role="menuitem"]');
+        if (!edit || !editItem) continue;
+        const bubble = card.querySelector<HTMLElement>(".header_NOlkhE :is(.referenceContainer_rmCN9_, .container_rmCN9_)");
+        const source = bubble?.querySelector<HTMLElement>(".content_rmCN9_");
+        const isPrompt = !source || !!bubble?.querySelector(".addStatusPrompt_rmCN9_, .italicPrompt_rmCN9_");
+        const key = isPrompt ? "-" : source!.textContent + "|" + [...source!.querySelectorAll("img")].map(i => i.src).join(",");
+        let item = menus.querySelector<HTMLElement>(".vc-od-status-item");
+        if (item && item.dataset.key === key && item.nextElementSibling === editItem) continue;
+        item?.remove();
+        item = editItem.cloneNode(true) as HTMLElement;
+        item.classList.add("vc-od-status-item");
+        item.dataset.key = key;
+        item.removeAttribute("id");
+        const label = [...item.querySelectorAll<HTMLElement>("*")].find(e => e.childElementCount === 0 && e.textContent?.trim() === "Edit Profile");
+        if (label) {
+            label.textContent = "";
+            if (isPrompt) label.textContent = "Set Custom Status";
+            else {
+                label.append(...[...source!.childNodes].map(n => n.cloneNode(true)));
+                label.classList.add("vc-od-status-item-text");
+                for (const img of label.querySelectorAll<HTMLImageElement>("img[alt]")) if (img.alt.trim()) img.dataset.odTip = img.alt;
+            }
+        }
+        const icon = item.querySelector("svg");
+        if (icon) { icon.setAttribute("viewBox", "0 0 24 24"); icon.innerHTML = SMILE; }
+        item.onclick = e => {
+            e.preventDefault();
+            e.stopPropagation();
+            const target = bubble?.querySelector<HTMLElement>('[role="button"], button') ?? source ?? bubble;
+            target?.click();
+        };
+        editItem.before(item);
+    }
+}
+
+// Big profile: the old "User Info" tab before Discord's own tabs. While it is open the panel shows
 // your info (bio, member since, note...); clicking one of Discord's tabs shows that tab instead.
 function syncUserInfoTab() {
     for (const card of document.querySelectorAll<HTMLElement>(".user-profile-modal-v2")) {
@@ -1295,7 +1338,7 @@ let stepTimer: ReturnType<typeof setTimeout> | null = null;
 
 export default definePlugin({
     name: "OldProfileCard",
-    description: "Profile part of the OldDiscord 2021 theme: Settings > Profiles (2022) with the old preview card, status under the name, User Info tab on the big profile.",
+    description: "Profile part of OldDiscordTheme: Settings > Profiles (old Discord) with the old preview card, status under the name, User Info tab on the big profile.",
     authors: [{ name: "badr", id: 0n }],
     contextMenus: { "user-profile-overflow-menu": profileMenuPatch },
 
@@ -1306,7 +1349,7 @@ export default definePlugin({
         // Checks at most every 150ms (not every frame), so clicking stays smooth
         const run = () => {
             stepTimer = null;
-            for (const step of [syncProfilesItem, syncPickerMode, syncBannerClass, syncStatusLine, syncUserInfoTab]) {
+            for (const step of [syncProfilesItem, syncPickerMode, syncBannerClass, syncStatusLine, syncStatusMenuItem, syncUserInfoTab]) {
                 try { step(); } catch (e) { console.error("[OldProfileCard]", e); }
             }
         };
@@ -1331,6 +1374,7 @@ export default definePlugin({
         stepTimer = null;
         document.removeEventListener("click", onEditProfileClick, true);
         document.documentElement.removeAttribute("data-vc-od");
+        document.querySelectorAll(".vc-od-status-item").forEach(e => e.remove());
         document.documentElement.removeAttribute("data-vc-od-picker");
         pickerState = null;
         profilesOpen = false;
