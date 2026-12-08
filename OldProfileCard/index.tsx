@@ -455,7 +455,11 @@ function syncPickerMode() {
     document.documentElement.setAttribute("data-vc-od-saving", "");
     // the change is saved right away (Discord's own Save, in the hidden editor), then the editor closes
     if (!hasDiscordChanges()) { finishPicker(); return; }
-    clickEditorButton("Save").then(clicked => (clicked ? waitSaved() : Promise.resolve(false)).then(() => finishPicker()));
+    clickEditorButton("Save").then(clicked => (clicked ? waitSaved() : Promise.resolve("failed"))).then(async result => {
+        // not saved: throw the change away in the editor first, otherwise it refuses to close
+        if (result !== "saved") await clickEditorButton("Reset", 1500);
+        finishPicker();
+    });
 }
 
 // Discord sometimes asks "Wait! Are you human?" when a profile is saved: while that check is open we keep waiting
@@ -464,17 +468,21 @@ function syncPickerMode() {
 // which made saving wait for minutes behind a dark screen)
 const humanCheckOpen = () => [...document.querySelectorAll<HTMLElement>('[role="dialog"]')]
     .some(d => /are you human/i.test(d.textContent ?? "") && d.getBoundingClientRect().height > 0);
+// "saved", or "cancelled" when you close the "Are you human?" window without answering (then you get control back
+// at once), or "failed"
 function waitSaved() {
-    return new Promise<boolean>(resolve => {
+    return new Promise<"saved" | "cancelled" | "failed">(resolve => {
         const start = Date.now();
         let quietSince = Date.now();
+        let checkSeen = false;
         const t = setInterval(() => {
-            if (humanCheckOpen()) quietSince = Date.now();
-            const waited = Date.now() - quietSince;
-            if (!hasDiscordChanges() || waited > 12000 || Date.now() - start > 180000) {
-                clearInterval(t);
-                resolve(!hasDiscordChanges());
-            }
+            const open = humanCheckOpen();
+            if (open) { checkSeen = true; quietSince = Date.now(); }
+            const saved = !hasDiscordChanges();
+            const result = saved ? "saved" : checkSeen && !open ? "cancelled" : Date.now() - quietSince > 12000 || Date.now() - start > 180000 ? "failed" : null;
+            if (!result) return;
+            clearInterval(t);
+            resolve(result);
         }, 200);
     });
 }
@@ -533,9 +541,12 @@ function runEditorButton(text: "Save" | "Reset") {
         openDiscordEditor();
         clickEditorButton(text, 8000).then(async clicked => {
             if (!clicked) { finishPicker(); return resolve(false); }
-            const ok = await waitSaved();
+            const result = await waitSaved();
+            // not saved (human check closed, or an error): throw the change away in the hidden editor, otherwise
+            // it refuses to close; your choice is gone, so you can pick again
+            if (result !== "saved") await clickEditorButton("Reset", 1500);
             setTimeout(finishPicker, 300);
-            resolve(ok);
+            resolve(result === "saved");
         });
     });
 }
@@ -754,13 +765,15 @@ function BioText({ text }: { text: string; }) {
 // The old Discord preview card on Settings > Profiles, with the same sizes and colours as Discord had:
 // banner (60px, 90px with profile colours, 120px with a picture), 80px picture with a ring, badges in a box,
 // then the panel: name, status, a line, "Customizing My Profile" and the Example Button.
-interface Extras { decoration?: any; nameStyles?: any; effectSku?: string | null; }
+interface Extras { decoration?: any; nameStyles?: any; effectSku?: string | null; banner?: string | null; }
 function OldCard({ user, profile, name, pronouns, bio, color, premium, theme: themeOverride, onAvatar, onBanner, extras }: { user: any; profile: any; name: string; pronouns: string; bio?: string; color: string; premium?: boolean; theme?: string[]; onAvatar?(): void; onBanner?(): void; extras?: Extras; }) {
     // decoration and effect: the unsaved choice if there is one (null = removed), else what you have now
     const decoration = decorationURL(extras && extras.decoration !== undefined ? extras.decoration : user.avatarDecoration);
     const effectSku = extras && extras.effectSku !== undefined ? extras.effectSku : profile?.profileEffect?.skuId ?? null;
     const bannerHash = profile?.banner ?? user.banner;
-    const banner = bannerHash ? `https://cdn.discordapp.com/banners/${user.id}/${bannerHash}.${bannerHash.startsWith("a_") ? "gif" : "png"}?size=600` : null;
+    // an unsaved banner (a picture you just chose, or null when you removed it) shows first
+    const banner = extras && extras.banner !== undefined ? extras.banner
+        : bannerHash ? `https://cdn.discordapp.com/banners/${user.id}/${bannerHash}.${bannerHash.startsWith("a_") ? "gif" : "png"}?size=600` : null;
     const badges = pickBadges(user, profile);
     const raw: number[] | undefined = profile?.themeColors;
     const theme = themeOverride ?? (Array.isArray(raw) && raw.length >= 2 ? [hexColor(raw[0]), hexColor(raw[1])] : undefined);
@@ -849,15 +862,21 @@ function ShopBox() {
     );
 }
 
-async function removeBanner() {
-    try {
-        const { body } = await RestAPI.patch({ url: "/users/@me", body: { banner: null } });
-        FluxDispatcher.dispatch({ type: "CURRENT_USER_UPDATE", user: body });
-        await refreshProfile(body.id);
-        showToast({ text: "Banner removed", variant: "success" });
-    } catch (e) {
-        showToast({ text: errorText(e, "Could not remove your banner"), variant: "critical" });
-    }
+// Change Banner: choose a picture (PNG, JPG, GIF or WebP, up to 10MB). It shows in the preview first and is saved
+// with "Save Changes", like the other fields (Discord's own banner window only works inside its editor)
+function chooseBanner(onPicked: (dataUrl: string) => void) {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/png,image/jpeg,image/gif,image/webp";
+    input.onchange = () => {
+        const file = input.files?.[0];
+        if (!file) return;
+        if (file.size > 10 * 1024 * 1024) return void showToast({ text: "Banners can be 10MB at most", variant: "critical" });
+        const reader = new FileReader();
+        reader.onload = () => onPicked(String(reader.result));
+        reader.readAsDataURL(file);
+    };
+    input.click();
 }
 
 // A Discord-style dropdown (the browser's own list looks out of place)
@@ -930,17 +949,22 @@ function MainProfile({ user, profile }: { user: any; profile: any; }) {
     // read the text right away: by the time React runs the update, the event is already gone (that blanked the page)
     const set = (k: keyof typeof init) => (e: any) => { const value = e.currentTarget.value; setDraft(d => ({ ...d, [k]: value })); };
     const setColor = (k: "primary" | "accent" | "color", hex: string) => setDraft(d => ({ ...d, [k]: hex.toLowerCase() }));
-    const ownDirty = (Object.keys(init) as (keyof typeof init)[]).some(k => draft[k] !== init[k]);
+    // a banner you chose (a picture) or removed (null), not saved yet; undefined = unchanged
+    const [bannerDraft, setBannerDraft] = React.useState<string | null | undefined>(undefined);
+    const ownDirty = (Object.keys(init) as (keyof typeof init)[]).some(k => draft[k] !== init[k]) || bannerDraft !== undefined;
     // what you picked in Discord's pickers (decoration, nameplate, effect, name style) and haven't saved yet
     const { pending, unsaved: discordDirty } = usePending();
     const dirty = ownDirty || discordDirty;
     const extras: Extras = {
         decoration: pending.pendingAvatarDecoration,
         nameStyles: pending.pendingDisplayNameStyles,
-        effectSku: pending.pendingProfileEffect === undefined ? undefined : pending.pendingProfileEffect?.skuId ?? null
+        effectSku: pending.pendingProfileEffect === undefined ? undefined : pending.pendingProfileEffect?.skuId ?? null,
+        banner: bannerDraft
     };
+    const pickBanner = () => chooseBanner(setBannerDraft);
     async function reset() {
         setDraft(init);
+        setBannerDraft(undefined);
         if (discordDirty) {
             setSaving(true);
             await runEditorButton("Reset");
@@ -951,7 +975,7 @@ function MainProfile({ user, profile }: { user: any; profile: any; }) {
         setSaving(true);
         try {
             if (ownDirty) await saveOwn();
-            if (hasDiscordChanges() && !await runEditorButton("Save")) throw new Error("Discord did not save your decoration / nameplate / effect / name style");
+            if (hasDiscordChanges() && !await runEditorButton("Save")) throw new Error("Not saved: your new decoration / nameplate / effect / name style was cleared, pick it again and press Save Changes");
             await refreshProfile(user.id);
             showToast({ text: "Profile saved", variant: "success" });
         } catch (e) {
@@ -960,6 +984,11 @@ function MainProfile({ user, profile }: { user: any; profile: any; }) {
         setSaving(false);
     }
     async function saveOwn() {
+        if (bannerDraft !== undefined) {
+            const { body } = await RestAPI.patch({ url: "/users/@me", body: { banner: bannerDraft } });
+            FluxDispatcher.dispatch({ type: "CURRENT_USER_UPDATE", user: body });
+            setBannerDraft(undefined);
+        }
         {
             if (draft.name !== init.name) {
                 const { body } = await RestAPI.patch({ url: "/users/@me", body: { global_name: draft.name.trim() || null } });
@@ -1014,8 +1043,8 @@ function MainProfile({ user, profile }: { user: any; profile: any; }) {
                     <>
                         <Field title="Profile Banner" nitro>
                             <div className="vc-od-prof-buttons">
-                                <button className="vc-od-prof-button" onClick={() => openDiscordPicker("Change Banner Image")}>Change Banner</button>
-                                {(profile?.banner ?? user.banner) && <button className="vc-od-prof-link" onClick={removeBanner}>Remove Banner</button>}
+                                <button className="vc-od-prof-button" onClick={pickBanner}>Change Banner</button>
+                                {(bannerDraft !== undefined ? bannerDraft : profile?.banner ?? user.banner) && <button className="vc-od-prof-link" onClick={() => setBannerDraft(null)}>Remove Banner</button>}
                             </div>
                         </Field>
                         <Field title="Profile Theme" nitro>
@@ -1043,7 +1072,7 @@ function MainProfile({ user, profile }: { user: any; profile: any; }) {
                 <div className="vc-od-prof-title">Preview</div>
                 <OldCard user={user} profile={profile} name={draft.name} pronouns={draft.pronouns} bio={draft.bio} color={draft.color} extras={extras}
                     theme={nitro && (draft.primary || draft.accent || palette) ? [primary, accent] : undefined} premium={nitro}
-                    onAvatar={pickAndUpload} onBanner={nitro ? () => openDiscordPicker("Change Banner Image") : undefined} />
+                    onAvatar={pickAndUpload} onBanner={nitro ? pickBanner : undefined} />
             </div>
         </div>
         {dirty && <SaveBar saving={saving} onReset={reset} onSave={save} />}
