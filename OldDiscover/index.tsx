@@ -1,8 +1,7 @@
 /*
- * OldAccountCard - a Vencord user plugin for the "OldDiscord 2021" theme.
- * The old Discover search page (categories, one server per row), the Friends tabs and empty pictures
- * when you have nobody yet, and role colors in the permissions list.
- * The profile part (Settings > Profiles, cards) is its own plugin: OldProfileCard.
+ * OldDiscover - a Vencord user plugin for OldDiscordTheme.
+ * The old Discover search page: "N communities for ...", a big search box, category chips and one server
+ * per row; and the Discover categories kept in the left menu on the search page.
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -10,12 +9,9 @@ import { disableStyle, enableStyle } from "@api/Styles";
 import ErrorBoundary from "@components/ErrorBoundary";
 import definePlugin from "@utils/types";
 import { findByPropsLazy } from "@webpack";
-import { createRoot, GuildRoleStore, NavigationRouter, React, RestAPI, SelectedGuildStore, showToast } from "@webpack/common";
+import { createRoot, NavigationRouter, React, RestAPI, showToast } from "@webpack/common";
 
 import style from "./style.css?managed";
-
-// Old Discord pictures (still on discord.com)
-const OLD = (hash: string) => `https://discord.com/assets/${hash}.svg`;
 
 // Discover page: Discord removes the category tabs (Home, Gaming...) on the search results page.
 // The theme shows those tabs in the left menu, so we put a copy there; clicking one goes back and opens it.
@@ -307,148 +303,12 @@ function syncSearch() {
     }
 }
 
-// Permissions "Add: Role/Member" list: Discord no longer colors the role names, old Discord did
-function colorOverwriteRoles() {
-    const names = document.querySelectorAll<HTMLElement>(".createOverwritePopout_4T6RB7 .roleName_4T6RB7");
-    if (!names.length) return;
-    const guildId = SelectedGuildStore.getGuildId();
-    if (!guildId) return;
-    const roles = Object.values(GuildRoleStore.getRolesSnapshot(guildId) ?? {});
-    for (const el of names) {
-        const name = el.textContent ?? "";
-        if (el.dataset.odName === name) continue;
-        el.dataset.odName = name;
-        const color = roles.find(r => r.name === name)?.colorString;
-        if (color) {
-            el.style.setProperty("color", color, "important");
-            el.dataset.odColor = "1";
-        } else {
-            el.style.removeProperty("color");
-            delete el.dataset.odColor;
-        }
-    }
-}
-
-// ---- Friends page: when you have nobody yet, Discord hides Online / All / Pending.
-// Old Discord always showed them, with a Wumpus picture. We add the missing ones back;
-// as soon as Discord shows its own tab (you added someone), ours goes away.
-const FAKE_TABS: { name: string; img: string; w: number; h: number; text: string; button?: boolean; }[] = [
-    { name: "Online", img: "a12ff54c4c5c03b41006fd96a4709c29", w: 421, h: 218, text: "No one’s around to play with Wumpus." },
-    { name: "All", img: "b5eb2f7d6b3f8cc9b60be4a5dcf28015", w: 376, h: 162, text: "Wumpus is waiting on friends. You don’t have to though!", button: true },
-    { name: "Pending", img: "b669713872b43ca42333264abf9c858e", w: 415, h: 200, text: "There are no pending friend requests. Here’s Wumpus for now." },
-];
-let activeFake: string | null = null;
-
-function friendsBar() {
-    return document.querySelector<HTMLElement>("section .tabBar_zrUwGA:has(.addFriend_zrUwGA)");
-}
-
-function renderFakeEmpty() {
-    const bar = friendsBar();
-    const body = document.querySelector<HTMLElement>(".tabBody_zrUwGA");
-    const tab = FAKE_TABS.find(t => t.name === activeFake && bar?.querySelector(`.vc-od-ftab[data-name="${t.name}"]`));
-    if (!tab) activeFake = null;
-
-    bar?.classList.toggle("vc-od-fake-active", !!tab);
-    bar?.querySelectorAll<HTMLElement>(".vc-od-ftab").forEach(el => {
-        const on = el.dataset.name === activeFake;
-        el.classList.toggle("selected_6zZYhF", on);
-        el.setAttribute("aria-selected", String(on));
-    });
-
-    let view = document.querySelector<HTMLElement>(".vc-od-fempty");
-    if (!tab || !body) {
-        view?.remove();
-        body?.classList.remove("vc-od-fake-active");
-        return;
-    }
-    body.classList.add("vc-od-fake-active");
-    if (view?.dataset.name === tab.name && view.parentElement === body) return;
-    view?.remove();
-
-    view = document.createElement("div");
-    view.className = "vc-od-fempty";
-    view.dataset.name = tab.name;
-    const img = document.createElement("div");
-    img.className = "vc-od-fempty-img";
-    img.style.backgroundImage = `url("${OLD(tab.img)}")`;
-    img.style.width = `${tab.w}px`;
-    img.style.height = `${tab.h}px`;
-    const text = document.createElement("div");
-    text.className = "vc-od-fempty-text";
-    text.textContent = tab.text;
-    view.append(img, text);
-    if (tab.button) {
-        const btn = document.createElement("button");
-        btn.className = "vc-od-fempty-button";
-        btn.textContent = "Add Friend";
-        btn.onclick = () => friendsBar()?.querySelector<HTMLElement>(".addFriend_zrUwGA")?.click();
-        view.append(btn);
-    }
-    body.prepend(view);
-}
-
-function syncFriendTabs() {
-    const bar = friendsBar();
-    if (!bar) {
-        activeFake = null;
-        document.querySelector(".vc-od-fempty")?.remove();
-        return;
-    }
-    const real = [...bar.querySelectorAll<HTMLElement>(".item_zrUwGA:not(.vc-od-ftab)")];
-    const addFriend = bar.querySelector<HTMLElement>(".addFriend_zrUwGA");
-    // the name without the red number (Discord's "Pending" tab reads "Pending1" when you have a request)
-    const realNames = real.map(el => el.textContent?.replace(/\d+/g, "").trim().toLowerCase());
-    const noFriendTabs = real.every(el => el === addFriend);
-
-    for (const t of FAKE_TABS) {
-        const need = noFriendTabs || !realNames.includes(t.name.toLowerCase());
-        let el = bar.querySelector<HTMLElement>(`.vc-od-ftab[data-name="${t.name}"]`);
-        if (!need) {
-            el?.remove();
-            continue;
-        }
-        if (!el) {
-            el = document.createElement("div");
-            el.className = "item_zrUwGA vc-od-ftab";
-            el.dataset.name = t.name;
-            el.setAttribute("role", "tab");
-            el.tabIndex = 0;
-            el.textContent = t.name;
-            el.onclick = () => { activeFake = t.name; renderFakeEmpty(); };
-        }
-        // keep the old order: Online, All, Pending, then the rest, then Add Friend
-        const after = FAKE_TABS.slice(0, FAKE_TABS.indexOf(t)).map(p => bar.querySelector(`.vc-od-ftab[data-name="${p.name}"]`)).filter(Boolean).pop();
-        const want = after ? after.nextSibling : (t.name === "Online" ? bar.firstChild : addFriend);
-        if (el !== want && !(el.isConnected && el.nextSibling === want)) bar.insertBefore(el, want);
-    }
-
-    // clicking one of Discord's own tabs closes ours
-    if (!bar.dataset.odFtabs) {
-        bar.dataset.odFtabs = "1";
-        bar.addEventListener("click", e => {
-            const item = (e.target as HTMLElement).closest(".item_zrUwGA");
-            if (item && !item.classList.contains("vc-od-ftab") && activeFake) {
-                activeFake = null;
-                renderFakeEmpty();
-            }
-        }, true);
-    }
-    renderFakeEmpty();
-}
-
-function removeFriendTabs() {
-    activeFake = null;
-    document.querySelectorAll(".vc-od-ftab, .vc-od-fempty").forEach(el => el.remove());
-    document.querySelectorAll(".vc-od-fake-active").forEach(el => el.classList.remove("vc-od-fake-active"));
-}
-
 let observer: MutationObserver | null = null;
 let stepTimer: ReturnType<typeof setTimeout> | null = null;
 
 export default definePlugin({
-    name: "OldAccountCard",
-    description: "Needed by the OldDiscord 2021 theme: the old Discover search page, Friends tabs and empty pictures, role colors in permissions.",
+    name: "OldDiscover",
+    description: "OldDiscordTheme: the old Discover search page (communities list, big search box, category chips) and the categories in the left menu.",
     authors: [{ name: "badr", id: 0n }],
 
     start() {
@@ -456,8 +316,8 @@ export default definePlugin({
         // Checks at most every 150ms (not every frame), so clicking and busy chats stay smooth
         const run = () => {
             stepTimer = null;
-            for (const step of [syncDiscover, syncSearch, colorOverwriteRoles, syncFriendTabs]) {
-                try { step(); } catch (e) { console.error("[OldAccountCard]", e); }
+            for (const step of [syncDiscover, syncSearch]) {
+                try { step(); } catch (e) { console.error("[OldDiscover]", e); }
             }
         };
         observer = new MutationObserver(() => {
@@ -475,6 +335,5 @@ export default definePlugin({
         stepTimer = null;
         document.querySelector(".vc-od-discover-cats")?.remove();
         removeSearch();
-        removeFriendTabs();
     }
 });

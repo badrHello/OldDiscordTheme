@@ -14,7 +14,7 @@ New Discord features are not removed, they are only restyled.
 | [`main.css`](main.css) | **The whole theme.** It loads the two files in `components/` with `@import`. Use this one if you are not sure. |
 | [`components/layout.theme.css`](components/layout.theme.css) | Only the layout (see below). |
 | [`components/ProfileCard.theme.css`](components/ProfileCard.theme.css) | Only the profile cards (see below). |
-| [`OldAccountCard/`](OldAccountCard) | Plugin needed by the layout (Discover search page and more). |
+| [`OldDiscover/`](OldDiscover) | Plugin for the old Discover search page. |
 | [`OldProfileCard/`](OldProfileCard) | Plugin needed by the profile cards (Settings → Profiles page and more). |
 
 Use **either** `main.css` **or** the files in `components/`, not both. `main.css` loads the two files from the internet (jsDelivr), so it always gets the newest version (jsDelivr can take up to 12 hours to show a new change).
@@ -24,7 +24,7 @@ Use **either** `main.css` **or** the files in `components/`, not both. `main.css
 - **Category names:** small capital letters, with the arrow first (like `▾ IMPORTANT STUFFS`).
 - **Channel list and server list:** the old colors, 48px round server icons (a rounded square on hover), green Add Server and Discover buttons, the old separators, a fixed channel list width.
 - **Your bar at the bottom:** flat, only under the channel list, your username under your name, the small mic and sound arrows only on hover.
-- **Discover page:** the old picture with the search box inside it, the categories in the left menu with icons, small server cards, and the old search results page (from the OldAccountCard plugin).
+- **Discover page:** the old picture with the search box inside it, the categories in the left menu with icons, small server cards, and the old search results page (from the OldDiscover plugin).
 
 ### Profile cards (`components/ProfileCard.theme.css`)
 - **Small card** (click someone in the member list): the old card with the banner, the picture with its ring, the badges in a small box under the banner, the status under the name, **BIO**, roles, and the message box. With Nitro profile colors you get the tall banner and the colored edge, like before. All-black profiles stay fully black.
@@ -70,7 +70,7 @@ Pick **one** way:
    `main.css` needs the internet (it loads the two files in `components/`). To use the theme offline, put the two files from `components/` in the themes folder instead.
 
 ### 2. The plugins
-The theme needs two plugins: **OldAccountCard** (for the layout) and **OldProfileCard** (for the profile cards). Vencord only loads extra plugins when you build it yourself:
+The theme uses two plugins: **OldDiscover** (the old Discover search page) and **OldProfileCard** (Settings → Profiles and the profile cards). Vencord only loads extra plugins when you build it yourself:
 
 1. Get Vencord and install its packages:
    ```
@@ -79,10 +79,10 @@ The theme needs two plugins: **OldAccountCard** (for the layout) and **OldProfil
    pnpm install --frozen-lockfile
    ```
 2. Create the folder `src/userplugins` inside Vencord (if it is not there).
-3. Copy the **`OldAccountCard`** and **`OldProfileCard`** folders from this repository into it:
+3. Copy the **`OldDiscover`** and **`OldProfileCard`** folders from this repository into it:
    ```
-   Vencord/src/userplugins/OldAccountCard/index.tsx
-   Vencord/src/userplugins/OldAccountCard/style.css
+   Vencord/src/userplugins/OldDiscover/index.tsx
+   Vencord/src/userplugins/OldDiscover/style.css
    Vencord/src/userplugins/OldProfileCard/index.tsx
    Vencord/src/userplugins/OldProfileCard/style.css
    Vencord/src/userplugins/OldProfileCard/pencil.ts
@@ -91,7 +91,7 @@ The theme needs two plugins: **OldAccountCard** (for the layout) and **OldProfil
 4. Build:
    - **Desktop app:** `pnpm build` then `pnpm inject`, choose your Discord, and fully restart Discord.
    - **Browser (Chrome / Edge / Brave):** `pnpm buildWeb`, then open `chrome://extensions`, turn on **Developer mode**, remove the store version of Vencord, and **Load unpacked** the `dist/chromium-unpacked` folder.
-5. Open **User Settings → Vencord → Plugins** and turn on **OldAccountCard** and **OldProfileCard**.
+5. Open **User Settings → Vencord → Plugins** and turn on **OldDiscover** and **OldProfileCard**.
 
 When you update Vencord later (`git pull`), build again. The plugin folders stay in `src/userplugins`.
 
@@ -101,13 +101,14 @@ When you update Vencord later (`git pull`), build again. The plugin folders stay
 - The theme is now split in two: **`components/layout.theme.css`** and **`components/ProfileCard.theme.css`**, and **`main.css`** loads both.
 - The layout file only keeps the server header, category names, server list, channel list, your bar and Discover. The other restyles (settings, friends, calls, quick switcher...) were removed.
 - New **OldProfileCard** plugin and profile cards (see above).
+- The Discover search page is now its own plugin, **OldDiscover**. The old **OldAccountCard** plugin was removed: turn it off and delete it from `src/userplugins` if you still have it.
 
 ---
 
 ## Problems?
 - **Nothing changed:** make sure the theme is on, and that only one copy of it is on (not `main.css` and the `components/` files together).
 - **Settings → Profiles looks like new Discord / no preview card:** the OldProfileCard plugin is not installed or not turned on.
-- **Discover search page looks new:** the OldAccountCard plugin is not installed or not turned on.
+- **Discover search page looks new:** the OldDiscover plugin is not installed or not turned on.
 - **Some parts look new again:** Discord changes its class names from time to time. Open an issue with a screenshot.
 
 ## License

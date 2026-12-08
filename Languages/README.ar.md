@@ -16,7 +16,7 @@
 | [`main.css`](../main.css) | **الثيم كامل.** يحمّل الملفين الموجودين في مجلد `components/` باستخدام `@import`. استخدمه إذا لم تكن متأكدًا. |
 | [`components/layout.theme.css`](../components/layout.theme.css) | التصميم فقط (انظر بالأسفل). |
 | [`components/ProfileCard.theme.css`](../components/ProfileCard.theme.css) | بطاقات الملف الشخصي فقط (انظر بالأسفل). |
-| [`OldAccountCard/`](../OldAccountCard) | بلوقن يحتاجه التصميم (صفحة بحث Discover وغيرها). |
+| [`OldDiscover/`](../OldDiscover) | بلوقن صفحة بحث Discover القديمة. |
 | [`OldProfileCard/`](../OldProfileCard) | بلوقن تحتاجه بطاقات الملف الشخصي (صفحة الإعدادات ← Profiles وغيرها). |
 
 استخدم **إما** `main.css` **أو** ملفات مجلد `components/`، وليس الاثنين معًا. `main.css` يحمّل الملفين من الإنترنت (jsDelivr)، فيأخذ دائمًا آخر نسخة (قد يتأخر التحديث حتى 12 ساعة).
@@ -26,7 +26,7 @@
 - **أسماء الأقسام:** بحروف كبيرة صغيرة الحجم، والسهم قبل الاسم (مثل `▾ IMPORTANT STUFFS`).
 - **قائمة القنوات وقائمة السيرفرات:** الألوان القديمة، وأيقونات السيرفرات دائرية بحجم 48px (مربع بحواف دائرية عند المرور عليها)، وزرا إضافة سيرفر و Discover باللون الأخضر، والفواصل القديمة، وعرض ثابت لقائمة القنوات.
 - **شريطك في الأسفل:** مسطح، تحت قائمة القنوات فقط، واسم المستخدم تحت اسمك، والأسهم الصغيرة للمايك والصوت تظهر فقط عند المرور عليها.
-- **صفحة Discover:** الصورة القديمة مع مربع البحث داخلها، والأقسام في القائمة اليسرى مع أيقوناتها، وبطاقات سيرفرات صغيرة، وصفحة نتائج البحث القديمة (من بلوقن OldAccountCard).
+- **صفحة Discover:** الصورة القديمة مع مربع البحث داخلها، والأقسام في القائمة اليسرى مع أيقوناتها، وبطاقات سيرفرات صغيرة، وصفحة نتائج البحث القديمة (من بلوقن OldDiscover).
 
 ### بطاقات الملف الشخصي (`components/ProfileCard.theme.css`)
 - **البطاقة الصغيرة** (عند الضغط على شخص في قائمة الأعضاء): البطاقة القديمة مع البنر، والصورة مع الحلقة حولها، والشارات في مربع صغير تحت البنر، والحالة تحت الاسم، و**BIO**، والرتب، ومربع الرسالة. مع ألوان النيترو يصير البنر طويلًا مع الإطار الملوّن مثل قبل. والبروفايل الأسود بالكامل يبقى أسود بالكامل.
@@ -72,7 +72,7 @@
    `main.css` يحتاج إنترنت لأنه يحمّل ملفي مجلد `components/`. لاستخدام الثيم بدون إنترنت، ضع ملفي `components/` في مجلد الثيمات بدلًا منه.
 
 ### 2. البلوقنات
-الثيم يحتاج بلوقنين: **OldAccountCard** (للتصميم) و **OldProfileCard** (لبطاقات الملف الشخصي). Vencord لا يشغّل البلوقنات الإضافية إلا إذا بنيته بنفسك:
+الثيم يستخدم بلوقنين: **OldDiscover** (صفحة بحث Discover القديمة) و **OldProfileCard** (الإعدادات ← Profiles وبطاقات الملف الشخصي). Vencord لا يشغّل البلوقنات الإضافية إلا إذا بنيته بنفسك:
 
 1. حمّل Vencord وثبّت حزمه:
    ```
@@ -81,10 +81,10 @@
    pnpm install --frozen-lockfile
    ```
 2. أنشئ مجلد `src/userplugins` داخل Vencord (إذا لم يكن موجودًا).
-3. انسخ مجلدي **`OldAccountCard`** و **`OldProfileCard`** من هذا المشروع إليه:
+3. انسخ مجلدي **`OldDiscover`** و **`OldProfileCard`** من هذا المشروع إليه:
    ```
-   Vencord/src/userplugins/OldAccountCard/index.tsx
-   Vencord/src/userplugins/OldAccountCard/style.css
+   Vencord/src/userplugins/OldDiscover/index.tsx
+   Vencord/src/userplugins/OldDiscover/style.css
    Vencord/src/userplugins/OldProfileCard/index.tsx
    Vencord/src/userplugins/OldProfileCard/style.css
    Vencord/src/userplugins/OldProfileCard/pencil.ts
@@ -93,7 +93,7 @@
 4. ابنِ Vencord:
    - **برنامج الكمبيوتر:** `pnpm build` ثم `pnpm inject`، واختر ديسكورد، ثم أعد تشغيل ديسكورد بالكامل.
    - **المتصفح (Chrome / Edge / Brave):** `pnpm buildWeb`، ثم افتح `chrome://extensions`، وشغّل **Developer mode**، واحذف نسخة Vencord من المتجر، ثم **Load unpacked** واختر مجلد `dist/chromium-unpacked`.
-5. افتح **User Settings ← Vencord ← Plugins** وشغّل **OldAccountCard** و **OldProfileCard**.
+5. افتح **User Settings ← Vencord ← Plugins** وشغّل **OldDiscover** و **OldProfileCard**.
 
 عندما تحدّث Vencord لاحقًا (`git pull`) ابنِه مرة ثانية. مجلدات البلوقنات تبقى في `src/userplugins`.
 
@@ -103,13 +103,14 @@
 - الثيم صار ملفين في مجلد `components/`: **`layout.theme.css`** و **`ProfileCard.theme.css`**، و **`main.css`** يحمّل الاثنين.
 - ملف التصميم يحتوي فقط على رأس السيرفر، وأسماء الأقسام، وقائمة السيرفرات، وقائمة القنوات، وشريطك في الأسفل، و Discover. باقي التعديلات (الإعدادات، الأصدقاء، المكالمات، البحث السريع...) حُذفت.
 - بلوقن جديد **OldProfileCard** وبطاقات الملف الشخصي (انظر بالأعلى).
+- صفحة بحث Discover صارت بلوقن مستقل اسمه **OldDiscover**، وتم حذف بلوقن **OldAccountCard** القديم: أطفئه واحذفه من `src/userplugins` إذا كان عندك.
 
 ---
 
 ## مشاكل؟
 - **لم يتغير شيء:** تأكد أن الثيم شغّال، وأن نسخة واحدة فقط منه شغّالة (ليس `main.css` وملفات `components/` معًا).
 - **صفحة الإعدادات ← Profiles بالشكل الجديد / لا توجد بطاقة معاينة:** بلوقن OldProfileCard غير مثبت أو غير شغّال.
-- **صفحة بحث Discover بالشكل الجديد:** بلوقن OldAccountCard غير مثبت أو غير شغّال.
+- **صفحة بحث Discover بالشكل الجديد:** بلوقن OldDiscover غير مثبت أو غير شغّال.
 - **بعض الأجزاء رجعت بالشكل الجديد:** ديسكورد يغيّر أسماء الكلاسات أحيانًا. افتح Issue مع صورة.
 
 ## الرخصة
