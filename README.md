@@ -1,0 +1,108 @@
+# OldDiscordTheme
+
+**English** | [العربية](Languages/README.ar.md)
+
+A [Vencord](https://vencord.dev) theme that brings back the old Discord look: the old layout and the old profile cards.
+New Discord features are not removed, they are only restyled.
+
+---
+
+## What's inside
+
+| File | What it is |
+| --- | --- |
+| [`main.css`](main.css) | **Everything in one file** (layout + profile cards). Use this one if you are not sure. |
+| [`layout.theme.css`](layout.theme.css) | Only the layout (see below). |
+| [`ProfileCard.theme.css`](ProfileCard.theme.css) | Only the profile cards (see below). |
+| [`OldAccountCard/`](OldAccountCard) | Plugin needed by the layout (Discover search page and more). |
+| [`OldProfileCard/`](OldProfileCard) | Plugin needed by the profile cards (Settings → Profiles page and more). |
+
+Use **either** `main.css` **or** the two separate files, not both.
+
+### Layout (`layout.theme.css`)
+- **Server header:** the server banner without the glass effect, the server name on the left with a thin arrow on the right (it turns into an X while the menu is open), and the old black server menu with its icons on the right.
+- **Category names:** small capital letters, with the arrow first (like `▾ IMPORTANT STUFFS`).
+- **Channel list and server list:** the old colors, 48px round server icons (a rounded square on hover), green Add Server and Discover buttons, the old separators, a fixed channel list width.
+- **Your bar at the bottom:** flat, only under the channel list, your username under your name, the small mic and sound arrows only on hover.
+- **Discover page:** the old picture with the search box inside it, the categories in the left menu with icons, small server cards, and the old search results page (from the OldAccountCard plugin).
+
+### Profile cards (`ProfileCard.theme.css`)
+- **Small card** (click someone in the member list): the old card with the banner, the picture with its ring, the badges in a small box under the banner, the status under the name, **BIO**, roles, and the message box. With Nitro profile colors you get the tall banner and the colored edge, like before. All-black profiles stay fully black.
+- **Big profile:** the old 600px window with the tall banner, the old **User Info** tab, Board and Activity that fit inside the window, **Add Friend** without the icon, and **Message** in the **⋯** menu.
+- **Badges:** the box fits 1, 2 or many badges, and Discord's own tooltips show when you point at a badge.
+- **Status emoji:** big when your status is only an emoji, and its name shows when you point at it.
+- **Private profiles:** the "Private Profile" bar sits over the top of the banner, so everything else stays in place.
+- **Your own card:** only a small menu when you click your picture at the bottom; **Edit Profile** opens **Settings → Profiles**.
+
+### Settings → Profiles (`OldProfileCard` plugin)
+- The old **Profiles** page with a **User Profile** / **Server Profiles** tab and a live **preview card**.
+- Change your display name, pronouns, **Bio**, avatar (with the old **EDIT MEDIA** crop window), banner, and **Profile Theme** colors (the old color picker with suggested colors from your avatar).
+- Avatar decoration, nameplate, profile effect and display name style open Discord's own pickers. What you pick shows in the preview first, and the **"Careful — you have unsaved changes!"** bar lets you **Save Changes** or **Reset**.
+
+---
+
+## Install
+
+### What you need
+- Vencord built from source (plugins need it, see step 2)
+- [Git](https://git-scm.com/downloads), [Node.js](https://nodejs.org) (LTS) and pnpm (`npm install -g pnpm`)
+
+### 1. The theme
+Pick **one** way:
+
+**A. Online theme link (updates by itself)**
+1. Open **User Settings → Vencord → Themes → Online Themes**.
+2. Paste this link and save:
+   ```
+   https://raw.githubusercontent.com/badrHello/OldDiscordTheme/main/main.css
+   ```
+   Want only one part? Use `layout.theme.css` or `ProfileCard.theme.css` in the link instead of `main.css`.
+
+**B. Theme file**
+1. Download [`main.css`](main.css) (open the file, then the download button).
+2. Open **User Settings → Vencord → Themes → Open Themes Folder** and put the file there (browser: **Upload Theme**).
+3. Click **Load missing Themes** (or restart Discord) and turn **OldDiscordTheme** on.
+
+### 2. The plugins
+The theme needs two plugins: **OldAccountCard** (for the layout) and **OldProfileCard** (for the profile cards). Vencord only loads extra plugins when you build it yourself:
+
+1. Get Vencord and install its packages:
+   ```
+   git clone https://github.com/Vendicated/Vencord
+   cd Vencord
+   pnpm install --frozen-lockfile
+   ```
+2. Create the folder `src/userplugins` inside Vencord (if it is not there).
+3. Copy the **`OldAccountCard`** and **`OldProfileCard`** folders from this repository into it:
+   ```
+   Vencord/src/userplugins/OldAccountCard/index.tsx
+   Vencord/src/userplugins/OldAccountCard/style.css
+   Vencord/src/userplugins/OldProfileCard/index.tsx
+   Vencord/src/userplugins/OldProfileCard/style.css
+   Vencord/src/userplugins/OldProfileCard/pencil.ts
+   Vencord/src/userplugins/OldProfileCard/shopArt.ts
+   ```
+4. Build:
+   - **Desktop app:** `pnpm build` then `pnpm inject`, choose your Discord, and fully restart Discord.
+   - **Browser (Chrome / Edge / Brave):** `pnpm buildWeb`, then open `chrome://extensions`, turn on **Developer mode**, remove the store version of Vencord, and **Load unpacked** the `dist/chromium-unpacked` folder.
+5. Open **User Settings → Vencord → Plugins** and turn on **OldAccountCard** and **OldProfileCard**.
+
+When you update Vencord later (`git pull`), build again. The plugin folders stay in `src/userplugins`.
+
+---
+
+## What's new (version 2.0)
+- The theme is now split in two: **`layout.theme.css`** and **`ProfileCard.theme.css`**, plus **`main.css`** with both together.
+- The layout file only keeps the server header, category names, server list, channel list, your bar and Discover. The other restyles (settings, friends, calls, quick switcher...) were removed.
+- New **OldProfileCard** plugin and profile cards (see above).
+
+---
+
+## Problems?
+- **Nothing changed:** make sure the theme is on, and that only one copy of it is on (not `main.css` and the separate files together).
+- **Settings → Profiles looks like new Discord / no preview card:** the OldProfileCard plugin is not installed or not turned on.
+- **Discover search page looks new:** the OldAccountCard plugin is not installed or not turned on.
+- **Some parts look new again:** Discord changes its class names from time to time. Open an issue with a screenshot.
+
+## License
+Theme: free to use and change. Plugins: GPL-3.0-or-later (same as Vencord).

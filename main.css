@@ -1,0 +1,975 @@
+/**
+ * @name OldDiscordTheme
+ * @description The old Discord look: layout (server list, channel list, server header, categories, your bar, Discover) and profile cards. This file is layout.theme.css + ProfileCard.theme.css together. Use it with the OldAccountCard and OldProfileCard plugins.
+ * @author badr
+ * @version 2.0.0
+ * @source https://github.com/badrHello/OldDiscordTheme
+ */
+
+/* ========== LAYOUT (same as layout.theme.css) ========== */
+
+/* Server menu (under the server name): old black look, icons on the right */
+#guild-header-popout {
+  background: #18191c;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 8px 16px rgb(0 0 0 / 24%);
+  & .scroller_M3qk4j { padding: 6px 8px; }
+  & .item_M3qk4j {
+    min-height: 32px;
+    margin: 2px 0;
+    padding: 6px 8px;
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #b9bbbe;
+  }
+  & .item_M3qk4j .text_cmkR8z { font-size: 14px; font-weight: 500; color: inherit; }
+  /* Server Tag: its little tag sits on the right, like the icons */
+  & .guildTagAccessory_M3qk4j { order: 2; margin: 0 0 0 8px; }
+  & .iconContainerLeft_M3qk4j { order: 2; margin: 0 0 0 8px; }
+  & .item_M3qk4j .label_M3qk4j { order: 1; flex: 1 1 auto; }
+  & .item_M3qk4j > .iconContainer_M3qk4j:not(.iconContainerLeft_M3qk4j) { order: 3; margin-left: 8px; }
+  & .checkboxContainer_M3qk4j > .iconContainerLeft_M3qk4j { display: none; }
+  & .iconContainer_M3qk4j svg { width: 18px; height: 18px; }
+  & .item_M3qk4j:is(:hover, [class*="focused_"]) { background: #4752c4; color: #fff; }
+  & .colorBrand_M3qk4j { color: #8ea1e1; }
+  & .colorDanger_M3qk4j { color: #ed4245; }
+  & .colorDanger_M3qk4j:is(:hover, [class*="focused_"]) { background: #ed4245; color: #fff; }
+  & .separator_M3qk4j { margin: 4px; border-color: rgb(79 84 92 / 48%); background: rgb(79 84 92 / 48%); }
+}
+
+/* Channel list: classic look */
+:root {
+  --cl-header-invite: none;   /* invite button on the banner: set to "block" to show it */
+}
+.theme-dark {
+  --cl-bg: #2f3136;
+  --cl-panel: #292b2f;
+  --cl-text: #8e9297;
+}
+.sidebar_pog62O > .sidebarList_pog62O {
+  background: var(--cl-bg);
+  border-radius: 0;
+  & .header_XH4OpX { border-radius: 0; }
+
+  /* Server name on the left, arrow on the far right */
+  & .guildDropdown_XH4OpX { flex: 1 1 auto; justify-content: space-between; }
+  & .inviteButton_XH4OpX { display: var(--cl-header-invite); }
+  & .name_XH4OpX { font-weight: 700; }
+  & .headerChildren_XH4OpX svg { width: 20px; height: 20px; display: block; }
+
+  /* Categories: arrow first, small capital letters */
+  & .mainContent_yOdhm_ {
+    margin-inline-start: -14px;
+    gap: 2px;
+    color: var(--cl-text);
+    & > svg { order: -1; }
+    & .name_yOdhm_ {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      color: inherit;
+    }
+  }
+  & .wrapper_yOdhm_:hover .mainContent_yOdhm_ { color: #dcddde; }
+  & .addButton_yOdhm_ svg { width: 20px; height: 20px; margin: -2px; color: #b9bbbe; display: block; overflow: visible; }
+
+  /* Channels */
+  & .link_TNyK-N { border-radius: 4px; }
+  & .wrapper_TNyK-N:not(.modeSelected_TNyK-N, .modeUnreadImportant_TNyK-N, :hover) :is(.name_TNyK-N, .iconContainer_TNyK-N) { color: var(--cl-text); }
+  & .modeSelected_TNyK-N .link_TNyK-N { background: rgb(79 84 92 / 60%); }
+}
+
+/* Your bar at the bottom: only under the channel list, flat */
+.sidebar_pog62O > .panels_pog62O {
+  left: 72px;
+  bottom: 0;
+  width: calc(100% - 72px);
+  background: var(--cl-panel);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  & .container_g6VwXp { margin: 0; padding: 10px 8px 10px 12px; border-radius: 0; }
+  & .buttons_g6VwXp { gap: 0; }
+  & .audioButtonParent_gKpIZP, & .button_Y-8oZW { background: none !important; }
+  & .button_Y-8oZW:hover { background: rgb(79 84 92 / 45%) !important; border-radius: 4px; }
+  /* Small arrows (mic and sound menus) appear on hover */
+  & .buttonChevron_gKpIZP { width: 0; min-width: 0; overflow: hidden; opacity: 0; }
+  & .audioButtonParent_gKpIZP:is(:hover, :focus-within) .buttonChevron_gKpIZP { width: 16px; opacity: 1; }
+}
+/* The server list now reaches the bottom */
+.sidebar_pog62O > .guilds_pog62O { margin-bottom: 0; }
+
+/* Server list: old Discord look */
+.theme-dark { --cl-rail: #202225; --cl-round: #36393f; --cl-green: #3ba55d; --cl-icon: #72767d; }
+.base_pog62O, .sidebar_pog62O > .guilds_pog62O { background: var(--cl-rail); }
+.sidebar_pog62O::after { display: none; }
+.sidebar_pog62O > .guilds_pog62O {
+  /* 48px icons */
+  & :is(.listItemWrapper_tQErD4, .blobContainer_IaPwK5) { zoom: 1.2; }
+  /* Round, and a rounded square on hover or when open */
+  & :is(.listItemWrapper_tQErD4 foreignObject, .blobContainer_IaPwK5 foreignObject foreignObject) { mask: none; }
+  & :is(.listItemWrapper_tQErD4 foreignObject, .blobContainer_IaPwK5 foreignObject foreignObject) > * {
+    clip-path: inset(0 round 50%);
+
+  }
+  & :is(.listItem_rwEpIL:hover .listItemWrapper_tQErD4 foreignObject, .listItem_rwEpIL:hover .blobContainer_IaPwK5 foreignObject foreignObject, .blobContainer_IaPwK5.selected_IaPwK5 foreignObject foreignObject) > *,
+  & .listItemWrapper_tQErD4 foreignObject > :is(.selected_JJ-hgR, .selected_g8YUxD, [aria-selected="true"]) { clip-path: inset(0 round 33%); }
+  & .childWrapper_JJ-hgR, & .circleIconButton_g8YUxD { background: var(--cl-round); border-radius: 0; }
+  & .listItem_rwEpIL:hover .childWrapper_JJ-hgR, & .selected_JJ-hgR .childWrapper_JJ-hgR { background: #5865f2; color: #fff; }
+  /* Green add and discover buttons */
+  & .circleIconButton_g8YUxD { color: var(--cl-green); & svg { color: inherit; } & svg path { fill: currentColor; } }
+  & .listItem_rwEpIL:hover .circleIconButton_g8YUxD, & .circleIconButton_g8YUxD:is(.selected_g8YUxD, [aria-selected="true"]) { background: var(--cl-green); color: #fff; }
+  & .tutorialContainer_rwEpIL .circleIconButton_g8YUxD path { d: path("M20 11.11H12.89V4H11.11V11.11H4V12.89H11.11V20H12.89V12.89H20V11.11Z"); }
+  & .guildSeparator_3WHVfy { height: 2px; background: rgb(79 84 92 / 48%); }
+}
+/* Open folders: the bigger 48px icons were cut off on the right. Let them show in full
+   (the folder still opens and closes smoothly) and make the folder background wide enough */
+.sidebar_pog62O > .guilds_pog62O {
+  & .folderGuildsList_RTMSuZ { overflow: clip; overflow-clip-margin: 12px; }
+  & .folderGroup_RTMSuZ { overflow: visible; }
+  & .folderGroupBackground_RTMSuZ { inset-inline: 8px !important; width: auto !important; }
+}
+
+/* Server banner: no glass, only a soft shadow behind the name */
+.sidebar_pog62O > .sidebarList_pog62O {
+  border: 0;
+  & .container_H5ozaj { background: none; }
+  & :is(.headerGlass_XH4OpX, .headerEllipseBackdrop_XH4OpX, .headerEllipseForeground_XH4OpX) { display: none; }
+  & .header_XH4OpX { border: 0; }
+  & .animatedContainer_XH4OpX { box-shadow: none; background: none; }
+  & .bannerImage_XH4OpX::before { background: linear-gradient(rgb(0 0 0 / 60%), transparent 84px); }
+  & .name_XH4OpX, & .headerChildren_XH4OpX { text-shadow: 0 1px 1px rgb(0 0 0 / 40%); }
+  & .container_XH4OpX:not(.bannerVisible_XH4OpX) .header_XH4OpX { box-shadow: 0 1px 0 rgb(4 4 5 / 20%), 0 1.5px 0 rgb(6 6 7 / 5%); }
+  /* Channel icons stay gray, also when open */
+  & .iconContainer_TNyK-N svg { color: var(--cl-icon) !important; }
+}
+/* Your bar: username under the name */
+.sidebar_pog62O > .panels_pog62O .panelSubtextContainer_g6VwXp {
+  & .default_Dq3ch1 { visibility: hidden; }
+  & .hovered_Dq3ch1 { transform: none !important; opacity: 1 !important; }
+  & .hoverRoll_Dq3ch1 { pointer-events: none; }
+}
+
+/* Fixed sidebar width, no resizing */
+:root { --cl-width: 240px; }   /* width of the channel list */
+body { --custom-guild-sidebar-width: calc(72px + var(--cl-width)) !important; }
+.sidebar_pog62O { width: calc(72px + var(--cl-width)) !important; }
+.sidebar_pog62O > .sidebarResizeHandle_pog62O { display: none !important; }
+.sidebarList_pog62O :is(.animatedContainer_XH4OpX, .bannerImage_XH4OpX, .bannerImg_XH4OpX) { height: 135px !important; }
+.sidebarList_pog62O .bannerImg_XH4OpX { width: 100%; object-fit: cover; }
+
+/* Server arrow: thin and small, an X while the menu is open */
+.sidebarList_pog62O .guildDropdown_XH4OpX {
+  & .headerChildren_XH4OpX { width: 18px; height: 18px; }
+  & .headerChildren_XH4OpX svg { width: 18px; height: 18px; overflow: visible; }
+  & .headerChildren_XH4OpX path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6px;
+    d: path("M5 9 L12 16 L19 9");
+  }
+  &[aria-expanded="true"] .headerChildren_XH4OpX path { d: path("M5 5 L19 19 M19 5 L5 19"); }
+  & .flowerStarContainer_d3vyhc { width: 16px !important; height: 16px !important; }
+}
+/* Server Hub, Events, Members: same look as the channels */
+.sidebarList_pog62O .basicChannelRowLink_TNyK-N {
+  & > svg { color: var(--cl-icon) !important; }
+}
+.sidebarList_pog62O .container_H5ozaj .sectionDivider_ysO7Gy { background: rgb(79 84 92 / 48%); }
+
+/* No haze behind the server name on hover or click */
+.sidebarList_pog62O .guildDropdown_XH4OpX:is(:hover, :active, :focus, [aria-expanded="true"]) { background: none !important; }
+
+/* ===== DISCOVER page: old look (new items kept: Apps, Servers, the category tabs, search) ===== */
+/* Side menu: big "Discover" title, 42px rows */
+.container_GQJi50 {
+  background: #2f3136;
+  & .header_GQJi50 { height: auto; padding: 16px; border: 0; box-shadow: none; }
+  & .header_GQJi50 h1 { font-size: 24px; line-height: 30px; font-weight: 700; color: #fff; }
+  & .nav_GQJi50 { flex: 0 0 auto; flex-direction: column; gap: 2px; padding: 0 12px 8px 8px; anchor-name: --od-discover-nav; }
+  & .navItem_GQJi50 {
+    box-sizing: border-box;
+    min-height: 42px;
+    padding: 5px 8px;
+    gap: 12px;
+    border-radius: 4px;
+    background: none;
+    color: #b9bbbe;
+    & > div:last-child { font-size: 16px; line-height: 20px; font-weight: 500; color: inherit; }
+    &:hover { background: rgb(79 84 92 / 16%); color: #dcddde; }
+    /* Apps / Servers: grey when open, the blue is for the category below */
+    &.selected_GQJi50 { background: rgb(79 84 92 / 32%); color: #fff; }
+  }
+  & .navItemIcon_GQJi50 { flex: none; margin: 4px; color: inherit; }
+}
+
+/* The categories (Home, Gaming, Music...) move from the top bar into the side menu, under Servers, with the old icons */
+.headerBar_Y0eJLL {
+  border: 0;
+  box-shadow: none;
+  & .icon_Y0eJLL, & .backdrop_Y0eJLL { display: none; }
+}
+.headerBar_Y0eJLL .tabs_uP9HND.top_6zZYhF {
+  position: fixed;
+  position-anchor: --od-discover-nav;
+  z-index: 101;
+  top: anchor(bottom);
+  left: anchor(left);
+  width: anchor-size(width);
+  box-sizing: border-box;
+  height: auto;
+  margin: 0;
+  padding: 8px 12px 0 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  border-top: 1px solid rgb(79 84 92 / 48%);
+  & .tab_uP9HND {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 42px;
+    height: auto;
+    margin: 0 !important;
+    padding: 5px 8px 5px 52px;
+    border: 0 !important;
+    border-radius: 4px;
+    color: #b9bbbe;
+    cursor: pointer;
+  }
+  & .tab_uP9HND::after { display: none !important; }
+  & .tab_uP9HND::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    mask: none center / 24px 24px no-repeat;
+  }
+  & .tab_uP9HND :is(.itemText_6zZYhF, .itemText_6zZYhF *) { font-size: 16px !important; line-height: 20px; font-weight: 500 !important; color: inherit !important; }
+  & .tab_uP9HND:hover { background: rgb(79 84 92 / 16%); color: #dcddde; }
+  & .tab_uP9HND.selected_6zZYhF { background: #7289da; color: #fff; }
+  & .tab_uP9HND[aria-label="Home"]::before { background: currentColor; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 10.9C11.39 10.9 10.9 11.39 10.9 12C10.9 12.61 11.39 13.1 12 13.1C12.61 13.1 13.1 12.61 13.1 12C13.1 11.39 12.61 10.9 12 10.9ZM12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM14.19 14.19L6 18L9.81 9.81L18 6L14.19 14.19Z'/%3E%3C/svg%3E"); }
+  & .tab_uP9HND[aria-label="Gaming"]::before { background: currentColor; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.79 5H18.21C19.78 5 21.09 6.22 21.2 7.79L21.86 17.01C21.93 18.03 21.16 18.92 20.13 19 20.09 19 20.04 19 20 19 18.82 19 17.8 18.2 17.51 17.06L17 15H7L6.49 17.06C6.2 18.2 5.18 19 4 19 2.97 19 2.14 18.17 2.14 17.14 2.14 17.09 2.14 17.05 2.14 17.01L2.8 7.79C2.91 6.22 4.22 5 5.79 5ZM14.5 10C15.33 10 16 9.33 16 8.5 16 7.67 15.33 7 14.5 7 13.67 7 13 7.67 13 8.5 13 9.33 13.67 10 14.5 10ZM18.5 13C19.33 13 20 12.33 20 11.5 20 10.67 19.33 10 18.5 10 17.67 10 17 10.67 17 11.5 17 12.33 17.67 13 18.5 13ZM6 9H4V11H6V13H8V11H10V9H8V7H6V9Z'/%3E%3C/svg%3E"); }
+  & .tab_uP9HND[aria-label="Music"]::before { background: currentColor; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.396 3.299C19.016 3.016 18.524 2.931 18.07 3.065L8.07 6.065C7.435 6.255 7 6.84 7 7.503V15.054C6.835 15.03 6.671 15.003 6.5 15.003C4.566 15.003 3 16.571 3 18.503C3 20.434 4.566 22.003 6.5 22.003C8.434 22.003 10 20.434 10 18.503V8.618L17 6.518V13.054C16.835 13.03 16.671 13.003 16.5 13.003C14.566 13.003 13 14.571 13 16.503C13 18.434 14.566 20.003 16.5 20.003C18.434 20.003 20 18.434 20 16.503V4.503C20 4.027 19.775 3.582 19.396 3.299Z'/%3E%3C/svg%3E"); }
+  & .tab_uP9HND[aria-label="Education"]::before { background: currentColor; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M22.447 8.11L12.447 3.11C12.166 2.969 11.834 2.969 11.552 3.11L1.552 8.11C1.35 8.21 1.197 8.384 1.107 8.573C1.046 8.695 1 8.902 1 9.005V14.77C1 15.322 1.448 15.77 2 15.77C2.552 15.77 3 15.322 3 14.77V10.172L12.015 13.927L22.372 9.933C22.737 9.786 22.983 9.44 22.999 9.046C23.016 8.652 22.799 8.287 22.447 8.11ZM12 16.005C11.869 16.005 11.738 15.979 11.615 15.928L5 13.172V16.185C5 16.564 5.214 16.91 5.553 17.08C7.33 17.97 9.1 18.998 12 18.998C14.9 18.998 16.67 17.97 18.447 17.08C18.786 16.911 19 16.564 19 16.186V13.385L12.359 15.939C12.243 15.982 12.122 16.005 12 16.005ZM1 18.005C1 17.453 1.448 17.005 2 17.005C2.552 17.005 3 17.453 3 18.005V20.005C3 20.557 2.552 21.005 2 21.005C1.448 21.005 1 20.557 1 20.005V18.005Z'/%3E%3C/svg%3E"); }
+  & .tab_uP9HND[aria-label="Science & Tech"]::before { background: currentColor; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M18.668 11.996C19.599 13.221 20.373 14.433 20.942 15.57C22.586 18.859 22.012 20.469 21.242 21.24C20.895 21.585 20.26 21.998 19.195 21.998C17.365 21.998 14.748 20.755 12 18.668C9.252 20.755 6.635 21.998 4.806 21.998C3.741 21.998 3.105 21.585 2.759 21.24C1.988 20.468 1.414 18.859 3.059 15.57C3.628 14.433 4.403 13.222 5.332 11.996C2.516 8.283 1.002 4.517 2.759 2.759C3.106 2.413 3.741 2 4.806 2C6.636 2 9.253 3.243 12 5.329C14.749 3.243 17.366 2 19.195 2C20.26 2 20.895 2.412 21.242 2.759C22.999 4.516 21.485 8.282 18.668 11.996ZM19.82 4.18C19.681 4.04 19.403 4.011 19.195 4.011C18.048 4.011 15.993 4.92 13.621 6.648C15.026 7.865 16.235 9.085 17.366 10.395C19.752 7.132 20.354 4.714 19.82 4.18ZM14.133 14.132C14.865 13.399 15.511 12.689 16.093 12.002C15.488 11.286 14.834 10.569 14.133 9.866C13.413 9.147 12.701 8.513 12 7.922C11.3 8.513 10.588 9.147 9.868 9.866C9.167 10.569 8.513 11.286 7.908 12.002C8.49 12.689 9.136 13.399 9.868 14.132C10.588 14.851 11.3 15.486 12 16.075C12.701 15.486 13.413 14.851 14.133 14.132ZM4.806 4.011C4.599 4.011 4.321 4.04 4.181 4.18C3.647 4.714 4.25 7.131 6.636 10.394C7.836 9.005 9.057 7.794 10.38 6.647C8.006 4.92 5.953 4.011 4.806 4.011ZM4.18 19.818C4.32 19.958 4.598 19.987 4.806 19.987C5.953 19.987 8.007 19.079 10.38 17.351C8.984 16.142 7.787 14.935 6.641 13.608C5.921 14.593 5.311 15.56 4.857 16.469C3.795 18.591 3.95 19.588 4.18 19.818ZM19.194 19.987C19.402 19.987 19.68 19.958 19.819 19.818C20.05 19.588 20.204 18.592 19.143 16.469C18.688 15.559 18.079 14.592 17.358 13.608C16.211 14.936 15.015 16.143 13.62 17.351C15.993 19.079 18.047 19.987 19.194 19.987ZM14.011 11.998C14.011 13.109 13.111 14.009 12 14.009C10.89 14.009 9.99 13.109 9.99 11.998C9.99 10.888 10.89 9.988 12 9.988C13.111 9.988 14.011 10.888 14.011 11.998Z'/%3E%3C/svg%3E"); }
+  & .tab_uP9HND[aria-label="Entertainment"]::before { background: currentColor; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M16.781 2.273L14.081 5.713H9.919L7.219 2.273L8.781 1L12 5.1L15.219 1L16.781 2.273ZM4 6.732H20C21.1 6.732 22 7.649 22 8.77V18.962C22 20.083 21.1 21 20 21H4C2.9 21 2 20.083 2 18.962V8.77C2 7.649 2.9 6.732 4 6.732ZM4 18.962H16V8.77H4V18.962ZM18 16.414C18 16.976 18.448 17.433 19 17.433C19.552 17.433 20 16.976 20 16.414C20 15.851 19.552 15.395 19 15.395C18.448 15.395 18 15.851 18 16.414ZM18 11.318C18 11.881 18.448 12.337 19 12.337C19.552 12.337 20 11.881 20 11.318C20 10.755 19.552 10.299 19 10.299C18.448 10.299 18 10.755 18 11.318Z'/%3E%3C/svg%3E"); }
+  /* Student Hubs: a campus building (not the same cap as Education) */
+  & .tab_uP9HND[aria-label="Student Hubs"]::before { background: currentColor; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1.5L1.5 7V9.5H22.5V7L12 1.5ZM12 4.2A1.6 1.6 0 1 1 12 7.4A1.6 1.6 0 0 1 12 4.2ZM3.5 11H6.5V18H3.5ZM8.5 11H11V18H8.5ZM13 11H15.5V18H13ZM17.5 11H20.5V18H17.5ZM1.5 19.5H22.5V22.5H1.5Z'/%3E%3C/svg%3E"); }
+  /* Apps page categories */
+  & .tab_uP9HND[aria-label="Featured"]::before { background: currentColor; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2L14.94 8.26L21.5 8.98L16.55 13.48L17.95 20L12 16.9L6.05 20L7.45 13.48L2.5 8.98L9.06 8.26Z'/%3E%3C/svg%3E"); }
+  & .tab_uP9HND[aria-label="Games"]::before { background: currentColor; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.79 5H18.21C19.78 5 21.09 6.22 21.2 7.79L21.86 17.01C21.93 18.03 21.16 18.92 20.13 19 20.09 19 20.04 19 20 19 18.82 19 17.8 18.2 17.51 17.06L17 15H7L6.49 17.06C6.2 18.2 5.18 19 4 19 2.97 19 2.14 18.17 2.14 17.14 2.14 17.09 2.14 17.05 2.14 17.01L2.8 7.79C2.91 6.22 4.22 5 5.79 5ZM14.5 10C15.33 10 16 9.33 16 8.5 16 7.67 15.33 7 14.5 7 13.67 7 13 7.67 13 8.5 13 9.33 13.67 10 14.5 10ZM18.5 13C19.33 13 20 12.33 20 11.5 20 10.67 19.33 10 18.5 10 17.67 10 17 10.67 17 11.5 17 12.33 17.67 13 18.5 13ZM6 9H4V11H6V13H8V11H10V9H8V7H6V9Z'/%3E%3C/svg%3E"); }
+  & .tab_uP9HND[aria-label="Moderation and Tools"]::before { background: currentColor; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2L4 5V11C4 16 7.4 20.7 12 22C16.6 20.7 20 16 20 11V5L12 2ZM10.6 16L6.8 12.2L8.2 10.8L10.6 13.2L15.8 8L17.2 9.4L10.6 16Z'/%3E%3C/svg%3E"); }
+  & .tab_uP9HND[aria-label="Social"]::before { background: currentColor; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M9 11A4 4 0 1 0 9 3A4 4 0 0 0 9 11ZM9 13C5 13 1 15 1 18V21H17V18C17 15 13 13 9 13ZM16.5 11A3.5 3.5 0 1 0 15.6 4.1A6 6 0 0 1 15.6 10.9A3.5 3.5 0 0 0 16.5 11ZM18.6 13.3C20.6 14.2 23 15.6 23 18V21H19V18C19 16.1 18.9 14.6 18.6 13.3Z'/%3E%3C/svg%3E"); }
+  & .tab_uP9HND[aria-label="Utilities"]::before { background: currentColor; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M22.7 19L13.6 9.9C14.5 7.6 14 4.9 12.1 3C10.1 1 7.1 0.6 4.7 1.7L9 6L6 9L1.6 4.7C0.4 7.1 0.9 10.1 2.9 12.1C4.8 14 7.5 14.5 9.8 13.6L18.9 22.7C19.3 23.1 19.9 23.1 20.3 22.7L22.6 20.4C23.1 20 23.1 19.3 22.7 19Z'/%3E%3C/svg%3E"); }
+}
+
+/* Top picture: the old one, rounded, title in the middle, search box under it */
+.container_-6JdM0 {
+  flex: none !important; /* without this the picture shrinks to nothing */
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 32px 32px 0 !important;
+  aspect-ratio: 1064 / 332;
+  grid-template-rows: minmax(0, 1fr) !important;
+  overflow: hidden;
+  border-radius: 8px;
+  background: url("https://discord.com/assets/3e0acf6d69894a5d20deb7c513cd1412.svg") center / cover no-repeat;
+  & .gradientBackground_-6JdM0 { display: none; }
+  & .content_-6JdM0 { height: 100%; margin: 0 !important; justify-content: center; }
+  & .textContainer_-6JdM0 { width: 100%; max-width: 600px; padding: 0 !important; align-items: center; text-align: center; }
+  /* Room for the search box (560 x 39, 16px under the text) */
+  & .textContainer_-6JdM0::after { content: ""; display: block; width: 560px; max-width: 100%; height: 39px; margin-top: 16px; }
+  & .title_-6JdM0 { font-family: "OD Whitney", "gg sans", "Helvetica Neue", Arial, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; text-transform: none !important; color: #fff; }
+  & .description_-6JdM0 { margin-top: 8px; font-size: 16px; line-height: 20px; font-weight: 400; color: #fff !important; }
+}
+/* Discord's own search (top right) is moved into that room and scrolls with the picture */
+.container_67Xl1N:has(.container_-6JdM0) {
+  container: od-discover / inline-size;
+  timeline-scope: --od-discover-scroll;
+  overflow: clip;
+  & .scroller_jkJlMe { scroll-timeline: --od-discover-scroll block; }
+  & .headerBar_Y0eJLL :is(.searchIcon_B1ffsk, .searchBar_B1ffsk) {
+    --od-search-w: min(560px, 100cqw - 136px);
+    --od-hero-h: calc((100cqw - 72px) * 332 / 1064);
+    position: absolute !important;
+    z-index: 101;
+    top: calc(32px + (var(--od-hero-h) - 113px) / 2 + 74px) !important;
+    left: calc((100cqw - 8px) / 2 - var(--od-search-w) / 2) !important;
+    right: auto !important;
+    width: var(--od-search-w) !important;
+    max-width: none !important;
+    height: 39px !important;
+    margin: 0 !important;
+    animation: od-discover-scroll linear both;
+    animation-timeline: --od-discover-scroll;
+    animation-range: 0px 3000px;
+  }
+  /* Small window: only the magnifier is shown; it looks like the box and opens the search */
+  & .headerBar_Y0eJLL .searchIcon_B1ffsk {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: #fff;
+    color: #4f5660;
+    cursor: text;
+    &::before { content: "Explore communities"; flex: 1; font-size: 16px; font-weight: 500; color: #72767d; }
+  }
+  & .headerBar_Y0eJLL .searchBar_B1ffsk {
+    & .wrapper_UcGqzv { position: relative; height: 39px; box-sizing: border-box; padding: 0 8px; border: 0; border-radius: 8px; background: #fff; box-shadow: none; }
+    & .wrapper_UcGqzv:has(.input_0PLWhS:placeholder-shown)::after { content: "Explore communities"; position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font-size: 16px; font-weight: 500; color: #72767d; pointer-events: none; }
+    & .icon_0PLWhS { order: 2; color: #4f5660; }
+    & .input_0PLWhS { font-size: 16px; font-weight: 500; color: #2e3338; }
+    & .input_0PLWhS::placeholder { color: transparent; }
+  }
+}
+@keyframes od-discover-scroll { from { translate: 0 0; } to { translate: 0 -3000px; } }
+
+/* "Featured Servers" and the cards: small like before (258 wide, 143px picture), 16px apart */
+.sectionTitle_vA5YGD { padding: 32px 32px 0; font-size: 20px; line-height: 24px; font-weight: 600; color: #fff; }
+.content_vA5YGD:has(.card_BTjcfU) {
+  grid-template-columns: repeat(auto-fill, 258px) !important;
+  gap: 16px !important;
+  padding: 16px 16px 32px 32px;
+}
+.card_BTjcfU {
+  border: 0 !important;
+  border-radius: 8px;
+  background: #292b2f !important;
+  & :is(.header_BTjcfU, .banner_BTjcfU) { height: 143px; }
+  & .bannerImage_BTjcfU { width: 100%; height: 100%; object-fit: cover; }
+  & .iconMask_BTjcfU { background: #292b2f; }
+  /* Server picture 40px with a 4px frame, like before */
+  & .icon_BTjcfU { top: 113px; transform: scale(0.857); transform-origin: 0 0; }
+  & .guildName_BTjcfU { font-size: 16px; line-height: 20px; font-weight: 600; color: #fff; }
+  & .description_BTjcfU { font-size: 14px; line-height: 18px; color: #b9bbbe; }
+  & .memberDetailsText_BTjcfU { font-size: 12px; line-height: 16px; color: #b9bbbe; }
+  & .presenceCountDot_BTjcfU { background: #43b581; }
+  & .memberCountDot_BTjcfU { background: #b9bbbe; }
+}
+/* ===== END DISCOVER ===== */
+
+
+/* ========== PROFILE CARDS (same as ProfileCard.theme.css) ========== */
+
+/* ===== BADGES: old look, small icons on the right under the banner, no background */
+:root {
+  --pb-size: 22px;
+  --pb-gap: 4px;
+  --pb-bg: none;
+  --pb-radius: 0;
+}
+:is(.user-profile-popout, .user-profile-modal-v2, .user-profile-sidebar) {
+  --pb-left: 116px;
+  & :is(.body_NOlkhE, .body_nitlyF, .userInfo_nitlyF, .profileBody_s3DB6Y) {
+    position: static !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+  }
+  & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA:not(:empty),
+  & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA:not(:empty) {
+    position: absolute !important;
+    z-index: auto; /* profile effects (falling petals...) stay in front of the badges, like on Discord */
+    top: calc(var(--custom-user-profile-banner-height, 105px) + 12px);
+    inset-inline-end: 16px;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100% - var(--pb-left));
+    margin: 0;
+    padding: 0;
+    flex-wrap: nowrap;
+    gap: var(--pb-gap);
+    background: var(--pb-bg);
+    border-radius: var(--pb-radius);
+  }
+  & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA::before {
+    display: none;
+  }
+  & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA > :not([class*="hiddenVisually"], :has(> button)) {
+    flex: 0 1 var(--pb-size);
+    min-width: 0;
+  }
+  & .usernameAndPronounsRow_C2XpHA > [role="group"] img:is(.badge_IqWmhA, .badge_k8jyN7) {
+    width: 100%;
+    max-width: var(--pb-size);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+  & .container_rmCN9_ {
+    top: calc(var(--custom-user-profile-banner-height, 105px) - 8px) !important;
+    inset-inline: auto 14px !important;
+    max-width: calc(100% - var(--pb-left));
+    width: max-content;
+    transform: translateY(-100%);
+  }
+  & .container_rmCN9_ .outer_rmCN9_ {
+    max-width: 100%;
+    max-height: 72px;
+    overflow: auto;
+  }
+  & .container_rmCN9_ .outer_rmCN9_::before,
+  & .container_rmCN9_ .outer_rmCN9_::after {
+    display: none;
+  }
+  & .referenceContainer_rmCN9_ {
+    display: none;
+  }
+  /* your own badges: Discord's pencil (edit badges) sits next to the box, not inside it */
+  & .container_IqWmhA.hasAppendedEditSlot_IqWmhA { padding-inline-end: 4px !important; }
+  & .container_IqWmhA [class*="editButtonAppended_"] {
+    position: absolute !important;
+    top: 50% !important;
+    left: calc(100% + 4px) !important;
+    right: auto !important;
+    inset-inline-end: auto !important;
+    translate: 0 -50%;
+  }
+  /* lots of badges: only as many as fit, the rest stay hidden (Discord's +3 shows the count) */
+  & .container_IqWmhA { flex-wrap: nowrap !important; overflow: visible !important; }
+}
+.user-profile-modal-v2 {
+  --pb-left: 140px !important;
+}
+/* ===== END BADGES */
+
+/* Custom status: the plugin shows it as a line under the name (old Discord); Discord's bubble is hidden.
+   The bio keeps Discord's own "Bio" title. */
+
+/* ===== Profile popout: the 2022 user card ===== */
+/* Exact values from the 2022 Discord client:
+   - no Nitro colors: #232428 card, 60px banner (banner color), #111214 inner panel
+   - Nitro colors: 4px gradient edge, 90px banner without a picture / 120px with one,
+     the primary color behind the banner fading to the accent color, 60% dark (or light) layer,
+     45% panel, 80px picture 44px above the bottom of the banner, badges 12px under the banner */
+.user-profile-popout {
+  --od-bh: 60px;
+  --od-panel: #111214;
+  --od-ring: #232428;
+  --od-line: rgb(78 80 88 / 48%);
+  --od-head: #f2f3f5;
+  --od-text: #dbdee1;
+  --od-pill: #232428;
+  --od-pill-line: #b5bac1;
+  --custom-user-profile-banner-height: var(--od-bh);
+  --pb-bg: var(--od-panel);
+  --pb-radius: 8px;
+  width: 340px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 16px 3px rgb(0 0 0 / 20%) !important;
+  overflow: hidden;
+  /* the whole card grows to fit; a very tall card scrolls as one */
+  max-height: calc(100vh - 32px) !important;
+  &:not(.custom-user-profile-theme) { background: #232428 !important; }
+  &:not(.custom-user-profile-theme) .inner_P1YEjQ { background: none !important; }
+  /* Nitro profile colours: the tall 120px header, the same as the Settings preview (also without a banner picture) */
+  &.custom-user-profile-theme {
+    --od-bh: 120px;
+    --od-panel: rgb(0 0 0 / 45%);
+    --od-ring: color-mix(in srgb, var(--profile-gradient-primary-color) 40%, #000);
+    --od-line: rgb(255 255 255 / 24%);
+    --od-pill: rgb(35 36 40 / 50%);
+    --od-pill-line: rgb(255 255 255 / 20%);
+    padding: 4px !important;
+    background: linear-gradient(var(--profile-gradient-primary-color), var(--profile-gradient-secondary-color)) !important;
+    /* no grey edge: an all-black profile stays all black, like 2022 */
+    box-shadow: 0 0 16px 3px rgb(0 0 0 / 20%) !important;
+  }
+  &.custom-user-profile-theme .inner_P1YEjQ {
+    border-radius: 4px !important;
+    background:
+      linear-gradient(rgb(0 0 0 / 60%), rgb(0 0 0 / 60%)),
+      linear-gradient(var(--profile-gradient-primary-color), var(--profile-gradient-primary-color) var(--od-bh), var(--profile-gradient-secondary-color)) !important;
+  }
+  /* light profile colors: white layers and dark text, like Discord did */
+  &.custom-user-profile-theme.theme-light {
+    --od-ring: color-mix(in srgb, var(--profile-gradient-primary-color) 40%, #fff);
+    --od-panel: rgb(255 255 255 / 45%);
+    --od-line: rgb(0 0 0 / 12%);
+    --od-head: #060607;
+    --od-text: #313338;
+    --od-pill: rgb(255 255 255 / 50%);
+    --od-pill-line: rgb(35 36 40 / 20%);
+  }
+  &.custom-user-profile-theme.theme-light .inner_P1YEjQ {
+    background:
+      linear-gradient(rgb(255 255 255 / 60%), rgb(255 255 255 / 60%)),
+      linear-gradient(var(--profile-gradient-primary-color), var(--profile-gradient-primary-color) var(--od-bh), var(--profile-gradient-secondary-color)) !important;
+  }
+  /* a banner picture: 120px */
+  &.vc-od-banner-img { --od-bh: 120px; }
+  /* the card scrolls as one; the badges scroll with it; no scrollbar (the mouse wheel still scrolls) */
+  & .inner_P1YEjQ { position: relative !important; gap: 0 !important; max-height: calc(100vh - 40px) !important; overflow-y: auto !important; scrollbar-width: none !important; }
+  & .inner_P1YEjQ::-webkit-scrollbar { display: none !important; }
+  & .container_IqWmhA > a:nth-of-type(n+9) { display: none !important; }
+  & .body_NOlkhE { max-height: none !important; overflow: visible !important; mask: none !important; -webkit-mask: none !important; }
+
+  /* banner and picture */
+  /* header: banner + 22px without profile colours, banner + 30px with them (2022) */
+  & .header_NOlkhE { height: calc(var(--od-bh) + 22px) !important; min-height: 0 !important; }
+  &.custom-user-profile-theme .header_NOlkhE { height: calc(var(--od-bh) + 30px) !important; }
+  & .banner_vNEdYY { height: var(--od-bh) !important; min-height: 0 !important; }
+  & .banner_s9bWOi {
+    height: var(--od-bh) !important;
+    min-height: 0 !important;
+    border-radius: 8px 8px 0 0 !important;
+    mask: none !important;
+    -webkit-mask: none !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+  &.custom-user-profile-theme .banner_s9bWOi { border-radius: 4px 4px 0 0 !important; }
+  &.custom-user-profile-theme .avatar_WRLIGC { top: calc(var(--od-bh) - 48px) !important; left: 18px !important; }
+  /* 80px picture: 22px from the card's left edge, its middle 8px above the bottom of the banner */
+  & .avatar_WRLIGC {
+    top: calc(var(--od-bh) - 44px) !important;
+    left: 22px !important;
+    border-radius: 50% !important;
+    background: var(--od-ring);
+    box-shadow: 0 0 0 6px var(--od-ring);
+  }
+  /* badges: a box at the right, 12px under the banner */
+  /* bots and your own card keep the badges inside the panel: lift them all out to the same place */
+  & :is(.body_NOlkhE, .body_nitlyF, .userInfo_nitlyF, .usernameAndPronounsRow_C2XpHA) { position: static !important; }
+  & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA:not(:empty) { position: absolute !important; top: calc(var(--od-bh) + 12px) !important; left: auto !important; right: 16px !important; border-radius: 8px !important; background: var(--od-panel) !important; }
+  &.custom-user-profile-theme .usernameAndPronounsRow_C2XpHA > .container_IqWmhA:not(:empty) { top: calc(var(--od-bh) + 12px) !important; right: 16px !important; }
+
+  /* the inner panel: 28px under the header, 16px from the sides */
+  & :is(.body_NOlkhE, .body_nitlyF) {
+    gap: 0 !important;
+    margin: 28px 16px 16px !important;
+    padding: 12px !important;
+    border-radius: 8px !important;
+    background: var(--od-panel) !important;
+  }
+  &:has(.footer_NOlkhE:not(:empty)):not(:has(.footer_NOlkhE > button.fullWidth_F7qvhY)) .body_NOlkhE { margin-bottom: 0 !important; padding-bottom: 4px !important; border-radius: 8px 8px 0 0 !important; }
+  & :is(.body_NOlkhE, .body_nitlyF) > :first-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 12px !important;
+    border-bottom: 1px solid var(--od-line);
+  }
+  /* nothing under the name (bots, private profiles): no line */
+  & :is(.body_NOlkhE, .body_nitlyF) > :first-child:last-child { padding-bottom: 0 !important; border-bottom: 0 !important; }
+  /* sections: 12px apart */
+  & :is(.body_NOlkhE, .body_nitlyF) > :not(:first-child) { margin-top: 12px !important; }
+  & .displayName_C2XpHA { font-size: 20px !important; line-height: 24px !important; font-weight: 600 !important; }
+  & .displayName_C2XpHA:not([style*="color"]) { color: var(--od-head) !important; }
+  & :is(.userTag_C2XpHA, .userTagUsername_C2XpHA) { font-size: 14px !important; line-height: 18px !important; font-weight: 500 !important; color: var(--od-head) !important; }
+  & :is(.body_NOlkhE, .body_nitlyF) :is(h1, h2, h3).defaultColor_MMUIw6:not(.displayName_C2XpHA) {
+    margin-bottom: 6px !important;
+    font-size: 12px !important;
+    line-height: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--od-head) !important;
+  }
+  & :is(.body_NOlkhE, .body_nitlyF) [data-text-variant="body-sm/normal"]:not(.userTag_C2XpHA, .userTagUsername_C2XpHA, .pronouns_C2XpHA) { font-size: 14px !important; line-height: 18px !important; color: var(--od-text) !important; }
+  & .roleListContainer_xL50-d::before {
+    content: "Roles";
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--od-head);
+  }
+  /* bots already have their own Roles heading: no second one */
+  & section:has(> .headings_NcvRRg) > .roleListContainer_xL50-d::before { display: none; }
+  /* empty bits Discord leaves in the panel make gaps: hide them */
+  & :is(.body_NOlkhE, .body_nitlyF) > :empty { display: none !important; }
+  /* role pills like 2022: 22px, 4px corners, a thin border */
+  & .role_xL50-d {
+    box-sizing: border-box !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    border: 1px solid var(--od-pill-line) !important;
+    border-radius: 4px !important;
+    background: var(--od-pill) !important;
+    font-size: 12px !important;
+  }
+  & .role_xL50-d > .roleName_xL50-d { font-weight: 500 !important; color: var(--od-head) !important; }
+  & .role_xL50-d > .removeButton_xL50-d { height: 20px !important; min-height: 0 !important; }
+  & .role_xL50-d > :is(.roleCircle_7RsUnm, .roleCircle_qs3nO2)::after { display: none !important; }
+  /* new things (Game Collection, activities, widgets): soft boxes inside the panel */
+  & :is(.body_NOlkhE, .body_nitlyF) .overlay_P1YEjQ:not(.menuOverlay_nitlyF) { border-radius: 8px !important; background: rgb(255 255 255 / 5%) !important; box-shadow: none !important; }
+  &.theme-light :is(.body_NOlkhE, .body_nitlyF) .overlay_P1YEjQ:not(.menuOverlay_nitlyF) { background: rgb(0 0 0 / 6%) !important; }
+
+  /* message box: the bottom of the panel (bots have none) */
+  & .footer_NOlkhE:empty { display: none !important; }
+  & .footer_NOlkhE {
+    margin: 0 16px 16px !important;
+    padding: 8px 12px 12px !important;
+    border-radius: 0 0 8px 8px;
+    background: var(--od-panel);
+  }
+  /* the message box: 42px with a thin line, like 2022 */
+  & .footer_NOlkhE .channelTextArea_2x8-Qn {
+    min-height: 40px !important;
+    border: 1px solid var(--od-line) !important;
+    border-radius: 4px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* your own card from the account panel: only the menu, like the 2022 account menu (picture, name and bio are hidden) */
+  &:has(> .inner_P1YEjQ > .body_nitlyF > .menus_nitlyF) {
+    width: 220px !important;
+    padding: 0 !important;
+    border-radius: 4px !important;
+    background: #111214 !important;
+    box-shadow: 0 8px 16px rgb(0 0 0 / 24%) !important;
+    & .inner_P1YEjQ { background: none !important; }
+    & :is(.header_NOlkhE, .userInfo_nitlyF, .body_nitlyF > section, .vc-od-status) { display: none !important; }
+    & .body_nitlyF { margin: 0 !important; padding: 6px 10px 6px 8px !important; border-radius: 0 !important; background: none !important; }
+    & .menus_nitlyF { display: block !important; gap: 0 !important; }
+    & .menuOverlay_nitlyF { margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; }
+    & .menuOverlay_nitlyF + .menuOverlay_nitlyF { margin-top: 4px !important; padding-top: 4px !important; border-top: 1px solid rgb(78 80 88 / 48%) !important; }
+    & .menuItem_nitlyF { margin: 2px 0 !important; border: 0 !important; }
+    & .menuItem_nitlyF::before, & .menuItem_nitlyF::after { display: none !important; }
+    & .menuItemInner_nitlyF { min-height: 32px !important; border-radius: 2px !important; }
+    & .menuItemContent_nitlyF { padding: 6px 8px !important; }
+    & :is(.menuItemLabel_nitlyF, .menuItemIcon_nitlyF) { color: #b5bac1 !important; }
+  }
+
+  /* your own card: Edit Profile, status and Switch Accounts in the old dark menu style */
+  & .menuOverlay_nitlyF { padding: 6px 8px !important; border-radius: 4px !important; background: rgb(0 0 0 / 30%) !important; box-shadow: none !important; }
+  & .menuItemContent_nitlyF { padding: 6px 8px !important; }
+  & .menuItemLabel_nitlyF { font-size: 14px !important; font-weight: 500 !important; color: #b5bac1 !important; }
+  & .menuItemIcon_nitlyF { color: #b5bac1 !important; }
+  & .menuItem_nitlyF:hover .menuItemInner_nitlyF { background: #4752c4 !important; }
+  & .menuItem_nitlyF:hover :is(.menuItemLabel_nitlyF, .menuItemIcon_nitlyF, svg) { color: #fff !important; }
+  /* light profile colors: a light menu with dark text, so it stays readable */
+  &.theme-light .menuOverlay_nitlyF { background: rgb(0 0 0 / 6%) !important; }
+  &.theme-light :is(.menuItemLabel_nitlyF, .menuItemIcon_nitlyF) { color: #313338 !important; }
+}
+/* ===== END Profile popout ===== */
+
+
+/* ===== Big profile window: the 2022 profile ===== */
+/* One 600px card like 2022: banner across the top (106px, 212px with a picture), 120px picture with a ring,
+   badges next to it, Send Message on the right, then one panel: name, tabs (User Info first), the open tab.
+   Nitro profile colors are kept, like on the small card. (The profile editor is left as it is.) */
+:is(.layoutContainer_s3DB6Y:not(:has(> .editingPanel_s3DB6Y)), html[data-vc-od]:not([data-vc-od-picker]) .layoutContainer_s3DB6Y) > .user-profile-modal-v2 {
+  --od-bh: 106px;
+  --od-panel: #111214;
+  --od-ring: #232428;
+  --od-line: rgb(78 80 88 / 48%);
+  --od-head: #f2f3f5;
+  --od-pill: #232428;
+  --od-pill-line: #b5bac1;
+  --custom-user-profile-banner-height: var(--od-bh);
+  --pb-bg: var(--od-panel);
+  --pb-radius: 8px;
+  width: 600px !important;
+  max-width: calc(100vw - 40px) !important;
+  height: calc(var(--od-bh) + 480px) !important;
+  max-height: calc(100vh - 80px) !important;
+  justify-self: center;
+  align-self: center;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 16px 3px rgb(0 0 0 / 20%) !important;
+  overflow: hidden;
+  &:not(.custom-user-profile-theme) { background: #232428 !important; }
+  &.custom-user-profile-theme {
+    --od-panel: rgb(0 0 0 / 45%);
+    --od-ring: color-mix(in srgb, var(--profile-gradient-primary-color) 40%, #000);
+    --od-line: rgb(255 255 255 / 24%);
+    --od-pill: rgb(35 36 40 / 50%);
+    --od-pill-line: rgb(255 255 255 / 20%);
+    padding: 4px !important;
+    background: linear-gradient(var(--profile-gradient-primary-color), var(--profile-gradient-secondary-color)) !important;
+  }
+  &.custom-user-profile-theme.theme-light { --od-ring: color-mix(in srgb, var(--profile-gradient-primary-color) 40%, #fff); --od-panel: rgb(255 255 255 / 45%); --od-line: rgb(0 0 0 / 12%); --od-head: #060607; --od-pill: rgb(255 255 255 / 50%); --od-pill-line: rgb(35 36 40 / 20%); }
+  /* profile colours (Nitro): the tall banner, the same shape as on the small card (120px of 340px there = 212px of 600px) */
+  &.custom-user-profile-theme { --od-bh: 212px; }
+  &.vc-od-banner-img { --od-bh: 212px; }
+  & .profileBody_s3DB6Y .overlay_P1YEjQ { border-radius: 8px !important; background: rgb(255 255 255 / 5%) !important; box-shadow: none !important; }
+  &.theme-light .profileBody_s3DB6Y .overlay_P1YEjQ { background: rgb(0 0 0 / 6%) !important; }
+  &.custom-user-profile-theme { box-shadow: 0 0 16px 3px rgb(0 0 0 / 20%) !important; }
+
+
+  & .inner_P1YEjQ::-webkit-scrollbar { display: none !important; }
+  & .container_IqWmhA > a:nth-of-type(n+7) { display: none !important; }
+  & .inner_P1YEjQ {
+    scrollbar-width: none !important;
+    display: block !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    max-height: calc(100vh - 88px);
+    overflow-y: auto !important;
+    border-radius: 6px !important;
+    background: none !important;
+  }
+  &.custom-user-profile-theme .inner_P1YEjQ { background: linear-gradient(rgb(0 0 0 / 60%), rgb(0 0 0 / 60%)), linear-gradient(var(--profile-gradient-primary-color), var(--profile-gradient-primary-color) var(--od-bh), var(--profile-gradient-secondary-color)) !important; }
+  &.custom-user-profile-theme.theme-light .inner_P1YEjQ { background: linear-gradient(rgb(255 255 255 / 60%), rgb(255 255 255 / 60%)), linear-gradient(var(--profile-gradient-primary-color), var(--profile-gradient-primary-color) var(--od-bh), var(--profile-gradient-secondary-color)) !important; }
+  /* private profiles: the "Private Profile" bar lies over the top of the banner (pushing the content down made the
+     badges and Add Friend sit 48px too high) */
+  & .banner_B_p0HC { position: absolute !important; top: 0 !important; inset-inline: 0 !important; z-index: 3 !important; border-radius: 6px 6px 0 0 !important; }
+  & .backgroundImage_s3DB6Y { display: none !important; }
+  & .profileContentColumns_s3DB6Y {
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  & .profile_s3DB6Y { width: auto !important; height: auto !important; max-height: none !important; background: none !important; box-shadow: none !important; }
+  & .profile_s3DB6Y::before { display: none !important; }
+
+  /* banner and picture */
+  & .profileHeader_s3DB6Y { min-height: 0 !important; }
+  & :is(.profileHeaderBannerContainer_s3DB6Y, .profileHeader_s3DB6Y .container_Pi_vdk, .profileHeader_s3DB6Y .banner_vNEdYY) { height: var(--od-bh) !important; min-height: 0 !important; }
+  & .profileHeader_s3DB6Y .banner_s9bWOi {
+    height: var(--od-bh) !important;
+    min-height: 0 !important;
+    border-radius: 8px 8px 0 0 !important;
+    mask: none !important;
+    -webkit-mask: none !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+  /* profile colours: the 4px coloured edge is all around, so inside it the corners are 4px and the banner fills them
+     (8px banner corners inside a 6px box left light gaps in the top corners) */
+  &.custom-user-profile-theme .inner_P1YEjQ { border-radius: 4px !important; }
+  &.custom-user-profile-theme :is(.profileHeaderBannerContainer_s3DB6Y, .profileHeader_s3DB6Y .container_Pi_vdk, .profileHeader_s3DB6Y .banner_vNEdYY, .profileHeader_s3DB6Y .banner_s9bWOi) { border-radius: 4px 4px 0 0 !important; }
+  /* 120px picture with an 8px ring: 22px from the left, its middle 5px above the bottom of the banner (2022) */
+  & .profileHeader_s3DB6Y .avatar_WRLIGC {
+    top: calc(var(--od-bh) - 65px) !important;
+    left: 22px !important;
+    border-radius: 50% !important;
+    background: var(--od-ring);
+    /* Discord draws it at 96px: made 120px like 2022 (the ring is 8px after scaling) */
+    transform: scale(1.25);
+    transform-origin: 0 0;
+    box-shadow: 0 0 0 6.4px var(--od-ring);
+  }
+  & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA img { width: 24px !important; height: 24px !important; max-width: none !important; }
+  /* badges: a box next to the picture, like 2022 (Send Message sits on the right) */
+  & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA:not(:empty) { position: absolute !important; top: calc(var(--od-bh) + 21px) !important; left: 160px !important; right: auto !important; border-radius: 8px !important; background: var(--od-panel) !important; padding: 2px 4px !important; gap: 2px !important; max-width: none !important; }
+
+  /* your own profile: Discord's banner pencil, moved off the close button */
+  & .editButton_Pi_vdk { top: 12px !important; right: 48px !important; }
+
+  /* Discord's first button (Message / Add Friend) in 2022 green, and the ⋮ button: on the right, level with the badges */
+  & .profileButtons_s3DB6Y {
+    position: absolute !important;
+    z-index: 2;
+    top: calc(var(--od-bh) + 19px) !important;
+    right: 16px !important;
+    display: flex !important;
+    align-items: center;
+    gap: 8px !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  & .profileButtons_s3DB6Y > button.primary_F7qvhY:first-child {
+    height: 32px !important;
+    min-height: 0 !important;
+    padding: 2px 16px !important;
+    border-radius: 3px !important;
+    background: #248046 !important;
+    color: #fff !important;
+    &:hover { background: #1a6334 !important; }
+  }
+  & .profileButtons_s3DB6Y > :not(:first-child) button,
+  & .profileButtons_s3DB6Y > button:not(:first-child) {
+    min-width: 0 !important;
+    height: 32px !important;
+    padding: 0 4px !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--od-head) !important;
+  }
+
+  /* one panel, like 2022: name, then the tabs (User Info, Mutual Friends, Mutual Servers...), then the open tab */
+  & .profileContentColumns_s3DB6Y {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: calc(var(--od-bh) + 472px) !important;
+  }
+  & :is(.profile_s3DB6Y, .profileBody_s3DB6Y, .container_y4ZEM5, .tabListScroller_y4ZEM5, .tabBarPanel_y4ZEM5) { display: contents !important; }
+  /* header: banner + 63px, then the panel 16px lower (2022) */
+  & .profileHeader_s3DB6Y { order: 0; flex: none; height: calc(var(--od-bh) + 79px) !important; }
+  & .profileBody_s3DB6Y > *, & .top_6zZYhF, & .tabBarPanel_y4ZEM5 > :not(.hiddenVisually_FX8kaC) {
+    box-sizing: border-box;
+    margin: 0 16px !important;
+    padding: 0 12px !important;
+    background: var(--od-panel) !important;
+  }
+  & .profileBody_s3DB6Y > :first-child { order: 1; padding-top: 12px !important; padding-bottom: 0 !important; border-radius: 8px 8px 0 0; }
+  & .profileBody_s3DB6Y > :first-child .displayName_C2XpHA, & .profileBody_s3DB6Y > :first-child [class*="heading-xl"] { font-size: 20px !important; line-height: 24px !important; font-weight: 600 !important; }
+  & .top_6zZYhF {
+    order: 2;
+    display: flex !important;
+    gap: 40px !important;
+    height: auto !important;
+    padding-top: 20px !important;
+    /* many tabs: they scroll sideways (mouse wheel / drag), no scrollbar */
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    border: 0 !important;
+    /* the line under the tabs stops 12px from each side, like 2022 */
+    background: linear-gradient(var(--od-line), var(--od-line)) 12px 100% / calc(100% - 24px) 1px no-repeat, var(--od-panel) !important;
+    & > [role="tab"] {
+      flex: none !important;
+      white-space: nowrap !important;
+      margin: 0 !important;
+      padding: 0 0 17px !important;
+      border: 0 !important;
+      border-bottom: 2px solid transparent !important;
+      border-radius: 0 !important;
+      background: none !important;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      color: #b5bac1 !important;
+      cursor: pointer;
+      &::after, &::before { display: none !important; }
+      & .itemText_6zZYhF { font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important; color: inherit !important; }
+      &:hover { color: #dbdee1 !important; }
+    }
+  }
+  /* 2022 had 3 tabs 40px apart; with more tabs the space between them shrinks so they all fit */
+  & .top_6zZYhF:has(> [role="tab"]:nth-child(5)) { gap: 28px !important; }
+  & .top_6zZYhF:has(> [role="tab"]:nth-child(6)) { gap: 20px !important; }
+  & .top_6zZYhF:has(> [role="tab"]:nth-child(7)) { gap: 10px !important; }
+  /* light profile colours: dark gray tabs like 2022 (light gray could not be seen) */
+  &.theme-light .top_6zZYhF > [role="tab"] { color: #4e5058 !important; }
+  &.theme-light .top_6zZYhF > [role="tab"]:hover { color: #060607 !important; }
+  &[data-od-tab] .top_6zZYhF > .selected_6zZYhF,
+  &:not([data-od-tab]) .top_6zZYhF > .vc-od-uinfo { color: var(--od-head) !important; border-bottom-color: var(--od-head) !important; }
+  /* User Info: titles 8px over their text, 16px between the parts */
+  & .profileBody_s3DB6Y > section { order: 3; padding-top: 0 !important; padding-bottom: 16px !important; }
+  & .profileBody_s3DB6Y > section:nth-child(1 of section) { padding-top: 16px !important; }
+  /* the buttons are not part of the panel: no panel margin or padding, so they sit 16px from the right like 2022 */
+  & .profileBody_s3DB6Y > .profileButtons_s3DB6Y { margin: 0 !important; padding: 0 !important; background: none !important; }
+  & .tabBarPanel_y4ZEM5 > * { order: 4; height: auto !important; max-height: none !important; padding-top: 16px !important; padding-bottom: 16px !important; overflow: visible !important; }
+  /* (the panel's "0 12px" padding above is more specific, so the 16px top and bottom are set again here: Board text was stuck to the tabs) */
+  & .tabBarPanel_y4ZEM5 > :not(.hiddenVisually_FX8kaC) { padding-top: 16px !important; padding-bottom: 16px !important; }
+  /* User Info open: your info shows, Discord's tab is hidden; another tab open: the other way round */
+  &:not([data-od-tab]) .tabBarPanel_y4ZEM5 > * { display: none !important; }
+  &[data-od-tab] .profileBody_s3DB6Y > section { display: none !important; }
+  /* the bottom of the panel stretches down, so the window keeps its 2022 height */
+  & .profileContentColumns_s3DB6Y::after { content: ""; order: 9; flex: 1 0 16px; margin: 0 16px 16px; border-radius: 0 0 8px 8px; background: var(--od-panel); }
+  & .profileBody_s3DB6Y > :empty { display: none !important; }
+
+  /* titles and text like 2022 */
+  & .profileBody_s3DB6Y .section_NcvRRg h2,
+  & .profileBody_s3DB6Y :is(h1, h2, h3).defaultColor_MMUIw6:not([class*="heading-xl"]) {
+    margin-bottom: 8px !important;
+    font-size: 12px !important;
+    line-height: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--od-head) !important;
+  }
+  & .profileBody_s3DB6Y :is(.userTag_C2XpHA, .userTagUsername_C2XpHA) { font-size: 14px !important; font-weight: 500 !important; color: var(--od-head) !important; }
+  /* role pills like 2022: 22px, 4px corners, a thin border */
+  & .profileBody_s3DB6Y .role_xL50-d { height: 22px !important; border: 1px solid var(--od-pill-line) !important; border-radius: 4px !important; background: var(--od-pill) !important; font-size: 12px !important; }
+  & .profileBody_s3DB6Y .role_xL50-d > .roleName_xL50-d { font-weight: 500 !important; color: var(--od-head) !important; }
+  & .profileBody_s3DB6Y .role_xL50-d > :is(.roleCircle_7RsUnm, .roleCircle_qs3nO2)::after { display: none !important; }
+}
+.layoutContainer_s3DB6Y:not(:has(> .editingPanel_s3DB6Y)):has(> .user-profile-modal-v2) { display: grid !important; place-items: center; width: auto !important; }
+/* your own full profile: Discord opens it as the editor. With the plugin, editing happens in
+   Settings > Profiles, so it is shown like everyone else's 2022 profile instead */
+html[data-vc-od]:not([data-vc-od-picker]) .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) {
+  display: grid !important;
+  grid-template-columns: auto !important;
+  place-items: center;
+  width: auto !important;
+  & > .editingPanel_s3DB6Y { display: none !important; }
+}
+html[data-vc-od]:not([data-vc-od-picker]) .root_ZhNJfE:has(> div > .layoutContainer_s3DB6Y > .editingPanel_s3DB6Y) { width: auto !important; max-width: none !important; }
+/* your own big profile: no Message / Add Friend / ⋮ buttons (they are for other people) */
+html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-profile-modal-v2 .profileButtons_s3DB6Y { display: none !important; }
+/* roles only on the small card (member list), not on the big profile */
+.user-profile-modal-v2 .profileBody_s3DB6Y > section:has(.roleListContainer_xL50-d) { display: none !important; }
+/* ===== END Big profile window ===== */
+
+/* ===== Big profile extras ===== */
+/* no X in the corner: the banner shows whole (Esc or a click outside still closes it) */
+.root_ZhNJfE:has(.user-profile-modal-v2) .modalHeaderButtons_ZhNJfE { display: none !important; }
+/* no Message icon next to Add Friend: "Message" is in the ⋮ menu instead (OldProfileCard plugin) */
+.user-profile-modal-v2 .profileButtons_s3DB6Y > span:has(> button[aria-label="Message"]) { display: none !important; }
+/* Add Friend without the icon, like 2022 */
+.user-profile-modal-v2 .profileButtons_s3DB6Y > button.primary_F7qvhY:first-child .icon_F7qvhY { display: none !important; }
+/* badges: only the 2022 box, no extra soft box from Discord behind it */
+:is(.user-profile-modal-v2, .user-profile-popout) .usernameAndPronounsRow_C2XpHA > .container_IqWmhA::before { display: none !important; }
+/* tab pages (Board, Activity...): as wide as the panel, not the whole card, so nothing sticks out */
+.user-profile-modal-v2 .tabBarPanel_y4ZEM5 > * { width: auto !important; min-width: 0 !important; max-width: none !important; align-self: stretch !important; }
+.user-profile-modal-v2 .tabBarPanel_y4ZEM5 img { max-width: 100%; }
+/* the bio gets its "Bio" heading back (Discord hides it) */
+:is(.user-profile-modal-v2, .user-profile-popout) section.section_NcvRRg:is(:has(> .descriptionClamp_BcddaK), :has(> .bio_qjJ3Wv))::before {
+  content: "Bio";
+  display: block;
+  margin-bottom: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--od-head, #f2f3f5);
+}
+/* the section already puts 8px between its parts: 6px under the heading on the small card, like 2022 */
+.user-profile-popout section.section_NcvRRg:has(> .descriptionClamp_BcddaK)::before { margin-bottom: -2px; }
+
+/* no Nitro icon next to section titles (like SERVER BIO) on the big profile */
+.user-profile-modal-v2 .profileBody_s3DB6Y .section_NcvRRg > :first-child > :first-child > :not(:first-child) { display: none !important; }
+/* the small previews inside Discord's own pickers (Change Profile Effect, Display Name Style...) use another picture
+   element: it gets the same 2022 ring and place as the real cards (without it the round edge looked cut) */
+.user-profile-popout .avatar_zNeEEq { top: calc(var(--od-bh) - 44px) !important; left: 22px !important; border-radius: 50% !important; background: var(--od-ring); box-shadow: 0 0 0 6px var(--od-ring); }
+.user-profile-popout.custom-user-profile-theme .avatar_zNeEEq { top: calc(var(--od-bh) - 48px) !important; left: 18px !important; }
+/* small card of a private profile: the "Private Profile" bar lies over the top of the banner, so the badges and
+   picture keep their places */
+.user-profile-popout .banner_B_p0HC { position: absolute !important; top: 0 !important; inset-inline: 0 !important; z-index: 3 !important; margin: 0 !important; border-radius: 8px 8px 0 0 !important; }
+.user-profile-popout.custom-user-profile-theme .banner_B_p0HC { border-radius: 4px 4px 0 0 !important; }
+
+/* ===== Small card extras ===== */
+/* long cards (many roles, activities, widgets): the parts keep their full height and the card scrolls,
+   instead of the panel being squeezed so the roles slide under the message box */
+.user-profile-popout .inner_P1YEjQ > :is(.header_NOlkhE, .body_NOlkhE, .footer_NOlkhE) { flex-shrink: 0 !important; }
+/* no "1 Mutual Server / Mutual Friends" line (2022 had none) */
+.user-profile-popout .body_NOlkhE > .mutuals_PXYMZ1 { display: none !important; }
+/* your own card: no big "Edit Profile" button at the bottom (the pencil at the top still opens Settings > Profiles) */
+.user-profile-popout .footer_NOlkhE:has(> button.fullWidth_F7qvhY) { display: none !important; }
+/* badge box sized to the badges, 1, 2 or many: 22px badges 2px apart, 4px around (2022) */
+.user-profile-popout .usernameAndPronounsRow_C2XpHA > .container_IqWmhA:not(:empty) { padding: 4px !important; gap: 2px !important; }
+.user-profile-popout .usernameAndPronounsRow_C2XpHA > .container_IqWmhA > :not(.hiddenVisually_FX8kaC) { flex: none !important; }
+.user-profile-popout .usernameAndPronounsRow_C2XpHA > .container_IqWmhA img { width: 22px !important; height: 22px !important; max-width: none !important; }
+/* big profile: 24px badges 2px apart, 2px 4px around (2022) */
+.user-profile-modal-v2 .usernameAndPronounsRow_C2XpHA > .container_IqWmhA > :not(.hiddenVisually_FX8kaC) { flex: none !important; }
+
+/* ===== Discord's profile editor: only a small window now ===== */
+/* Your profile is edited in Settings > Profiles. The editor only opens when you pick a decoration,
+   nameplate, effect, display name style or banner there, so it shows just the options and the preview
+   (and its Save bar), without the widgets board. */
+.root_ZhNJfE:has(> div > .layoutContainer_s3DB6Y > .editingPanel_s3DB6Y) { width: auto !important; max-width: none !important; }
+.layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) {
+  grid-template-columns: 242px 445px !important;
+  width: auto !important;
+  & > .outer_P1YEjQ { width: 445px !important; }
+  & .container_y4ZEM5 { display: none !important; }
+  & [aria-label="Hide Styles"] { display: none !important; }
+  & .profileContentColumns_s3DB6Y { justify-content: center; }
+}
+/* ===== END Discord's profile editor ===== */

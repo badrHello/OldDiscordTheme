@@ -1,0 +1,570 @@
+/* ===== Old "EDIT MEDIA" window (avatar crop), sizes from old Discord ===== */
+.vc-old-crop-root {
+    width: 600px !important;
+    max-width: 600px !important;
+    min-height: 0 !important;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 5px !important;
+    background: #36393f !important;
+    box-shadow: 0 0 0 1px rgb(32 34 37 / 60%), 0 2px 10px 0 rgb(0 0 0 / 20%) !important;
+    padding: 0 !important;
+}
+.vc-old-crop-header {
+    padding: 16px;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #fff;
+}
+.vc-old-crop-area {
+    position: relative;
+    width: 550px;
+    height: 400px;
+    margin: 0 20px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #000;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+}
+.vc-old-crop-area img { position: absolute; max-width: none; pointer-events: none; }
+.vc-old-crop-circle {
+    position: absolute;
+    top: 0;
+    left: 75px;
+    width: 400px;
+    height: 400px;
+    box-sizing: border-box;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 9999px rgb(47 49 54 / 60%);
+    pointer-events: none;
+}
+.vc-old-crop-zoom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    margin: 20px 59px;
+}
+.vc-old-crop-icon { flex: none; padding: 0 20px; color: #dcddde; }
+.vc-old-crop-zoom input {
+    flex: none;
+    width: 340px;
+    height: 26px;
+    margin: 0;
+    background: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+.vc-old-crop-zoom input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: #4f545c; }
+.vc-old-crop-zoom input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 26px;
+    margin-top: -9px;
+    box-sizing: border-box;
+    border: 1px solid #dcddde;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: 0 3px 1px 0 rgb(0 0 0 / 5%), 0 2px 2px 0 rgb(0 0 0 / 10%), 0 3px 3px 0 rgb(0 0 0 / 5%);
+}
+.vc-old-crop-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 0 0 5px 5px;
+    background: #2f3136;
+    box-shadow: inset 0 1px 0 rgb(47 49 54 / 60%);
+}
+.vc-old-crop-footer button {
+    height: 32px;
+    min-width: 60px;
+    padding: 2px 16px;
+    border: 0;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    cursor: pointer;
+}
+.vc-old-crop-cancel { background: none; }
+.vc-old-crop-cancel:hover { text-decoration: underline; }
+.vc-old-crop-apply { background: #7289da; }
+.vc-old-crop-apply:hover { background: #677bc4; }
+.vc-old-crop-apply:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ===== Settings > Profiles (the 2022 page) ===== */
+/* exact values from the 2022 client: 307px form + 348px preview, sections with a thin line,
+   12px gray titles, #1e1f22 boxes, #5865f2 buttons */
+.container_NdjzJd.vc-od-profiles-on .item_xyJHva.active_xyJHva:not(.vc-od-profiles-item) { background: none !important; color: #b5bac1 !important; }
+.vc-od-profiles-item { cursor: pointer; }
+/* while Profiles is open, Account folds up (its Account Info line is not highlighted), like on the Vencord pages */
+.container_NdjzJd.vc-od-profiles-on [data-settings-sidebar-item="account_panel"] .subnavContainer_8qMUr2 { display: none !important; }
+.content_3Rvb29.vc-od-profiles-on > .contentBody_3Rvb29 { display: none !important; }
+.vc-od-profiles {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    /* no scrollbar or arrows: the mouse wheel still scrolls */
+    scrollbar-width: none;
+    background: #313338;
+    color: #dbdee1;
+}
+.vc-od-profiles::-webkit-scrollbar { display: none; }
+.vc-od-prof-page { box-sizing: border-box; max-width: 740px; margin-inline: 40px auto; padding: 60px 0 80px; }
+.vc-od-prof-heading { margin: 0; font-size: 20px; line-height: 24px; font-weight: 600; color: #f2f3f5; }
+.vc-od-prof-tabs { display: flex; gap: 32px; margin: 24px 0 16px; padding-top: 6px; }
+.vc-od-prof-tab { padding-bottom: 16px; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 16px; line-height: 20px; font-weight: 500; color: #b5bac1; cursor: pointer; }
+.vc-od-prof-tab:hover { color: #dbdee1; border-bottom-color: #949cf7; }
+.vc-od-prof-tab-on, .vc-od-prof-tab-on:hover { color: #f2f3f5; border-bottom-color: #5865f2; cursor: default; }
+.vc-od-prof-columns { display: flex; align-items: flex-start; gap: 35px; }
+.vc-od-prof-form { flex: 0 1 307px; min-width: 0; }
+.vc-od-prof-preview { flex: 0 0 348px; position: sticky; top: 20px; }
+.vc-od-prof-field { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid rgb(78 80 88 / 48%); }
+.vc-od-prof-field:last-of-type { border-bottom: 0; }
+.vc-od-prof-title { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #b5bac1; }
+.vc-od-prof-nitro { color: inherit; }
+.vc-od-prof-note { margin: 0 0 16px; font-size: 14px; line-height: 18px; color: #b5bac1; }
+.vc-od-prof-intro { margin: 0 0 24px; }
+.vc-od-prof-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    border: 0;
+    border-radius: 3px;
+    outline: none;
+    background: #1e1f22;
+    color: #dbdee1;
+    font: inherit;
+    font-size: 16px;
+}
+.vc-od-prof-input::placeholder { color: #87898c; }
+.vc-od-prof-input:focus { box-shadow: 0 0 0 1px #00a8fc; }
+.vc-od-prof-textarea-wrap { position: relative; }
+.vc-od-prof-textarea { height: 136px; padding-bottom: 28px; resize: none; line-height: 20px; }
+.vc-od-prof-count { position: absolute; right: 10px; bottom: 8px; font-size: 12px; color: #87898c; }
+.vc-od-prof-buttons { display: flex; align-items: center; gap: 4px; }
+.vc-od-prof-button {
+    height: 32px;
+    min-width: 60px;
+    padding: 2px 16px;
+    border: 0;
+    border-radius: 3px;
+    background: #5865f2;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color .17s ease;
+}
+.vc-od-prof-button:hover { background: #4752c4; }
+.vc-od-prof-button:active { background: #3c45a5; }
+.vc-od-prof-link { height: 32px; padding: 2px 16px; border: 0; background: none; color: #fff; font-size: 14px; font-weight: 500; cursor: pointer; }
+.vc-od-prof-link:hover { text-decoration: underline; }
+/* banner color (no Nitro) and Profile Theme swatches, copied from 2022:
+   69x50 swatch, 4px corners, 14px pencil 4px from the corner, 12px label 4px under, 16px apart */
+.vc-od-prof-swatches { display: flex; margin-top: 8px; }
+.vc-od-swatch-wrap { position: relative; width: 69px; margin-right: 16px; text-align: center; }
+.vc-od-swatch {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 69px;
+    height: 50px;
+    border: 1px solid;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.vc-od-swatch svg { position: absolute; top: 4px; right: 4px; }
+.vc-od-swatch-label { margin-top: 4px; font-size: 12px; line-height: 16px; color: #b5bac1; cursor: pointer; }
+/* the 2022 colour picker: 220px wide, 16px padding, #313338 with a #1e1f22 edge, opens 8px to the right of the swatch */
+.vc-od-cp {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 8px);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 220px;
+    padding: 16px;
+    border: 1px solid #1e1f22;
+    border-radius: 4px;
+    background: #313338;
+    box-shadow: 0 8px 16px rgb(0 0 0 / 24%);
+    text-align: left;
+    cursor: default;
+}
+.vc-od-cp-sat { position: relative; height: 150px; border-radius: 3px; cursor: crosshair; }
+.vc-od-cp-sat-white, .vc-od-cp-sat-black { position: absolute; inset: 0; border-radius: 3px; }
+.vc-od-cp-sat-white { background: linear-gradient(to right, #fff, rgb(255 255 255 / 0)); }
+.vc-od-cp-sat-black { background: linear-gradient(to top, #000, rgb(0 0 0 / 0)); }
+.vc-od-cp-sat-dot {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    transform: translate(-2px, -2px);
+    box-shadow: #fff 0 0 0 1.5px, rgb(0 0 0 / 30%) 0 0 1px 1px inset, rgb(0 0 0 / 40%) 0 0 1px 2px;
+    pointer-events: none;
+}
+.vc-od-cp-hue {
+    position: relative;
+    height: 8px;
+    margin: 8px 0;
+    border-radius: 3px;
+    background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);
+    cursor: crosshair;
+}
+.vc-od-cp-hue-knob {
+    position: absolute;
+    top: -3px;
+    width: 8px;
+    height: 14px;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: rgb(0 0 0 / 60%) 0 0 2px;
+    transform: translateX(-4px);
+    cursor: ew-resize;
+    pointer-events: none;
+}
+.vc-od-cp-row { display: flex; align-items: center; gap: 12px; height: 40px; }
+.vc-od-cp-dropper { display: flex; flex: none; color: #b5bac1; cursor: pointer; }
+.vc-od-cp-dropper:hover { color: #dbdee1; }
+.vc-od-cp-input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 10px;
+    border: 0;
+    border-radius: 3px;
+    outline: 0;
+    background: #1e1f22;
+    color: #dbdee1;
+    font: inherit;
+    font-size: 16px;
+}
+.vc-od-cp-suggested { display: flex; gap: 12px; }
+.vc-od-cp-suggestion { box-sizing: border-box; width: 34px; height: 34px; border: 1px solid #80848e; border-radius: 4px; cursor: pointer; }
+.vc-od-prof-savebar {
+    position: sticky;
+    bottom: 20px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 10px 10px 10px 16px;
+    border-radius: 5px;
+    background: #111214;
+    box-shadow: 0 2px 10px 0 rgb(0 0 0 / 20%);
+}
+.vc-od-prof-savebar > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 500; color: #fff; }
+.vc-od-prof-save { height: 32px; padding: 2px 16px; border: 0; border-radius: 3px; background: #248046; color: #fff; font-size: 14px; font-weight: 500; cursor: pointer; }
+.vc-od-prof-save:hover { background: #1a6334; }
+.vc-od-prof-savebar button:disabled { opacity: .5; cursor: default; }
+
+/* the 2022 preview card, measured on the 2022 client:
+   no profile colours: 340px, #232428, 60px banner, picture 22px from the left and 16px from the top
+   profile colours: 348px with a 4px gradient edge, 90px banner (120px with a picture), 60% dark (or light) layer */
+.vc-od-card {
+    --bh: 60px;
+    --od-panel: #111214;
+    --od-ring: #232428;
+    --od-line: rgb(78 80 88 / 48%);
+    --od-head: #f2f3f5;
+    --od-text: #dbdee1;
+    --od-btn: #5865f2;
+    --od-av-left: 22px;
+    --od-av-top: calc(var(--bh) - 44px);
+    --od-gap: 22px;
+    box-sizing: border-box;
+    width: 340px;
+    border-radius: 8px;
+    background: #232428;
+    box-shadow: 0 0 16px 3px rgb(0 0 0 / 20%);
+    overflow: hidden;
+}
+.vc-od-card-tall { --bh: 120px; }
+.vc-od-card-themed {
+    --bh: 90px;
+    --od-panel: rgb(0 0 0 / 45%);
+    --od-ring: color-mix(in srgb, var(--od-p) 40%, #000);
+    --od-line: rgb(255 255 255 / 24%);
+    --od-av-left: 18px;
+    --od-av-top: calc(var(--bh) - 48px);
+    --od-gap: 30px;
+    width: 348px;
+    padding: 4px;
+    background: linear-gradient(var(--od-p), var(--od-a));
+}
+.vc-od-card-themed.vc-od-card-tall { --bh: 120px; }
+.vc-od-card-light {
+    --od-panel: rgb(255 255 255 / 45%);
+    --od-ring: color-mix(in srgb, var(--od-p) 40%, #fff);
+    --od-line: color-mix(in srgb, var(--od-btn) 12%, transparent);
+    --od-head: #060607;
+    --od-text: #313338;
+}
+.vc-od-card-inside { position: relative; display: flow-root; border-radius: 8px 8px 0 0; }
+.vc-od-card-themed .vc-od-card-inside {
+    border-radius: 4px;
+    background:
+        linear-gradient(rgb(0 0 0 / 60%), rgb(0 0 0 / 60%)),
+        linear-gradient(var(--od-p), var(--od-p) var(--bh), var(--od-a));
+}
+.vc-od-card-light .vc-od-card-inside {
+    background:
+        linear-gradient(rgb(255 255 255 / 60%), rgb(255 255 255 / 60%)),
+        linear-gradient(var(--od-p), var(--od-p) var(--bh), var(--od-a));
+}
+.vc-od-card-banner { position: relative; height: var(--bh); border-radius: 8px 8px 0 0; background: center / cover no-repeat; }
+.vc-od-card-themed .vc-od-card-banner { border-radius: 4px 4px 0 0; }
+.vc-od-card-clickable { cursor: pointer; }
+.vc-od-card-banner-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+    background: rgb(0 0 0 / 50%);
+    font-size: 10px;
+    line-height: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #fff;
+    opacity: 0;
+    transition: opacity .1s;
+}
+.vc-od-card-banner:hover .vc-od-card-banner-hint { opacity: 1; }
+.vc-od-card-avatar {
+    position: absolute;
+    top: var(--od-av-top);
+    left: var(--od-av-left);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--od-ring);
+    box-shadow: 0 0 0 6px var(--od-ring);
+}
+.vc-od-card-avatar > img:not(.vc-od-card-deco) { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.vc-od-card-avatar-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 50%);
+    color: #fff;
+    opacity: 0;
+    transition: opacity .1s;
+}
+.vc-od-card-avatar:hover .vc-od-card-avatar-hint { opacity: 1; }
+/* status: a 16px dot in a 28px ring, at the bottom right of the picture */
+.vc-od-card-status {
+    position: absolute;
+    left: 54px;
+    top: 54px;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    border: 6px solid var(--od-ring);
+    border-radius: 50%;
+    background: #23a55a;
+}
+.vc-od-status-idle { background: #f0b232; }
+.vc-od-status-dnd { background: #f23f43; }
+.vc-od-status-offline, .vc-od-status-invisible { background: #80848e; }
+.vc-od-card-badges {
+    position: absolute;
+    top: calc(var(--bh) + 12px);
+    right: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px;
+    max-width: 190px;
+    padding: 4px;
+    border-radius: 8px;
+    background: var(--od-panel);
+}
+.vc-od-card-badges img { width: 22px; height: 22px; object-fit: contain; }
+.vc-od-card-badges img.vc-od-card-badge-wide { width: auto; }
+/* the panel: 28px under the header, 16px from the sides */
+.vc-od-card-inner { margin: calc(var(--od-gap) + 28px) 16px 16px; padding: 0 12px; border-radius: 8px; background: var(--od-panel); }
+.vc-od-card-sec { padding-top: 12px; }
+.vc-od-card-sec-last { padding-bottom: 12px; }
+.vc-od-card-name { font-size: 20px; line-height: 24px; font-weight: 600; color: var(--od-head); word-break: break-word; }
+.vc-od-card-tag { font-size: 14px; line-height: 18px; font-weight: 500; color: var(--od-head); }
+.vc-od-card-status-text { font-size: 14px; line-height: 18px; color: var(--od-text); word-break: break-word; }
+.vc-od-card-status-emoji { width: 20px; height: 20px; margin-right: 4px; vertical-align: -5px; object-fit: contain; cursor: default; }
+.vc-od-card-status-emoji-text { display: inline-block; font-size: 18px; line-height: 20px; }
+.vc-od-card-status-emoji-big { display: block; width: 48px; height: 48px; margin: 0; }
+.vc-od-card-status-emoji-text.vc-od-card-status-emoji-big { font-size: 40px; line-height: 48px; text-align: left; }
+/* the emoji's :name: tooltip (the plugin places it on the page, just above the emoji, so it is never cut off) */
+.vc-od-tooltip {
+    --od-tip-arrow: 0px;
+    position: fixed;
+    z-index: 10000;
+    display: none;
+    translate: -50% -100%;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: #111214;
+    box-shadow: 0 8px 16px rgb(0 0 0 / 24%);
+    color: #dbdee1;
+    font-family: var(--font-primary, "gg sans", sans-serif);
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.vc-od-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: calc(50% + var(--od-tip-arrow));
+    translate: -50% 0;
+    border: 5px solid transparent;
+    border-top-color: #111214;
+    border-bottom-width: 0;
+}
+.vc-od-card-status-emoji { cursor: default; }
+.vc-od-card-divider { height: 1px; margin-top: 12px; background: var(--od-line); }
+.vc-od-card-title { font-size: 12px; line-height: 16px; font-weight: 700; text-transform: uppercase; color: var(--od-head); }
+.vc-od-card-activity { display: flex; align-items: center; margin-top: 8px; }
+.vc-od-card-activity-icon { display: flex; align-items: center; justify-content: center; flex: none; width: 64px; height: 64px; margin-right: 16px; border-radius: 8px; background: #3c45a5; }
+.vc-od-card-activity-icon img { width: 48px; height: 48px; }
+.vc-od-card-activity-name { font-size: 14px; line-height: 18px; font-weight: 600; color: var(--od-text); }
+.vc-od-card-activity-time { font-size: 14px; line-height: 18px; color: var(--od-text); }
+.vc-od-card-activity-time span { font-family: "gg mono", Consolas, monospace; }
+.vc-od-card-bio { font-size: 14px; line-height: 18px; color: var(--od-text); white-space: pre-wrap; word-break: break-word; }
+.vc-od-card-bio a { color: #00a8fc; text-decoration: none; }
+.vc-od-card-bio a:hover { text-decoration: underline; }
+.vc-od-card-badges img { cursor: pointer; }
+/* Discord's own badge row inside the box: no extra spacing of its own, 22px badges */
+.vc-od-card-badges > div { display: flex !important; flex-wrap: wrap; justify-content: flex-end; gap: 2px !important; margin: 0 !important; padding: 0 !important; background: none !important; }
+.vc-od-card-badges > div > * { display: flex; }
+.vc-od-card-badges > div img { width: 22px !important; height: 22px !important; }
+/* Discord gives its badge row its own soft box (the "fog") and padding: the 2022 box is enough */
+.vc-od-card-badges > div::before { display: none !important; }
+.vc-od-card-badges :is(.unreadDot_IqWmhA, .editButton_IqWmhA) { display: none !important; }
+/* avatar decoration: 96px over the 80px picture (Discord makes it 1.2x the picture), under the status dot */
+/* (its own rule, so the round picture rule above does not squeeze it into the circle) */
+.vc-od-card-avatar > img.vc-od-card-deco { position: absolute; top: -8px; left: -8px; z-index: 1; display: block; width: 96px; height: 96px; max-width: none; border-radius: 0; object-fit: contain; pointer-events: none; }
+.vc-od-card-status { z-index: 2; }
+/* profile effect: over the whole card, like on the real cards */
+.vc-od-card-effect { position: absolute; inset: 0; z-index: 3; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.vc-od-card-example { display: flex; align-items: center; justify-content: center; height: 32px; margin-top: 12px; border-radius: 3px; background: var(--od-btn); color: #fff; font-size: 14px; line-height: 16px; font-weight: 500; }
+
+/* 2022 "Give your profile a fresh look" box */
+.vc-od-shop {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 96px;
+    margin: 24px 0;
+    padding-right: 24px;
+    border-radius: 8px;
+    background: center / cover no-repeat;
+    overflow: hidden;
+}
+.vc-od-shop-art { position: relative; flex: none; width: 139px; height: 96px; }
+.vc-od-shop-art img { position: absolute; left: -19px; top: -19px; width: 150px; height: 127px; }
+.vc-od-shop-text { flex: 1; min-width: 0; padding: 16px 4px; }
+.vc-od-shop-title { margin-bottom: 4px; font-size: 20px; line-height: 24px; font-weight: 800; color: #fff; }
+.vc-od-shop-desc { font-size: 14px; line-height: 18px; color: #fff; }
+.vc-od-shop-button { flex: none; height: 38px; padding: 2px 20px; border: 0; border-radius: 3px; background: #fff; color: #5865f2; font-size: 14px; font-weight: 500; cursor: pointer; }
+.vc-od-shop-button:hover { background: #e3e5e8; }
+
+/* Discord-style dropdown for choosing a server */
+.vc-od-select { position: relative; }
+.vc-od-select-value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 8px 0 10px;
+    border: 1px solid #1e1f22;
+    border-radius: 3px;
+    background: #1e1f22;
+    color: #dbdee1;
+    font-size: 16px;
+    cursor: pointer;
+}
+.vc-od-select-open .vc-od-select-value { border-radius: 3px 3px 0 0; }
+.vc-od-select-arrow { margin-left: auto; flex: none; color: #b9bbbe; }
+.vc-od-select-open .vc-od-select-arrow { transform: rotate(180deg); }
+.vc-od-select-menu {
+    position: absolute;
+    z-index: 5;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #040405;
+    border-top: 0;
+    border-radius: 0 0 3px 3px;
+    background: #2f3136;
+    box-shadow: 0 8px 16px rgb(0 0 0 / 24%);
+}
+.vc-od-select-menu::-webkit-scrollbar { width: 8px; }
+.vc-od-select-menu::-webkit-scrollbar-thumb { border-radius: 4px; background: #202225; }
+.vc-od-select-option { display: flex; align-items: center; gap: 8px; padding: 8px 10px; color: #b9bbbe; font-size: 16px; cursor: pointer; }
+.vc-od-select-option:hover { background: rgb(79 84 92 / 32%); color: #dcddde; }
+.vc-od-select-selected { background: rgb(79 84 92 / 48%); color: #fff; }
+.vc-od-select-icon { flex: none; width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.vc-od-select-acronym { display: flex; align-items: center; justify-content: center; background: #36393f; font-size: 10px; font-weight: 600; color: #dcddde; }
+.vc-od-select-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* custom status as a line under the name (old Discord), on the small and big profile */
+.vc-od-status {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+    color: var(--od-text, #dbdee1);
+    word-break: break-word;
+    cursor: pointer;
+}
+.vc-od-status * { all: revert; font: inherit; color: inherit; }
+.vc-od-status img { width: 16px; height: 16px; flex: none; object-fit: contain; }
+/* a status that is only an emoji: the emoji big (48px), like 2022 */
+.vc-od-status.vc-od-status-big img { width: 48px; height: 48px; }
+.vc-od-status svg { width: 16px; height: 16px; flex: none; }
+.vc-od-status-add { font-style: italic; color: #949ba4; }
+.theme-light .vc-od-status { color: #313338; }
+html[data-vc-od] :is(.header_NOlkhE, .profileHeader_s3DB6Y) > :is(.referenceContainer_rmCN9_, .container_rmCN9_) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* picking a decoration, nameplate, effect...: only the picker window shows, the editor behind it stays hidden */
+html[data-vc-od-picker] .root_ZhNJfE:has(.layoutContainer_s3DB6Y > .editingPanel_s3DB6Y) { visibility: hidden !important; }
+/* ...and its dark backdrop too, so the page doesn't go dim while it saves; clicks go through to the page */
+html[data-vc-od-picker] .scrim_od1dl1:has(+ .layer_C_WHpX .editingPanel_s3DB6Y) { opacity: 0 !important; pointer-events: none !important; }
+/* while a picker (Change Banner...) is used from Settings > Profiles, no dark backdrop at all, so the page never goes dim */
+html[data-vc-od-picker] .scrim_od1dl1 { opacity: 0 !important; transition: none !important; }
+html[data-vc-od-picker] .layer_C_WHpX:has(.editingPanel_s3DB6Y) { pointer-events: none !important; }
