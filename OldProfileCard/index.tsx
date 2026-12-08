@@ -1210,6 +1210,17 @@ function syncBannerClass() {
 
 // Custom status: Discord shows it in a bubble next to the picture. Old Discord showed it as a line
 // under the name, so a copy goes there (the bubble stays, hidden, so clicking the line still opens it).
+// Discord draws the status bubble twice: ".referenceContainer" is only an invisible copy it measures, the real
+// bubble you can click is ".container". A click on our line or menu item is passed to the real one, which opens
+// Discord's "Set your status" window (your own card) or nothing (someone else's).
+function clickRealStatus(card: HTMLElement, headerSel: string) {
+    const real = card.querySelector<HTMLElement>(`${headerSel} .container_rmCN9_`) ?? card.querySelector<HTMLElement>(".container_rmCN9_");
+    const target = real?.querySelector<HTMLElement>('[role="button"], button') ?? real?.querySelector<HTMLElement>(".content_rmCN9_") ?? real;
+    if (!target) return false;
+    target.click();
+    return true;
+}
+
 function syncStatusLine() {
     for (const card of document.querySelectorAll<HTMLElement>(".user-profile-popout, .user-profile-modal-v2")) {
         const modal = card.classList.contains("user-profile-modal-v2");
@@ -1230,7 +1241,7 @@ function syncStatusLine() {
         line.dataset.key = key;
         line.append(...[...source.childNodes].map(n => n.cloneNode(true)));
         for (const img of line.querySelectorAll<HTMLImageElement>("img[alt]")) if (img.alt.trim()) img.dataset.odTip = img.alt;
-        line.onclick = () => (bubble.querySelector<HTMLElement>('[role="button"], button') ?? source).click();
+        line.onclick = () => clickRealStatus(card, modal ? ".profileHeader_s3DB6Y" : ".header_NOlkhE");
         place.append(line);
     }
 }
@@ -1271,8 +1282,7 @@ function syncStatusMenuItem() {
         item.onclick = e => {
             e.preventDefault();
             e.stopPropagation();
-            const target = bubble?.querySelector<HTMLElement>('[role="button"], button') ?? source ?? bubble;
-            target?.click();
+            clickRealStatus(card, ".header_NOlkhE");
         };
         editItem.before(item);
     }

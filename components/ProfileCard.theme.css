@@ -590,6 +590,28 @@ html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-pro
    (with the OldProfileCard plugin you add a status from the line under your name instead) */
 :is(.user-profile-popout, .user-profile-modal-v2) :is(.container_rmCN9_, .referenceContainer_rmCN9_):has(.addStatusPrompt_rmCN9_, .italicPrompt_rmCN9_) { display: none !important; }
 
+/* ===== "Set your status" window: its small preview like the Settings > Profiles preview =====
+   badges in a box on the right under the banner, name and username in a panel, and your status as a line under
+   the name (instead of the bubble on the banner). The line only shows when you have typed a status. */
+.profilePreview_5sqtjZ .user-profile-popout {
+  & .inner_P1YEjQ { position: relative !important; display: flex !important; flex-direction: column !important; gap: 0 !important; padding-bottom: 12px !important; }
+  & .inner_P1YEjQ > header { display: contents !important; }
+  & .banner_vNEdYY { anchor-name: --od-preview-banner; }
+  & .referenceContainer_rmCN9_ { display: none !important; }
+  & .usernameContainer_9pOngU { order: 2; margin: 22px 12px 0 !important; padding: 12px !important; border-radius: 8px !important; background: var(--od-panel, rgb(0 0 0 / 45%)) !important; }
+  & .usernameContainer_9pOngU > div { margin: 0 !important; padding: 0 !important; }
+  & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA { position: absolute !important; top: calc(anchor(--od-preview-banner bottom, 105px) + 10px) !important; right: 12px !important; left: auto !important; margin: 0 !important; padding: 4px !important; gap: 2px !important; border-radius: 8px !important; background: var(--od-panel, rgb(0 0 0 / 45%)) !important; }
+  & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA::before { display: none !important; }
+  & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA img { width: 20px !important; height: 20px !important; }
+  & .container_rmCN9_ { order: 3; position: static !important; inset: auto !important; transform: none !important; width: auto !important; max-width: none !important; margin: 0 12px !important; padding: 0 12px 12px !important; border-radius: 0 0 8px 8px !important; background: var(--od-panel, rgb(0 0 0 / 45%)) !important; }
+  & .container_rmCN9_ :is(.outer_rmCN9_, .inner_rmCN9_, .content_rmCN9_) { padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; max-width: none !important; }
+  & .container_rmCN9_ .content_rmCN9_ { max-height: none !important; overflow: visible !important; opacity: 1 !important; }
+  & .container_rmCN9_ .outer_rmCN9_::before, & .container_rmCN9_ .outer_rmCN9_::after { display: none !important; }
+  & .container_rmCN9_ .statusText_rmCN9_ { font-size: 14px !important; line-height: 18px !important; font-style: normal !important; color: var(--od-text, #dbdee1) !important; }
+  & .container_rmCN9_:has(.italicPrompt_rmCN9_, .addStatusPrompt_rmCN9_) { display: none !important; }
+  & .inner_P1YEjQ:has(.container_rmCN9_:not(:has(.italicPrompt_rmCN9_, .addStatusPrompt_rmCN9_))) .usernameContainer_9pOngU { border-radius: 8px 8px 0 0 !important; padding-bottom: 6px !important; }
+}
+
 /* ===== Small card extras ===== */
 /* long cards (many roles, activities, widgets): the parts keep their full height and the card scrolls,
    instead of the panel being squeezed so the roles slide under the message box */
