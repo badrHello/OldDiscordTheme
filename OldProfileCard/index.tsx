@@ -414,7 +414,8 @@ function ColorSwatch({ color, onChange, label, suggested }: { color: string; onC
 // Opens Discord's own profile editor and then the picker inside it (decorations, effects, styles...)
 // The editor stays hidden: only the picker window shows. When the picker closes,
 // the change is saved (the editor's own Save button) and the hidden editor is closed.
-let pickerState: { seen: boolean; started: number; closing: boolean; } | null = null;
+let pickerState: { seen: boolean; started: number; closing: boolean; lastOpen: number; } | null = null;
+let pickerRecheck: ReturnType<typeof setTimeout> | null = null;
 
 function editorRoot() {
     return document.querySelector(".layoutContainer_s3DB6Y > .editingPanel_s3DB6Y")?.closest<HTMLElement>(".root_ZhNJfE") ?? null;
@@ -438,14 +439,40 @@ function syncPickerMode() {
     const root = editorRoot();
     const pickerOpen = [...document.querySelectorAll<HTMLElement>('[role="dialog"]')].some(d =>
         !d.querySelector(".editingPanel_s3DB6Y, .sidebar_cR4ic2") && !(root && root.contains(d)) && !d.closest(".root_ZhNJfE")?.querySelector(".editingPanel_s3DB6Y"));
-    if (pickerOpen) { pickerState.seen = true; return; }
+    if (pickerOpen) { pickerState.seen = true; pickerState.lastOpen = Date.now(); return; }
     if (!pickerState.seen) {
         if (Date.now() - pickerState.started > 6000) finishPicker();
         return;
     }
+    // one picker window can open the next (Select an Image -> crop window): only finish when none has been
+    // open for a moment, so the editor never shows in between
+    if (Date.now() - pickerState.lastOpen < 1200) {
+        if (!pickerRecheck) pickerRecheck = setTimeout(() => { pickerRecheck = null; syncPickerMode(); }, 300);
+        return;
+    }
     pickerState.closing = true;
-    // Discord's "Don't forget to save your changes!" bar slides in a moment later: wait for its Save button
-    clickEditorButton("Save").then(() => setTimeout(finishPicker, 1200));
+    // the change is saved right away (Discord's own Save, in the hidden editor), then the editor closes
+    if (!hasDiscordChanges()) { finishPicker(); return; }
+    clickEditorButton("Save").then(clicked => (clicked ? waitSaved() : Promise.resolve(false)).then(() => finishPicker()));
+}
+
+// Discord sometimes asks "Wait! Are you human?" when a profile is saved: while that check is open we keep waiting
+// (it is yours to answer), and only then close the hidden editor
+const humanCheckOpen = () => !!document.querySelector('iframe[src*="hcaptcha"], iframe[title*="hCaptcha"]')
+    || [...document.querySelectorAll<HTMLElement>('[role="dialog"]')].some(d => /are you human/i.test(d.textContent ?? ""));
+function waitSaved() {
+    return new Promise<boolean>(resolve => {
+        const start = Date.now();
+        let quietSince = Date.now();
+        const t = setInterval(() => {
+            if (humanCheckOpen()) quietSince = Date.now();
+            const waited = Date.now() - quietSince;
+            if (!hasDiscordChanges() || waited > 12000 || Date.now() - start > 180000) {
+                clearInterval(t);
+                resolve(!hasDiscordChanges());
+            }
+        }, 200);
+    });
 }
 
 // a button of Discord's "Don't forget to save your changes!" bar (not ours: ours says "Save Changes")
@@ -499,16 +526,11 @@ function runEditorButton(text: "Save" | "Reset") {
         document.documentElement.setAttribute("data-vc-od-picker", "");
         pickerState = null;
         openDiscordEditor();
-        clickEditorButton(text, 8000).then(clicked => {
+        clickEditorButton(text, 8000).then(async clicked => {
             if (!clicked) { finishPicker(); return resolve(false); }
-            const start = Date.now();
-            const t = setInterval(() => {
-                if (hasDiscordChanges() && Date.now() - start < 10000) return;
-                clearInterval(t);
-                const ok = !hasDiscordChanges();
-                setTimeout(finishPicker, 300);
-                resolve(ok);
-            }, 150);
+            const ok = await waitSaved();
+            setTimeout(finishPicker, 300);
+            resolve(ok);
         });
     });
 }
@@ -562,7 +584,7 @@ function findPickerButton(label: string) {
 
 function openDiscordPicker(label: string) {
     document.documentElement.setAttribute("data-vc-od-picker", "");
-    pickerState = { seen: false, started: Date.now(), closing: false };
+    pickerState = { seen: false, started: Date.now(), closing: false, lastOpen: 0 };
     openDiscordEditor();
     let tries = 0;
     const t = setInterval(() => {

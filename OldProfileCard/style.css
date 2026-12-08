@@ -565,6 +565,4 @@ html[data-vc-od] :is(.header_NOlkhE, .profileHeader_s3DB6Y) > :is(.referenceCont
 html[data-vc-od-picker] .root_ZhNJfE:has(.layoutContainer_s3DB6Y > .editingPanel_s3DB6Y) { visibility: hidden !important; }
 /* ...and its dark backdrop too, so the page doesn't go dim while it saves; clicks go through to the page */
 html[data-vc-od-picker] .scrim_od1dl1:has(+ .layer_C_WHpX .editingPanel_s3DB6Y) { opacity: 0 !important; pointer-events: none !important; }
-/* while a picker (Change Banner...) is used from Settings > Profiles, no dark backdrop at all, so the page never goes dim */
-html[data-vc-od-picker] .scrim_od1dl1 { opacity: 0 !important; transition: none !important; }
 html[data-vc-od-picker] .layer_C_WHpX:has(.editingPanel_s3DB6Y) { pointer-events: none !important; }
