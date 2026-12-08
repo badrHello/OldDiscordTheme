@@ -427,13 +427,18 @@ function editorRoot() {
 }
 
 function finishPicker() {
-    editorRoot()?.querySelector<HTMLElement>('.modalHeaderButtons_ZhNJfE button, button[aria-label="Close"]')?.click();
+    const close = () => editorRoot()?.querySelector<HTMLElement>('.modalHeaderButtons_ZhNJfE button, button[aria-label="Close"]')?.click();
+    close();
     pickerState = null;
-    // the editor stays hidden until it has finished closing, so your profile does not flash up
+    // the editor stays hidden until it has finished closing, so your profile does not flash up;
+    // while it is still busy saving it refuses to close, so it is asked again every half second (up to 10s)
     let tries = 0;
     const done = () => {
         if (pickerState) return;
-        if (editorRoot() && ++tries < 30) return void setTimeout(done, 100);
+        if (editorRoot() && ++tries < 100) {
+            if (tries % 5 === 0) close();
+            return void setTimeout(done, 100);
+        }
         document.documentElement.removeAttribute("data-vc-od-picker");
         document.documentElement.removeAttribute("data-vc-od-saving");
     };
@@ -480,11 +485,16 @@ function waitSaved() {
         const start = Date.now();
         let quietSince = Date.now();
         let checkSeen = false;
+        let closedAt = 0;
         const t = setInterval(() => {
             const open = humanCheckOpen();
-            if (open) { checkSeen = true; quietSince = Date.now(); }
+            if (open) { checkSeen = true; closedAt = 0; quietSince = Date.now(); }
+            else if (checkSeen && !closedAt) closedAt = Date.now();
             const saved = !hasDiscordChanges();
-            const result = saved ? "saved" : checkSeen && !open ? "cancelled" : Date.now() - quietSince > 12000 || Date.now() - start > 180000 ? "failed" : null;
+            // after you answer the check, Discord sends the save again: give it a few seconds before calling it
+            // cancelled (closing the check with X leaves the change unsaved, so it ends up "cancelled" then)
+            const cancelled = checkSeen && !open && closedAt && Date.now() - closedAt > 5000;
+            const result = saved ? "saved" : cancelled ? "cancelled" : Date.now() - quietSince > 15000 || Date.now() - start > 180000 ? "failed" : null;
             if (!result) return;
             clearInterval(t);
             resolve(result);
