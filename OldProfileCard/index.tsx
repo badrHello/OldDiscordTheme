@@ -1194,7 +1194,9 @@ function syncStatusLine() {
         const bubble = card.querySelector<HTMLElement>(modal ? ".profileHeader_s3DB6Y :is(.referenceContainer_rmCN9_, .container_rmCN9_)" : ".header_NOlkhE :is(.referenceContainer_rmCN9_, .container_rmCN9_)");
         const place = card.querySelector<HTMLElement>(modal ? ".profileBody_s3DB6Y > :first-child" : ":is(.body_NOlkhE, .body_nitlyF) > :first-child");
         let line = card.querySelector<HTMLElement>(".vc-od-status");
-        if (!bubble || !place) { line?.remove(); continue; }
+        // no status: Discord only shows a "What's on your mind?" prompt there; old Discord showed nothing,
+        // so no line (and no empty space) at all
+        if (!bubble || !place || bubble.querySelector(".addStatusPrompt_rmCN9_, .italicPrompt_rmCN9_")) { line?.remove(); continue; }
         // the bubble keeps more than one copy of the text inside: take only the first one
         const source = bubble.querySelector<HTMLElement>(".content_rmCN9_") ?? bubble.querySelector<HTMLElement>(".outer_rmCN9_") ?? bubble;
         const key = source.textContent + "|" + [...source.querySelectorAll("img")].map(i => i.src).join(",");
@@ -1202,7 +1204,7 @@ function syncStatusLine() {
         line?.remove();
         line = document.createElement("div");
         const onlyEmoji = !source.textContent?.trim() && !!source.querySelector("img");
-        line.className = "vc-od-status" + (bubble.querySelector(".addStatusPrompt_rmCN9_") ? " vc-od-status-add" : "") + (onlyEmoji ? " vc-od-status-big" : "");
+        line.className = "vc-od-status" + (onlyEmoji ? " vc-od-status-big" : "");
         line.dataset.key = key;
         line.append(...[...source.childNodes].map(n => n.cloneNode(true)));
         for (const img of line.querySelectorAll<HTMLImageElement>("img[alt]")) if (img.alt.trim()) img.dataset.odTip = img.alt;

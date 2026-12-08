@@ -550,7 +550,7 @@
 /* a status that is only an emoji: the emoji big (48px), like 2022 */
 .vc-od-status.vc-od-status-big img { width: 48px; height: 48px; }
 .vc-od-status svg { width: 16px; height: 16px; flex: none; }
-.vc-od-status-add { font-style: italic; color: #949ba4; }
+.vc-od-status-add { display: none !important; }
 .theme-light .vc-od-status { color: #313338; }
 html[data-vc-od] :is(.header_NOlkhE, .profileHeader_s3DB6Y) > :is(.referenceContainer_rmCN9_, .container_rmCN9_) {
     position: absolute !important;
