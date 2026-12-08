@@ -84,6 +84,8 @@ function CropModal({ src, gif, modalProps }: { src: string; gif?: boolean; modal
     React.useEffect(() => {
         const i = new Image();
         i.onload = () => setImg(i);
+        // a broken file: say so and close, instead of an empty window with Apply greyed out
+        i.onerror = () => { showToast({ text: "Could not open that picture", variant: "critical" }); modalProps.onClose(); };
         i.src = src;
     }, [src]);
 
@@ -161,7 +163,10 @@ function pickAndUpload() {
     input.onchange = async () => {
         const file = input.files?.[0];
         if (!file) return;
-        const data = await readFile(file);
+        if (!file.type.startsWith("image/")) return void showToast({ text: "Please choose a picture (PNG, JPG, GIF or WebP)", variant: "critical" });
+        if (file.size > 10 * 1024 * 1024) return void showToast({ text: "Avatars can be 10MB at most", variant: "critical" });
+        let data: string;
+        try { data = await readFile(file); } catch { return void showToast({ text: "Could not read that picture", variant: "critical" }); }
         // every picture opens the old "Edit Media" window first, so you can move and zoom it
         openModal(props => <CropModal src={data} gif={file.type === "image/gif"} modalProps={props} />);
     };
@@ -751,6 +756,7 @@ function onTipOver(e: MouseEvent) {
     tipEl.style.top = `${r.top - 8}px`;
     tipEl.style.setProperty("--od-tip-arrow", `${r.left + r.width / 2 - x}px`);
 }
+function hideTip() { if (tipEl) tipEl.style.display = "none"; }
 function onTipOut(e: MouseEvent) {
     const t = (e.target as HTMLElement | null)?.closest?.("[data-od-tip]");
     if (t && !t.contains(e.relatedTarget as Node) && tipEl) tipEl.style.display = "none";
@@ -871,9 +877,11 @@ function chooseBanner(onPicked: (dataUrl: string) => void) {
     input.onchange = () => {
         const file = input.files?.[0];
         if (!file) return;
+        if (!file.type.startsWith("image/")) return void showToast({ text: "Please choose a picture (PNG, JPG, GIF or WebP)", variant: "critical" });
         if (file.size > 10 * 1024 * 1024) return void showToast({ text: "Banners can be 10MB at most", variant: "critical" });
         const reader = new FileReader();
         reader.onload = () => onPicked(String(reader.result));
+        reader.onerror = () => showToast({ text: "Could not read that picture", variant: "critical" });
         reader.readAsDataURL(file);
     };
     input.click();
@@ -945,7 +953,18 @@ function MainProfile({ user, profile }: { user: any; profile: any; }) {
     }), [user.globalName, user.accentColor, profile?.pronouns, profile?.bio, profile?.accentColor, theme?.[0], theme?.[1]]);
     const [draft, setDraft] = React.useState(init);
     const [saving, setSaving] = React.useState(false);
-    React.useEffect(() => setDraft(init), [init]);
+    // Discord updates your profile in the background (it finishes loading, you save, another device changes it):
+    // take the new values, but keep every field you are still editing
+    const lastInit = React.useRef(init);
+    React.useEffect(() => {
+        const old = lastInit.current;
+        lastInit.current = init;
+        setDraft(d => {
+            const next = { ...d };
+            for (const k of Object.keys(init) as (keyof typeof init)[]) if (d[k] === old[k]) next[k] = init[k];
+            return next;
+        });
+    }, [init]);
     // read the text right away: by the time React runs the update, the event is already gone (that blanked the page)
     const set = (k: keyof typeof init) => (e: any) => { const value = e.currentTarget.value; setDraft(d => ({ ...d, [k]: value })); };
     const setColor = (k: "primary" | "accent" | "color", hex: string) => setDraft(d => ({ ...d, [k]: hex.toLowerCase() }));
@@ -1088,7 +1107,13 @@ function ServerProfile({ user, profile }: { user: any; profile: any; }) {
     const init = member?.nick ?? "";
     const [nick, setNick] = React.useState(init);
     const [saving, setSaving] = React.useState(false);
-    React.useEffect(() => setNick(init), [init, guildId]);
+    // another server: its nickname; same server updated in the background: keep what you are typing
+    const lastNick = React.useRef({ guildId, init });
+    React.useEffect(() => {
+        const old = lastNick.current;
+        lastNick.current = { guildId, init };
+        setNick(n => old.guildId !== guildId || n === old.init ? init : n);
+    }, [init, guildId]);
 
     async function save() {
         setSaving(true);
@@ -1394,6 +1419,8 @@ export default definePlugin({
         enableStyle(style);
         document.addEventListener("mouseover", onTipOver);
         document.addEventListener("mouseout", onTipOut);
+        document.addEventListener("mousedown", hideTip, true);
+        document.addEventListener("scroll", hideTip, true);
         // Checks at most every 150ms (not every frame), so clicking stays smooth
         const run = () => {
             stepTimer = null;
@@ -1414,6 +1441,8 @@ export default definePlugin({
         disableStyle(style);
         document.removeEventListener("mouseover", onTipOver);
         document.removeEventListener("mouseout", onTipOut);
+        document.removeEventListener("mousedown", hideTip, true);
+        document.removeEventListener("scroll", hideTip, true);
         tipEl?.remove();
         tipEl = null;
         observer?.disconnect();
