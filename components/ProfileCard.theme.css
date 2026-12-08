@@ -409,7 +409,8 @@
   & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA:not(:empty) { position: absolute !important; top: calc(var(--od-bh) + 21px) !important; left: 160px !important; right: auto !important; border-radius: 8px !important; background: var(--od-panel) !important; padding: 2px 4px !important; gap: 2px !important; max-width: none !important; }
 
   /* your own profile: Discord's banner pencil, moved off the close button */
-  & .editButton_Pi_vdk { top: 12px !important; right: 48px !important; }
+  /* the banner pencil in the top right corner (the X that used to sit there is hidden) */
+  & .editButton_Pi_vdk { top: 12px !important; right: 12px !important; }
 
   /* Discord's first button (Message / Add Friend) in the old green, and the ⋮ button: on the right, level with the badges */
   & .profileButtons_s3DB6Y {
