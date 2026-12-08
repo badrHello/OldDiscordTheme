@@ -599,7 +599,7 @@ html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-pro
   & .inner_P1YEjQ > header { display: contents !important; }
   & .banner_vNEdYY { anchor-name: --od-preview-banner; }
   & .referenceContainer_rmCN9_ { display: none !important; }
-  & .usernameContainer_9pOngU { order: 2; margin: 22px 12px 0 !important; padding: 12px !important; border-radius: 8px !important; background: var(--od-panel, rgb(0 0 0 / 45%)) !important; }
+  & .usernameContainer_9pOngU { order: 2; margin: 46px 12px 0 !important; padding: 12px !important; border-radius: 8px !important; background: var(--od-panel, rgb(0 0 0 / 45%)) !important; }
   & .usernameContainer_9pOngU > div { margin: 0 !important; padding: 0 !important; }
   & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA { position: absolute !important; top: calc(anchor(--od-preview-banner bottom, 105px) + 10px) !important; right: 12px !important; left: auto !important; margin: 0 !important; padding: 4px !important; gap: 2px !important; border-radius: 8px !important; background: var(--od-panel, rgb(0 0 0 / 45%)) !important; }
   & .usernameAndPronounsRow_C2XpHA > .container_IqWmhA::before { display: none !important; }
@@ -610,7 +610,10 @@ html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-pro
   & .container_rmCN9_ .outer_rmCN9_::before, & .container_rmCN9_ .outer_rmCN9_::after { display: none !important; }
   & .container_rmCN9_ .statusText_rmCN9_ { font-size: 14px !important; line-height: 18px !important; font-style: normal !important; color: var(--od-text, #dbdee1) !important; }
   & .container_rmCN9_:has(.italicPrompt_rmCN9_, .addStatusPrompt_rmCN9_) { display: none !important; }
-  & .inner_P1YEjQ:has(.container_rmCN9_:not(:has(.italicPrompt_rmCN9_, .addStatusPrompt_rmCN9_))) .usernameContainer_9pOngU { border-radius: 8px 8px 0 0 !important; padding-bottom: 6px !important; }
+  /* (one :has() only: a :has() inside another one is not allowed, and the whole rule was ignored) */
+  & .inner_P1YEjQ:has(.container_rmCN9_ .statusEmoji_rmCN9_, .container_rmCN9_ .statusText_rmCN9_:not(.italicPrompt_rmCN9_)) .usernameContainer_9pOngU { border-radius: 8px 8px 0 0 !important; padding-bottom: 6px !important; }
+  /* a status that is only an emoji: the emoji big, like on the cards */
+  & .container_rmCN9_ .content_rmCN9_:not(:has(.statusText_rmCN9_)) .statusEmoji_rmCN9_ { width: 48px !important; height: 48px !important; }
 }
 
 /* ===== Small card extras ===== */
