@@ -586,6 +586,10 @@ html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-pro
 .user-profile-popout .banner_B_p0HC { position: absolute !important; top: 0 !important; inset-inline: 0 !important; z-index: 3 !important; margin: 0 !important; border-radius: 8px 8px 0 0 !important; }
 .user-profile-popout.custom-user-profile-theme .banner_B_p0HC { border-radius: 4px 4px 0 0 !important; }
 
+/* the "What's on your mind?" / "Add a status" prompt bubble: 2022 had none, so it is never shown on the banner
+   (with the OldProfileCard plugin you add a status from the line under your name instead) */
+:is(.user-profile-popout, .user-profile-modal-v2) :is(.container_rmCN9_, .referenceContainer_rmCN9_):has(.addStatusPrompt_rmCN9_) { display: none !important; }
+
 /* ===== Small card extras ===== */
 /* long cards (many roles, activities, widgets): the parts keep their full height and the card scrolls,
    instead of the panel being squeezed so the roles slide under the message box */
