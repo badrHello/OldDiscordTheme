@@ -562,10 +562,10 @@ html[data-vc-od] :is(.header_NOlkhE, .profileHeader_s3DB6Y) > :is(.referenceCont
 }
 
 /* picking a decoration, nameplate, effect...: only the picker window shows, the editor behind it stays hidden */
-html[data-vc-od-picker] .root_ZhNJfE:has(.layoutContainer_s3DB6Y > .editingPanel_s3DB6Y) { visibility: hidden !important; }
+html[data-vc-od-picker] .root_ZhNJfE:has(> div > .layoutContainer_s3DB6Y > .editingPanel_s3DB6Y) { visibility: hidden !important; }
 /* ...and its dark backdrop too, so the page doesn't go dim while it saves; clicks go through to the page */
-html[data-vc-od-picker] .scrim_od1dl1:has(+ .layer_C_WHpX .editingPanel_s3DB6Y) { opacity: 0 !important; pointer-events: none !important; }
-html[data-vc-od-picker] .layer_C_WHpX:has(.editingPanel_s3DB6Y) { pointer-events: none !important; }
+html[data-vc-od-picker] .scrim_od1dl1:has(+ .layer_C_WHpX > .focusLock__KoJTP > .root_ZhNJfE > div > .layoutContainer_s3DB6Y > .editingPanel_s3DB6Y) { opacity: 0 !important; pointer-events: none !important; }
+html[data-vc-od-picker] .layer_C_WHpX:has(> .focusLock__KoJTP > .root_ZhNJfE > div > .layoutContainer_s3DB6Y > .editingPanel_s3DB6Y) { pointer-events: none !important; }
 
 /* your status line in the account menu: emoji and text on one line, cut with "..." when it is long */
 .vc-od-status-item-text { display: flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

@@ -1444,8 +1444,13 @@ export default definePlugin({
                 try { step(); } catch (e) { console.error("[OldProfileCard]", e); }
             }
         };
-        observer = new MutationObserver(() => {
-            if (!stepTimer) stepTimer = setTimeout(run, 150);
+        // changes inside a profile tab page (Discord adding thousands of Wishlist cards) are not ours to look at:
+        // skipping them keeps a big Wishlist from slowing everything down
+        const insideTabPage = (n: Node) => !!(n instanceof Element ? n : n.parentElement)?.closest(".tabBarPanel_y4ZEM5, .cards_5rJzHy");
+        observer = new MutationObserver(records => {
+            if (stepTimer) return;
+            if (records.every(r => insideTabPage(r.target))) return;
+            stepTimer = setTimeout(run, 150);
         });
         observer.observe(document.body, { childList: true, subtree: true });
         document.addEventListener("click", onEditProfileClick, true);

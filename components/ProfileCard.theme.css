@@ -546,18 +546,21 @@ html[data-vc-od]:not([data-vc-od-picker]) .root_ZhNJfE:has(> div > .layoutContai
 /* your own big profile: no Message / Add Friend / ⋮ buttons (they are for other people) */
 html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-profile-modal-v2 .profileButtons_s3DB6Y { display: none !important; }
 /* roles only on the small card (member list), not on the big profile */
-.user-profile-modal-v2 .profileBody_s3DB6Y > section:has(.roleListContainer_xL50-d) { display: none !important; }
+.user-profile-modal-v2 .profileBody_s3DB6Y > section:has(> .roleListContainer_xL50-d) { display: none !important; }
 /* ===== END Big profile window ===== */
 
 /* ===== Big profile extras ===== */
 /* no X in the corner: the banner shows whole (Esc or a click outside still closes it) */
-.root_ZhNJfE:has(.user-profile-modal-v2) .modalHeaderButtons_ZhNJfE { display: none !important; }
+.root_ZhNJfE:has(> div > .layoutContainer_s3DB6Y > .user-profile-modal-v2) .modalHeaderButtons_ZhNJfE { display: none !important; }
 /* no Message icon next to Add Friend: "Message" is in the ⋮ menu instead (OldProfileCard plugin) */
 .user-profile-modal-v2 .profileButtons_s3DB6Y > span:has(> button[aria-label="Message"]) { display: none !important; }
 /* Add Friend without the icon, like old Discord */
 .user-profile-modal-v2 .profileButtons_s3DB6Y > button.primary_F7qvhY:first-child .icon_F7qvhY { display: none !important; }
 /* badges: only the old box, no extra soft box from Discord behind it */
 :is(.user-profile-modal-v2, .user-profile-popout) .usernameAndPronounsRow_C2XpHA > .container_IqWmhA::before { display: none !important; }
+/* long tab pages (a Wishlist with thousands of items, big Boards): cards that are not on screen are skipped
+   until you scroll to them, so the profile stays smooth */
+.user-profile-modal-v2 .tabBarPanel_y4ZEM5 .cards_5rJzHy > * { content-visibility: auto; contain-intrinsic-size: auto 148px; }
 /* tab pages (Board, Activity...): as wide as the panel, not the whole card, so nothing sticks out */
 .user-profile-modal-v2 .tabBarPanel_y4ZEM5 > * { width: auto !important; min-width: 0 !important; max-width: none !important; align-self: stretch !important; }
 .user-profile-modal-v2 .tabBarPanel_y4ZEM5 img { max-width: 100%; }
