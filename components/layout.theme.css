@@ -293,8 +293,8 @@ body { --custom-guild-sidebar-width: calc(72px + var(--cl-width)) !important; }
   & .title_-6JdM0 { font-family: "OD Whitney", "gg sans", "Helvetica Neue", Arial, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; text-transform: none !important; color: #fff; }
   & .description_-6JdM0 { margin-top: 8px; font-size: 16px; line-height: 20px; font-weight: 400; color: #fff !important; }
 }
-/* Discord's own search (top right) is moved into that room and scrolls with the picture */
-.container_67Xl1N:has(.container_-6JdM0) {
+/* Discord's own search (top right) is moved into that room and scrolls with the picture (Servers and Apps pages) */
+:is(.container_67Xl1N, .innerContainer_H11xQD):has(.container_-6JdM0) {
   container: od-discover / inline-size;
   timeline-scope: --od-discover-scroll;
   overflow: clip;
@@ -335,6 +335,10 @@ body { --custom-guild-sidebar-width: calc(72px + var(--cl-width)) !important; }
     & .input_0PLWhS { font-size: 16px; font-weight: 500; color: #2e3338; }
     & .input_0PLWhS::placeholder { color: transparent; }
   }
+}
+/* Apps page: the box says what it searches */
+.innerContainer_H11xQD:has(.container_-6JdM0) .headerBar_Y0eJLL {
+  & .searchIcon_B1ffsk::before, & .searchBar_B1ffsk .wrapper_UcGqzv:has(.input_0PLWhS:placeholder-shown)::after { content: "Search apps"; }
 }
 @keyframes od-discover-scroll { from { translate: 0 0; } to { translate: 0 -3000px; } }
 
