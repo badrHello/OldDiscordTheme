@@ -131,6 +131,9 @@
   & .folderGuildsList_RTMSuZ { overflow: clip; overflow-clip-margin: 12px; }
   & .folderGroup_RTMSuZ { overflow: visible; }
   & .folderGroupBackground_RTMSuZ { inset-inline: 8px !important; width: auto !important; }
+  /* Discord sets an open folder's height for its smaller icons, so with 48px icons the last servers were cut off:
+     an open folder is as tall as its icons */
+  & .folderGroup_RTMSuZ.isExpanded_RTMSuZ .folderGuildsList_RTMSuZ { height: auto !important; }
 }
 
 /* Server banner: no glass, only a soft shadow behind the name */
