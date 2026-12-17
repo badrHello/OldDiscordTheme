@@ -280,6 +280,22 @@
     box-shadow: 0 8px 16px rgb(0 0 0 / 24%) !important;
     & .inner_P1YEjQ { background: none !important; }
     & :is(.header_NOlkhE, .userInfo_nitlyF, .body_nitlyF > section, .vc-od-status) { display: none !important; }
+    /* anything else Discord puts above the menu (newer menus: your name and badges, a line, an Edit Profile button) is hidden,
+       only the Edit Profile button and our status line stay */
+    & .inner_P1YEjQ > :not(.body_nitlyF),
+    & .body_nitlyF > :not(.menus_nitlyF, .vc-od-status-item, .editProfileButton_nitlyF):not(:has(.editProfileButton_nitlyF)),
+    & .body_nitlyF :has(.editProfileButton_nitlyF) > :not(.vc-od-status-item, .editProfileButton_nitlyF):not(:has(.editProfileButton_nitlyF)) { display: none !important; }
+    & .body_nitlyF :has(.editProfileButton_nitlyF) { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+    /* the Edit Profile button looks like the other menu lines */
+    & .editProfileButton_nitlyF { display: block !important; margin: 2px 0 6px !important; padding-bottom: 6px !important; border-bottom: 1px solid rgb(78 80 88 / 48%) !important; }
+    & .editProfileButton_nitlyF :is(button, [role="button"]), & button.editProfileButton_nitlyF {
+      display: flex !important; justify-content: flex-start !important; gap: 8px !important;
+      width: 100% !important; height: 32px !important; min-height: 0 !important; padding: 6px 8px !important;
+      border: 0 !important; border-radius: 2px !important; background: none !important; box-shadow: none !important;
+      font-size: 14px !important; font-weight: 500 !important; color: #b5bac1 !important;
+    }
+    & .editProfileButton_nitlyF :is(button, [role="button"]) *, & button.editProfileButton_nitlyF * { color: inherit !important; font: inherit !important; }
+    & .editProfileButton_nitlyF :is(button, [role="button"]):hover, & button.editProfileButton_nitlyF:hover { background: #4752c4 !important; color: #fff !important; }
     & .body_nitlyF { margin: 0 !important; padding: 6px 10px 6px 8px !important; border-radius: 0 !important; background: none !important; }
     & .menus_nitlyF { display: block !important; gap: 0 !important; }
     & .menuOverlay_nitlyF { margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; }

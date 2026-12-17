@@ -1326,9 +1326,13 @@ function syncStatusMenuItem() {
     for (const card of document.querySelectorAll<HTMLElement>(".user-profile-popout")) {
         const menus = card.querySelector<HTMLElement>(".menus_nitlyF");
         if (!menus) continue;
-        const edit = [...menus.querySelectorAll<HTMLElement>("*")].find(e => e.childElementCount === 0 && e.textContent?.trim() === "Edit Profile");
-        const editItem = edit?.closest<HTMLElement>(".menuItem_nitlyF") ?? edit?.closest<HTMLElement>('button, [role="button"], [role="menuitem"]');
-        if (!edit || !editItem) continue;
+        // Edit Profile is a menu line, or (newer menus) its own button above the menu
+        const edit = [...card.querySelectorAll<HTMLElement>(".body_nitlyF *")].find(e => e.childElementCount === 0 && e.textContent?.trim() === "Edit Profile" && !e.closest(".vc-od-status-item"));
+        const editLine = edit?.closest<HTMLElement>(".menuItem_nitlyF");
+        const editItem = editLine ?? edit?.closest<HTMLElement>(".editProfileButton_nitlyF") ?? edit?.closest<HTMLElement>('button, [role="button"], [role="menuitem"]');
+        // the status line is a copy of a menu line: Edit Profile's, or a plain one when Edit Profile is a button
+        const template = editLine ?? menus.querySelector<HTMLElement>(".menuItem_nitlyF:not(.vc-od-status-item):not(:has(.submenuIconWrapper_nitlyF, img))");
+        if (!edit || !editItem || !template) continue;
         const bubble = card.querySelector<HTMLElement>(".header_NOlkhE :is(.referenceContainer_rmCN9_, .container_rmCN9_)");
         const source = bubble?.querySelector<HTMLElement>(".content_rmCN9_");
         const isPrompt = !source || !!bubble?.querySelector(".addStatusPrompt_rmCN9_, .italicPrompt_rmCN9_");
@@ -1336,11 +1340,12 @@ function syncStatusMenuItem() {
         let item = menus.querySelector<HTMLElement>(".vc-od-status-item");
         if (item && item.dataset.key === key && item.nextElementSibling === editItem) continue;
         item?.remove();
-        item = editItem.cloneNode(true) as HTMLElement;
+        item = template.cloneNode(true) as HTMLElement;
         item.classList.add("vc-od-status-item");
         item.dataset.key = key;
         item.removeAttribute("id");
-        const label = [...item.querySelectorAll<HTMLElement>("*")].find(e => e.childElementCount === 0 && e.textContent?.trim() === "Edit Profile");
+        const labelText = editLine ? "Edit Profile" : template.querySelector(".menuItemLabel_nitlyF")?.textContent?.trim();
+        const label = [...item.querySelectorAll<HTMLElement>("*")].find(e => e.childElementCount === 0 && e.textContent?.trim() === labelText);
         if (label) {
             label.textContent = "";
             if (isPrompt) label.textContent = "Set Custom Status";
