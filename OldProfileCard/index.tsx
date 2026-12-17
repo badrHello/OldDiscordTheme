@@ -1331,20 +1331,29 @@ function syncStatusMenuItem() {
         const editLine = edit?.closest<HTMLElement>(".menuItem_nitlyF");
         const editItem = editLine ?? edit?.closest<HTMLElement>(".editProfileButton_nitlyF") ?? edit?.closest<HTMLElement>('button, [role="button"], [role="menuitem"]');
         // the status line is a copy of a menu line: Edit Profile's, or a plain one when Edit Profile is a button
-        const template = editLine ?? menus.querySelector<HTMLElement>(".menuItem_nitlyF:not(.vc-od-status-item):not(:has(.submenuIconWrapper_nitlyF, img))");
+        // (a line with one short label and no arrow, like Badges or Copy User ID, not Checkpoint with its long text)
+        const leafText = (li: Element) => {
+            const leaves = [...li.querySelectorAll(".menuItemLabel_nitlyF *, .menuItemLabel_nitlyF")].filter(e => e.childElementCount === 0 && e.textContent?.trim());
+            return leaves.length === 1 ? leaves[0].textContent!.trim() : null;
+        };
+        const template = editLine ?? [...menus.querySelectorAll<HTMLElement>(".menuItem_nitlyF:not(.vc-od-status-item)")]
+            .find(li => !li.querySelector(".submenuIconWrapper_nitlyF, img") && leafText(li));
         if (!edit || !editItem || !template) continue;
         const bubble = card.querySelector<HTMLElement>(".header_NOlkhE :is(.referenceContainer_rmCN9_, .container_rmCN9_)");
         const source = bubble?.querySelector<HTMLElement>(".content_rmCN9_");
         const isPrompt = !source || !!bubble?.querySelector(".addStatusPrompt_rmCN9_, .italicPrompt_rmCN9_");
         const key = isPrompt ? "-" : source!.textContent + "|" + [...source!.querySelectorAll("img")].map(i => i.src).join(",");
-        let item = menus.querySelector<HTMLElement>(".vc-od-status-item");
+        // our line may sit outside the menu (above the Edit Profile button), so look in the whole card; never keep more than one
+        const ours = [...card.querySelectorAll<HTMLElement>(".vc-od-status-item")];
+        ours.slice(1).forEach(e => e.remove());
+        let item: HTMLElement | undefined = ours[0];
         if (item && item.dataset.key === key && item.nextElementSibling === editItem) continue;
         item?.remove();
         item = template.cloneNode(true) as HTMLElement;
         item.classList.add("vc-od-status-item");
         item.dataset.key = key;
         item.removeAttribute("id");
-        const labelText = editLine ? "Edit Profile" : template.querySelector(".menuItemLabel_nitlyF")?.textContent?.trim();
+        const labelText = editLine ? "Edit Profile" : leafText(template);
         const label = [...item.querySelectorAll<HTMLElement>("*")].find(e => e.childElementCount === 0 && e.textContent?.trim() === labelText);
         if (label) {
             label.textContent = "";
