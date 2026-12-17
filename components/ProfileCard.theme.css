@@ -605,6 +605,12 @@ html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-pro
    picture keep their places */
 .user-profile-popout .banner_B_p0HC { position: absolute !important; top: 0 !important; inset-inline: 0 !important; z-index: 3 !important; margin: 0 !important; border-radius: 8px 8px 0 0 !important; }
 .user-profile-popout.custom-user-profile-theme .banner_B_p0HC { border-radius: 4px 4px 0 0 !important; }
+/* the bar is 32px and the banner is 32px taller under it, so the bar never covers the picture, badges or buttons */
+:is(.user-profile-popout, .user-profile-modal-v2) .banner_B_p0HC { box-sizing: border-box !important; height: 32px !important; padding: 0 8px !important; }
+.user-profile-popout:has(.banner_B_p0HC) { --od-bh: 92px !important; }
+.user-profile-popout:is(.custom-user-profile-theme, .vc-od-banner-img):has(.banner_B_p0HC) { --od-bh: 152px !important; }
+.user-profile-modal-v2.user-profile-modal-v2:has(.banner_B_p0HC) { --od-bh: 138px !important; }
+.user-profile-modal-v2:is(.custom-user-profile-theme, .vc-od-banner-img):has(.banner_B_p0HC) { --od-bh: 244px !important; }
 
 /* the "What's on your mind?" / "Add a status" prompt bubble: old Discord had none, so it is never shown on the banner
    (with the OldProfileCard plugin you add a status from the line under your name instead) */
