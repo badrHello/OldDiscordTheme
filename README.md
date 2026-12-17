@@ -80,6 +80,10 @@ Pick **one** way:
    `main.css` needs the internet (it loads the two files in `components/`). To use the theme offline, put the two files from `components/` in the themes folder instead.
 
 ### 2. The plugins
+
+**Easy way (browser):** download the ready extension from [Releases](https://github.com/badrHello/OldDiscordTheme/releases/latest). It is Vencord with both plugins already built in. Unzip it, open `chrome://extensions` (Brave: `brave://extensions`), turn on **Developer mode**, click **Load unpacked** and choose the unzipped folder. Then turn on **OldDiscover** and **OldProfileCard** in **User Settings → Vencord → Plugins**. The release page has the Firefox steps too.
+
+**Build it yourself (desktop app, or the newest code):**
 The theme uses two plugins: **OldDiscover** (the old Discover search page) and **OldProfileCard** (Settings → Profiles and the profile cards). Vencord only loads extra plugins when you build it yourself:
 
 1. Get Vencord and install its packages:

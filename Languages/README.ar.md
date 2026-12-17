@@ -82,6 +82,10 @@
    `main.css` يحتاج إنترنت لأنه يحمّل ملفي مجلد `components/`. لاستخدام الثيم بدون إنترنت، ضع ملفي `components/` في مجلد الثيمات بدلًا منه.
 
 ### 2. البلوقنات
+
+**الطريقة السهلة (المتصفح):** حمّل الإضافة الجاهزة من [Releases](https://github.com/badrHello/OldDiscordTheme/releases/latest). هي Vencord مع البلوقنين جاهزين بداخلها. فك الضغط، وافتح `chrome://extensions` (في Brave: `brave://extensions`)، وشغّل **Developer mode**، واضغط **Load unpacked** واختر المجلد. بعدها شغّل **OldDiscover** و **OldProfileCard** من **User Settings ← Vencord ← Plugins**. خطوات Firefox موجودة في صفحة الإصدار.
+
+**ابنه بنفسك (برنامج الكمبيوتر، أو أحدث كود):**
 الثيم يستخدم بلوقنين: **OldDiscover** (صفحة بحث Discover القديمة) و **OldProfileCard** (الإعدادات ← Profiles وبطاقات الملف الشخصي). Vencord لا يشغّل البلوقنات الإضافية إلا إذا بنيته بنفسك:
 
 1. حمّل Vencord وثبّت حزمه:
