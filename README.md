@@ -23,17 +23,17 @@ Use **either** `main.css` **or** the files in `components/`, not both. `main.css
 ### Layout (`components/layout.theme.css`)
 - **Server header:** the server banner without the glass effect, the server name on the left with a thin arrow on the right (it turns into an X while the menu is open), and the old black server menu with its icons on the right.
 - **Category names:** small capital letters, with the arrow first (like `▾ IMPORTANT STUFFS`).
-- **Channel list and server list:** the old colors, 48px round server icons (a rounded square on hover), green Add Server and Discover buttons, the old separators, a fixed channel list width.
+- **Channel list and server list:** the old colors, 48px round server icons (a rounded square on hover), open folders that fit all their servers, green Add Server and Discover buttons, the old separators, a fixed channel list width.
 - **Your bar at the bottom:** flat, only under the channel list, your username under your name, the small mic and sound arrows only on hover.
-- **Discover page:** the old picture with the search box inside it, the categories in the left menu with icons, small server cards, and the old search results page (from the OldDiscover plugin).
+- **Discover page:** the old picture with the search box inside it (on both **Servers** and **Apps**), the categories in the left menu with icons, small server cards, and the old server search results page (from the OldDiscover plugin). App search results use Discord's own page.
 
 ### Profile cards (`components/ProfileCard.theme.css`)
 - **Small card** (click someone in the member list): the old card with the banner, the picture with its ring, the badges in a small box under the banner, the status under the name, **BIO**, roles, and the message box. With Nitro profile colors you get the tall banner and the colored edge, like before. All-black profiles stay fully black.
-- **Big profile:** the old 600px window with the tall banner, the old **User Info** tab, Board and Activity that fit inside the window, **Add Friend** without the icon, and **Message** in the **⋯** menu.
+- **Big profile:** the old 600px window with the tall banner, the old **User Info** tab, Board and Activity that fit inside the window, **Add Friend** without the icon, and **Message** in the **⋯** menu. Very long Wishlists and Boards (thousands of items) stay smooth.
 - **Badges:** the box fits 1, 2 or many badges, and Discord's own tooltips show when you point at a badge.
 - **Status emoji:** big when your status is only an emoji, and its name shows when you point at it.
-- **Private profiles:** the "Private Profile" bar sits over the top of the banner, so everything else stays in place.
-- **Your own card:** only a small menu when you click your picture at the bottom; **Edit Profile** opens **Settings → Profiles**.
+- **Private profiles:** the "Private Profile" bar sits at the top and the banner grows under it, so the bar never covers the picture, badges or buttons.
+- **Your own card:** only a small menu when you click your picture at the bottom (also in Discord's newer account menu: your name and badges are hidden, and **Edit Profile** looks like the other lines). **Edit Profile** opens **Settings → Profiles**, and with the plugin your status is a line in the menu.
 
 ### No profile frames (`components/disabled-effects/profile-frame.css`)
 - Profile frames (like cat ears or a tail around the whole card) are hidden on every profile: the small card, the big profile window and the side panel, with no extra space left around the card.
@@ -61,6 +61,10 @@ Pick **one** way:
 2. Paste this link and save:
    ```
    https://raw.githubusercontent.com/badrHello/OldDiscordTheme/main/main.css
+   ```
+   **Discord in the browser (Brave, Chrome...):** use this link instead, the browser does not load theme files from the link above:
+   ```
+   https://cdn.jsdelivr.net/gh/badrHello/OldDiscordTheme@main/main.css
    ```
    Want only one part? Use one of these links instead:
    ```
@@ -99,11 +103,18 @@ The theme uses two plugins: **OldDiscover** (the old Discover search page) and *
    - **Browser (Chrome / Edge / Brave):** `pnpm buildWeb`, then open `chrome://extensions`, turn on **Developer mode**, remove the store version of Vencord, and **Load unpacked** the `dist/chromium-unpacked` folder.
 5. Open **User Settings → Vencord → Plugins** and turn on **OldDiscover** and **OldProfileCard**.
 
-When you update Vencord later (`git pull`), build again. The plugin folders stay in `src/userplugins`.
+When you update Vencord later (`git pull`), or copy a newer version of the plugins, build again. The plugin folders stay in `src/userplugins`. In the browser, press the reload button on Vencord in `chrome://extensions` (Brave: `brave://extensions`) after each build, then reload Discord.
 
 ---
 
-## What's new (version 2.0)
+## What's new (version 2.1)
+- **Server list:** the last servers in an open folder no longer get cut off.
+- **Discover → Apps:** the search box sits inside the picture, like on Servers, and says "Search apps".
+- **Big profile:** profiles with huge Wishlists or Boards open and scroll much more smoothly.
+- **Private profiles:** the "Private Profile" bar no longer covers the profile picture.
+- **Your account menu:** works with Discord's newer menu (no name and badges on top, Edit Profile as a normal line, one status line).
+
+## Version 2.0
 - The theme is now split in two: **`components/layout.theme.css`** and **`components/ProfileCard.theme.css`**, and **`main.css`** loads both.
 - The layout file only keeps the server header, category names, server list, channel list, your bar and Discover. The other restyles (settings, friends, calls, quick switcher...) were removed.
 - New **OldProfileCard** plugin and profile cards (see above).
