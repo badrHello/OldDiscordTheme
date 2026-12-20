@@ -66,8 +66,12 @@
   & .container_rmCN9_ .outer_rmCN9_::after {
     display: none;
   }
+  /* the invisible copy Discord measures to size the bubble: it must keep its size (with display: none the bubble
+     shrank to an empty grey pill) */
   & .referenceContainer_rmCN9_ {
-    display: none;
+    position: absolute !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
   /* your own badges: Discord's pencil (edit badges) sits next to the box, not inside it */
   & .container_IqWmhA.hasAppendedEditSlot_IqWmhA { padding-inline-end: 4px !important; }
@@ -647,9 +651,31 @@ html[data-vc-od] .layoutContainer_s3DB6Y:has(> .editingPanel_s3DB6Y) > .user-pro
 .user-profile-popout .inner_P1YEjQ > :is(.header_NOlkhE, .body_NOlkhE, .footer_NOlkhE) { flex-shrink: 0 !important; }
 /* cards with a profile frame: only the middle part scrolls (like Discord), so the frame stays on the card's edges.
    (When the whole card scrolled, the frame scrolled with it and its bottom part, like a tail, landed on the roles.) */
+.user-profile-popout.custom-profile-frame {
+  /* the parts of the frame that stick out of the card are not cut off, and there is room for them */
+  overflow: visible !important;
+  --custom-profile-frame-layer-scale: calc(340 / var(--custom-profile-frame-container-width)) !important;
+  max-height: calc(100vh - 32px - (var(--custom-profile-frame-scaled-overflow-top, 0) + var(--custom-profile-frame-scaled-overflow-bottom, 0)) * 1px) !important;
+}
 .user-profile-popout.custom-profile-frame .inner_P1YEjQ { overflow: visible !important; }
 .user-profile-popout.custom-profile-frame .inner_P1YEjQ > .body_NOlkhE { flex: 1 1 auto !important; min-height: 0 !important; overflow-x: hidden !important; overflow-y: auto !important; scrollbar-width: none !important; }
 .user-profile-popout.custom-profile-frame .inner_P1YEjQ > .body_NOlkhE::-webkit-scrollbar { display: none !important; }
+/* the big profile with a frame: Discord draws the frame inside the part that scrolls, which would cut it off.
+   "contain: layout" makes the window the frame's own place (position: fixed inside it), so it stays around the
+   window while the profile scrolls; the window gets smaller so the frame fits on the screen
+   (on this window Discord draws only the top of the frame) */
+/* (on a window under 786px high Discord shows no frame there at all, so nothing changes) */
+@media (min-height: 786px) {
+  .user-profile-modal-v2.custom-profile-frame.custom-profile-frame.profileContentOuter_s3DB6Y.profileContentOuter_s3DB6Y {
+    --custom-profile-frame-layer-scale: calc(600 / var(--custom-profile-frame-container-width)) !important;
+    contain: layout;
+    overflow: visible !important;
+    max-height: calc(100vh - 48px - var(--custom-profile-frame-scaled-overflow-top, 0) * 1px) !important;
+    margin-block: calc(var(--custom-profile-frame-scaled-overflow-top, 0) * 1px) 0 !important;
+  }
+  .user-profile-modal-v2.custom-profile-frame .inner_P1YEjQ { max-height: 100% !important; }
+  .user-profile-modal-v2.custom-profile-frame .profileFrameContainer_v8co33:not(.preview_v8co33) { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+}
 /* no "1 Mutual Server / Mutual Friends" line (old Discord had none) */
 .user-profile-popout .body_NOlkhE > .mutuals_PXYMZ1 { display: none !important; }
 /* your own card: no big "Edit Profile" button at the bottom (the pencil at the top still opens Settings > Profiles) */

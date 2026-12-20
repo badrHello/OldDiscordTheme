@@ -1,20 +1,15 @@
 /**
  * @name OldDiscordTheme - No Profile Frames
- * @description Hides profile frames (the decorations drawn around the whole card, like cat ears or a tail) on every profile: the small card, the big profile window and the side panel. The pictures in the "Change Profile Frame" picker still show, so you can still choose one.
+ * @description Hides profile frames (the decorations drawn around the whole card, like cat ears or a tail) on every profile: the small card, the big profile and the panel next to a DM. The "Change Profile Frame" window and the Settings > Profiles preview still show them, so you can still choose one.
  * @author badr
  * @source https://github.com/badrHello/OldDiscordTheme
  */
 
-/* the frame itself: its pictures and the parts that stick out above and below the card */
-.profileFrameContainer_v8co33:not(.preview_v8co33),
-.profileFrame_v8co33,
-.profileFrameLayer_v8co33,
-.profileFrameMask_v8co33 {
-  display: none !important;
-}
+/* the frame itself (.container_-JS7Po is the preview card inside Discord's "Change..." windows) */
+:is(.user-profile-popout:not(.container_-JS7Po), .user-profile-modal-v2, .user-profile-sidebar, .user-profile-embed) .profileFrameContainer_v8co33 { display: none !important; }
 
-/* Discord adds space around a card with a frame (so the frame can stick out): no frame, no extra space */
-.custom-profile-frame {
+/* Discord leaves space around a card with a frame (so the frame can stick out): no frame, no extra space */
+.custom-profile-frame:is(.user-profile-popout:not(.container_-JS7Po), .user-profile-modal-v2, .user-profile-sidebar, .user-profile-embed, .layoutContainer_s3DB6Y) {
   --custom-profile-frame-scaled-overflow-top: 0 !important;
   --custom-profile-frame-scaled-overflow-bottom: 0 !important;
   --custom-profile-frame-scaled-overflow-horizontal: 0 !important;

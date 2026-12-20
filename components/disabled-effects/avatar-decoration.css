@@ -1,0 +1,14 @@
+/**
+ * @name OldDiscordTheme - No Avatar Decorations
+ * @description Hides avatar decorations (the pictures drawn around a profile picture) everywhere: profiles, chat, the member list, DMs and calls. The "Change Decoration" window and the Settings > Profiles preview still show them, so you can still choose one.
+ * @author badr
+ * @source https://github.com/badrHello/OldDiscordTheme
+ */
+
+/* every profile picture: cards, member list, DMs, your bar
+   (not the preview pictures in the Shop, in a Wishlist and in Discord's "Change..." windows) */
+.avatarDecorationContainer_XpIUHy:not([class*="review"] *),
+/* chat messages */
+.avatarDecoration_2i8Bfm,
+/* calls */
+.avatarDecorationContainer_NdapwK { display: none !important; }

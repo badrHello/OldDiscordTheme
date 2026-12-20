@@ -2,7 +2,7 @@
  * @name OldDiscordTheme
  * @description The old Discord look: layout (server list, channel list, server header, categories, your bar, Discover) and profile cards. Use it with the OldDiscover and OldProfileCard plugins.
  * @author badr
- * @version 2.0.0
+ * @version 2.2.0
  * @source https://github.com/badrHello/OldDiscordTheme
  */
 
@@ -12,5 +12,4 @@
 /* Profile cards: small card, big profile, badges, status, private profiles */
 @import url("https://cdn.jsdelivr.net/gh/badrHello/OldDiscordTheme@18eed72/components/ProfileCard.theme.css");
 
-/* No profile frames: hides the decorations drawn around the whole card on every profile */
-@import url("https://cdn.jsdelivr.net/gh/badrHello/OldDiscordTheme@18eed72/components/disabled-effects/profile-frame.css");
+/* Want no profile frames, effects or avatar decorations? Add disable-effects.css too (it is its own file). */

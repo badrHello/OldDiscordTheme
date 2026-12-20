@@ -1,0 +1,16 @@
+/**
+ * @name OldDiscordTheme - Disable Effects
+ * @description Turns off Discord's extra profile decorations: frames, effects and avatar decorations. Optional: add it next to OldDiscordTheme. To keep one of them, delete its line below.
+ * @author badr
+ * @version 1.0.0
+ * @source https://github.com/badrHello/OldDiscordTheme
+ */
+
+/* No profile frames (cat ears, a tail... around the whole card) */
+@import url("https://cdn.jsdelivr.net/gh/badrHello/OldDiscordTheme@18eed72/components/disabled-effects/profile-frame.css");
+
+/* No profile effects (falling petals, sparkles... over the card) */
+@import url("https://cdn.jsdelivr.net/gh/badrHello/OldDiscordTheme@18eed72/components/disabled-effects/profile-effect.css");
+
+/* No avatar decorations (the pictures around a profile picture) */
+@import url("https://cdn.jsdelivr.net/gh/badrHello/OldDiscordTheme@18eed72/components/disabled-effects/avatar-decoration.css");

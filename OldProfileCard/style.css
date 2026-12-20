@@ -468,6 +468,14 @@
 .vc-od-card-status { z-index: 2; }
 /* profile effect: over the whole card, like on the real cards */
 .vc-od-card-effect { position: absolute; inset: 0; z-index: 3; overflow: hidden; border-radius: inherit; pointer-events: none; }
+/* profile frame: around the card, with room above and below for the parts that stick out */
+.vc-od-card-framed {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    margin-top: calc(var(--od-frame-top) * 340px / var(--od-frame-w));
+    margin-bottom: calc(var(--od-frame-bottom) * 340px / var(--od-frame-w));
+}
 .vc-od-card-example { display: flex; align-items: center; justify-content: center; height: 32px; margin-top: 12px; border-radius: 3px; background: var(--od-btn); color: #fff; font-size: 14px; line-height: 16px; font-weight: 500; }
 
 /* Old "Give your profile a fresh look" box */
@@ -545,6 +553,43 @@
     word-break: break-word;
     cursor: pointer;
 }
+/* someone else's status: you can select the text; a click opens a small Copy / React / Reply menu */
+.vc-od-status-other { user-select: text; }
+.vc-od-status-menu {
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    min-width: 188px;
+    margin: 0;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 4px;
+    background: #111214;
+    box-shadow: 0 8px 16px rgb(0 0 0 / 24%);
+    font-family: var(--font-primary, "gg sans", sans-serif);
+}
+.vc-od-status-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: 32px;
+    margin: 2px 0;
+    padding: 6px 8px;
+    border-radius: 2px;
+    background: none;
+    color: #b5bac1;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+}
+.vc-od-status-menu-item small { font-size: 12px; font-weight: 400; color: #949ba4; }
+.vc-od-status-menu-item:is(:hover, :focus-visible) { background: #4752c4; color: #fff; outline: none; }
+.vc-od-status-menu-item:is(:hover, :focus-visible) small { color: #e0e3ff; }
+.vc-od-status-menu-line { height: 1px; margin: 4px; background: rgb(78 80 88 / 48%); }
 .vc-od-status * { all: revert; font: inherit; color: inherit; }
 .vc-od-status img { width: 16px; height: 16px; flex: none; object-fit: contain; }
 /* a status that is only an emoji: the emoji big (48px), like old Discord */
@@ -552,7 +597,7 @@
 .vc-od-status svg { width: 16px; height: 16px; flex: none; }
 .vc-od-status-add { display: none !important; }
 .theme-light .vc-od-status { color: #313338; }
-html[data-vc-od] :is(.header_NOlkhE, .profileHeader_s3DB6Y) > :is(.referenceContainer_rmCN9_, .container_rmCN9_) {
+html[data-vc-od] :is(.header_NOlkhE, .profileHeader_s3DB6Y, .header_S_xUx6) > :is(.referenceContainer_rmCN9_, .container_rmCN9_) {
     position: absolute !important;
     width: 1px !important;
     height: 1px !important;

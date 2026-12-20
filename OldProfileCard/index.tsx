@@ -11,7 +11,7 @@ import ErrorBoundary from "@components/ErrorBoundary";
 import { ModalRoot } from "@utils/modal";
 import { fetchUserProfile } from "@utils/discord";
 import definePlugin from "@utils/types";
-import { filters, find, findByPropsLazy, findComponentByCodeLazy, waitFor } from "@webpack";
+import { filters, find, findByCodeLazy, findByPropsLazy, findComponentByCodeLazy, findStoreLazy, waitFor } from "@webpack";
 import { Alerts, ChannelActionCreators, createRoot, DisplayProfileUtils, Menu, Tooltip, NavigationRouter, PresenceStore, FluxDispatcher, GuildMemberStore, GuildStore, openModal, React, RestAPI, SelectedGuildStore, showToast, UserProfileStore, UserStore, useStateFromStores } from "@webpack/common";
 
 import { PENCIL } from "./pencil";
@@ -572,6 +572,7 @@ const OPENERS: Record<string, string[]> = {
     "Change Avatar Decoration": ["initialSelectedDecoration:", "stackingBehavior:"],
     "Change Nameplate": ["initialSelectedNameplate:", "stackingBehavior:"],
     "Change Profile Effect": ["initialSelectedEffect:", "stackingBehavior:"],
+    "Change Profile Frame": ["initialSelectedProfileFrame:", "stackingBehavior:"],
     "Change Display Name Style": ["tryOnDisplayNameStyles:", "stackingBehavior:"]
 };
 function openPicker(label: string) {
@@ -590,6 +591,7 @@ const PICKERS: Record<string, { words: string[]; section?: string; index?: numbe
     "Change Avatar Decoration": { words: ["decoration"], section: "Avatar & Decoration", index: 1 },
     "Change Nameplate": { words: ["nameplate"], section: "Nameplate" },
     "Change Profile Effect": { words: ["profile effect", "effect"], section: "Profile Effect & Frame" },
+    "Change Profile Frame": { words: ["profile frame", "frame"], section: "Profile Effect & Frame", index: 1 },
     "Change Banner Image": { words: ["banner"], section: "Banner" }
 };
 function findPickerButton(label: string) {
@@ -733,6 +735,39 @@ waitFor(filters.componentByCode("showPendingBadgeEdits:", "pendingLegacyUsername
 let DiscordProfileEffect: any = null;
 waitFor(filters.componentByCode(".shopPreview", "useThumbnail:"), m => DiscordProfileEffect = m);
 
+// Discord's own profile frame (cat ears, a tail... around the whole card), the same as on the real cards
+let DiscordProfileFrame: any = null;
+waitFor(filters.componentByCode("filterLayer:", "settled:", ".layers"), m => DiscordProfileFrame = m);
+
+// a profile only knows the id of its frame; the pictures and sizes come from Discord's shop data, loaded when needed
+const ShopStore = findStoreLazy("CollectiblesCategoryStore");
+const PurchaseStore = findStoreLazy("CollectiblesPurchaseStore");
+const loadShopItem = findByCodeLazy("isFetchingProduct(", "isProductFetchBackedOff(");
+function findFrame(sku: string | undefined): any {
+    if (!sku) return null;
+    for (const get of [() => (ShopStore as any).getProduct(sku), () => (PurchaseStore as any).getPurchase(sku)]) {
+        try {
+            const item = get()?.items?.[0];
+            if (item?.layers) return item;
+        } catch { }
+    }
+    return null;
+}
+function useFrame(saved: any): any {
+    const sku: string | undefined = saved?.skuId;
+    const [, update] = React.useReducer((n: number) => n + 1, 0);
+    const frame = saved?.layers ? saved : findFrame(sku);
+    const missing = !!sku && !frame;
+    React.useEffect(() => {
+        if (!missing) return;
+        try { Promise.resolve(loadShopItem(sku)).then(update, () => { }); } catch { }
+        // it can also arrive a bit later (your purchases, the shop)
+        const t = setInterval(update, 1000), stop = setTimeout(() => clearInterval(t), 10000);
+        return () => { clearInterval(t); clearTimeout(stop); };
+    }, [sku, missing]);
+    return frame;
+}
+
 // the avatar decoration picture (it is a bit bigger than the picture and sits on top of it)
 const decorationURL = (d: any) => d?.asset ? `https://cdn.discordapp.com/avatar-decoration-presets/${d.asset}.png?size=160&passthrough=true` : null;
 
@@ -742,12 +777,24 @@ function RealBadges({ userId, fallback }: { userId: string; fallback: React.Reac
     return <DiscordBadgeRow displayProfile={displayProfile} onClose={() => { }} />;
 }
 
+// Discord's own pictures and names for normal emoji (the browser would draw the Windows ones)
+const EmojiPictures = findByPropsLazy("getURL", "isEmojiDisabled");
+const EmojiNames = findByPropsLazy("convertSurrogateToName");
+function unicodeEmoji(char: string): { src?: string; label: string; } {
+    let src: string | undefined, label = char;
+    try { src = EmojiPictures.getURL(char) || undefined; } catch { }
+    try { label = EmojiNames.convertSurrogateToName(char) || char; } catch { }
+    return { src, label };
+}
+
 // the custom status emoji, like old Discord: 48px when there is no text, 20px before the text; its :name: on hover
 function StatusEmoji({ emoji, big }: { emoji: any; big: boolean; }) {
-    const label = emoji.id ? `:${emoji.name}:` : emoji.name;
+    const normal = emoji.id ? null : unicodeEmoji(emoji.name);
+    const label = normal ? normal.label : `:${emoji.name}:`;
+    const src = normal ? normal.src : `https://cdn.discordapp.com/emojis/${emoji.id}.${emoji.animated ? "gif" : "webp"}?size=${big ? 96 : 44}`;
     const cls = "vc-od-card-status-emoji" + (big ? " vc-od-card-status-emoji-big" : "");
-    return emoji.id
-        ? <img className={cls} alt={label} data-od-tip={label} src={`https://cdn.discordapp.com/emojis/${emoji.id}.${emoji.animated ? "gif" : "webp"}?size=${big ? 96 : 44}`} />
+    return src
+        ? <img className={cls} alt={label} data-od-tip={label} src={src} />
         : <span className={cls + " vc-od-card-status-emoji-text"} data-od-tip={label}>{emoji.name}</span>;
 }
 
@@ -781,11 +828,12 @@ function BioText({ text }: { text: string; }) {
 // The old Discord preview card on Settings > Profiles, with the same sizes and colours as Discord had:
 // banner (60px, 90px with profile colours, 120px with a picture), 80px picture with a ring, badges in a box,
 // then the panel: name, status, a line, "Customizing My Profile" and the Example Button.
-interface Extras { decoration?: any; nameStyles?: any; effectSku?: string | null; banner?: string | null; }
+interface Extras { decoration?: any; nameStyles?: any; effectSku?: string | null; frame?: any; banner?: string | null; }
 function OldCard({ user, profile, name, pronouns, bio, color, premium, theme: themeOverride, onAvatar, onBanner, extras }: { user: any; profile: any; name: string; pronouns: string; bio?: string; color: string; premium?: boolean; theme?: string[]; onAvatar?(): void; onBanner?(): void; extras?: Extras; }) {
     // decoration and effect: the unsaved choice if there is one (null = removed), else what you have now
     const decoration = decorationURL(extras && extras.decoration !== undefined ? extras.decoration : user.avatarDecoration);
     const effectSku = extras && extras.effectSku !== undefined ? extras.effectSku : profile?.profileEffect?.skuId ?? null;
+    const frame = useFrame(extras && extras.frame !== undefined ? extras.frame : profile?.profileFrame);
     const bannerHash = profile?.banner ?? user.banner;
     // an unsaved banner (a picture you just chose, or null when you removed it) shows first
     const banner = extras && extras.banner !== undefined ? extras.banner
@@ -800,7 +848,7 @@ function OldCard({ user, profile, name, pronouns, bio, color, premium, theme: th
     const status = useStateFromStores([PresenceStore as any], () => ((PresenceStore as any).getActivities?.(user.id) ?? []).find((a: any) => a.type === 4));
     const online = useStateFromStores([PresenceStore as any], () => (PresenceStore as any).getStatus?.(user.id) ?? "online");
     const style: any = themed ? { "--od-p": theme![0], "--od-a": theme![1], "--od-btn": buttonColor(theme![0]) } : undefined;
-    return (
+    const card = (
         <div className={"vc-od-card" + (banner || (premium && themed) ? " vc-od-card-tall" : "") + (themed ? " vc-od-card-themed" : "") + (light ? " vc-od-card-light" : "")} style={style}>
             <div className="vc-od-card-inside">
                 <div className={"vc-od-card-banner" + (onBanner ? " vc-od-card-clickable" : "")} role={onBanner ? "button" : undefined} onClick={onBanner}
@@ -860,6 +908,19 @@ function OldCard({ user, profile, name, pronouns, bio, color, premium, theme: th
                     </div>
                 )}
             </div>
+        </div>
+    );
+    if (!frame || !DiscordProfileFrame) return card;
+    // the frame sticks out of the card, so it goes around it, with room for the parts that stick out
+    const frameVars: any = {
+        "--od-frame-w": frame.innerWidth,
+        "--od-frame-top": frame.overflowTop,
+        "--od-frame-bottom": frame.overflowBottom
+    };
+    return (
+        <div className="vc-od-card-framed" style={frameVars}>
+            {card}
+            <ErrorBoundary noop><DiscordProfileFrame key={frame.skuId} frame={frame} /></ErrorBoundary>
         </div>
     );
 }
@@ -988,6 +1049,7 @@ function MainProfile({ user, profile }: { user: any; profile: any; }) {
         decoration: pending.pendingAvatarDecoration,
         nameStyles: pending.pendingDisplayNameStyles,
         effectSku: pending.pendingProfileEffect === undefined ? undefined : pending.pendingProfileEffect?.skuId ?? null,
+        frame: pending.pendingProfileFrame,
         banner: bannerDraft
     };
     const pickBanner = () => chooseBanner(setBannerDraft);
@@ -1004,7 +1066,7 @@ function MainProfile({ user, profile }: { user: any; profile: any; }) {
         setSaving(true);
         try {
             if (ownDirty) await saveOwn();
-            if (hasDiscordChanges() && !await runEditorButton("Save")) throw new Error("Not saved: your new decoration / nameplate / effect / name style was cleared, pick it again and press Save Changes");
+            if (hasDiscordChanges() && !await runEditorButton("Save")) throw new Error("Not saved: your new decoration / nameplate / effect / frame / name style was cleared, pick it again and press Save Changes");
             await refreshProfile(user.id);
             showToast({ text: "Profile saved", variant: "success" });
         } catch (e) {
@@ -1067,6 +1129,9 @@ function MainProfile({ user, profile }: { user: any; profile: any; }) {
                 </Field>
                 <Field title="Profile Effect">
                     <button className="vc-od-prof-button" onClick={() => openPicker("Change Profile Effect")}>Change Effect</button>
+                </Field>
+                <Field title="Profile Frame">
+                    <button className="vc-od-prof-button" onClick={() => openPicker("Change Profile Frame")}>Change Frame</button>
                 </Field>
                 {nitro ? (
                     <>
@@ -1282,8 +1347,9 @@ function syncBannerClass() {
 // Custom status: Discord shows it in a bubble next to the picture. Old Discord showed it as a line
 // under the name, so a copy goes there (the bubble stays, hidden, so clicking the line still opens it).
 // Discord draws the status bubble twice: ".referenceContainer" is only an invisible copy it measures, the real
-// bubble you can click is ".container". A click on our line or menu item is passed to the real one, which opens
-// Discord's "Set your status" window (your own card) or nothing (someone else's).
+// bubble you can click is ".container". On your own card a click on our line or menu item is passed to the real one,
+// which opens Discord's "Set your status" window. On someone else's card the first button in there is React, which
+// sends them a DM, so a click never goes there by itself: it opens a small menu (Copy, React, Reply) instead.
 function clickRealStatus(card: HTMLElement, headerSel: string) {
     const real = card.querySelector<HTMLElement>(`${headerSel} .container_rmCN9_`) ?? card.querySelector<HTMLElement>(".container_rmCN9_");
     const target = real?.querySelector<HTMLElement>('[role="button"], button') ?? real?.querySelector<HTMLElement>(".content_rmCN9_") ?? real;
@@ -1292,29 +1358,120 @@ function clickRealStatus(card: HTMLElement, headerSel: string) {
     return true;
 }
 
+// whose card this is (from Discord's own data on the page)
+function cardUserId(card: Element | null): string | null {
+    const el = card as any;
+    const key = el && Object.keys(el).find(k => k.startsWith("__reactFiber"));
+    for (let f = key ? el[key] : null, i = 0; f && i < 25; f = f.return, i++) {
+        const p = f.memoizedProps;
+        const id = p?.user?.id ?? p?.userId;
+        if (typeof id === "string") return id;
+    }
+    return null;
+}
+
+let statusMenu: HTMLElement | null = null;
+function closeStatusMenu() {
+    statusMenu?.remove();
+    statusMenu = null;
+    document.removeEventListener("mousedown", onStatusMenuOutside, true);
+    document.removeEventListener("keydown", onStatusMenuKey, true);
+    document.removeEventListener("scroll", closeStatusMenu, true);
+}
+function onStatusMenuOutside(e: MouseEvent) { if (!statusMenu?.contains(e.target as Node)) closeStatusMenu(); }
+function onStatusMenuKey(e: KeyboardEvent) { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); closeStatusMenu(); } }
+
+async function copyStatus(text: string, what: string) {
+    try {
+        await navigator.clipboard.writeText(text);
+        showToast({ text: `${what} copied`, variant: "success" });
+    } catch {
+        showToast({ text: "Could not copy", variant: "critical" });
+    }
+}
+
+// Someone else's status: copy the emoji or the text, or React / Reply (only friends have those two, like on Discord)
+function openStatusMenu(card: HTMLElement, headerSel: string, source: HTMLElement, x: number, y: number) {
+    closeStatusMenu();
+    const img = source.querySelector<HTMLImageElement>("img");
+    const text = (source.querySelector(".statusText_rmCN9_") ?? source).textContent?.trim() ?? "";
+    const customId = img?.dataset.id || img?.src.match(/\/emojis\/(\d+)/)?.[1];
+    const items: { label: string; hint?: string; line?: boolean; run(): void; }[] = [];
+    if (img) {
+        const name = (img.dataset.name || img.alt).replace(/^:|:$/g, "");
+        // a normal emoji is copied as itself, a server emoji as :name: (Discord turns it back into the emoji)
+        items.push({ label: "Copy Emoji", run: () => copyStatus(customId ? `:${name}:` : name, "Emoji") });
+        if (customId) items.push({ label: "Copy Emoji Picture Link", run: () => copyStatus(img.src.replace(/([?&]size=)\d+/, (_, p) => p + "96"), "Link") });
+    }
+    if (text) items.push({ label: "Copy Text", run: () => copyStatus(text, "Status") });
+    const buttons = card.querySelectorAll<HTMLElement>(`${headerSel} .container_rmCN9_ .popover_yDAPhH .button_yDAPhH`);
+    if (buttons[0]) items.push({ label: "React", hint: "Sends them a DM", line: true, run: () => buttons[0].click() });
+    if (buttons[1]) items.push({ label: "Reply", hint: "Sends them a DM", run: () => buttons[1].click() });
+
+    const menu = document.createElement("div");
+    menu.className = "vc-od-status-menu";
+    menu.setAttribute("role", "menu");
+    for (const it of items) {
+        if (it.line) menu.append(Object.assign(document.createElement("div"), { className: "vc-od-status-menu-line" }));
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "vc-od-status-menu-item";
+        b.setAttribute("role", "menuitem");
+        b.append(Object.assign(document.createElement("span"), { textContent: it.label }));
+        if (it.hint) b.append(Object.assign(document.createElement("small"), { textContent: it.hint }));
+        b.onclick = e => { e.stopPropagation(); closeStatusMenu(); it.run(); };
+        menu.append(b);
+    }
+    // it belongs to the card (so a click in it does not count as a click outside, which closes the card), but shows
+    // above everything, so the card's edges never cut it off
+    menu.setAttribute("popover", "manual");
+    card.append(menu);
+    (menu as any).showPopover?.();
+    menu.style.left = `${Math.max(8, Math.min(x, innerWidth - menu.offsetWidth - 8))}px`;
+    menu.style.top = `${Math.max(8, Math.min(y, innerHeight - menu.offsetHeight - 8))}px`;
+    statusMenu = menu;
+    document.addEventListener("mousedown", onStatusMenuOutside, true);
+    document.addEventListener("keydown", onStatusMenuKey, true);
+    document.addEventListener("scroll", closeStatusMenu, true);
+}
+
+// the three places with a status: the small card, the big profile, and the profile next to a DM
+const STATUS_PLACES = [
+    { card: "user-profile-modal-v2", header: ".profileHeader_s3DB6Y", place: ".profileBody_s3DB6Y > :first-child" },
+    { card: "user-profile-sidebar", header: ".header_S_xUx6", place: ".info_A7qlid > :first-child" },
+    { card: "user-profile-popout", header: ".header_NOlkhE", place: ":is(.body_NOlkhE, .body_nitlyF) > :first-child" }
+];
 function syncStatusLine() {
-    for (const card of document.querySelectorAll<HTMLElement>(".user-profile-popout, .user-profile-modal-v2")) {
-        const modal = card.classList.contains("user-profile-modal-v2");
-        const bubble = card.querySelector<HTMLElement>(modal ? ".profileHeader_s3DB6Y :is(.referenceContainer_rmCN9_, .container_rmCN9_)" : ".header_NOlkhE :is(.referenceContainer_rmCN9_, .container_rmCN9_)");
-        const place = card.querySelector<HTMLElement>(modal ? ".profileBody_s3DB6Y > :first-child" : ":is(.body_NOlkhE, .body_nitlyF) > :first-child");
+    for (const card of document.querySelectorAll<HTMLElement>(".user-profile-popout, .user-profile-modal-v2, .user-profile-sidebar")) {
+        const spot = STATUS_PLACES.find(s => card.classList.contains(s.card))!;
+        const bubble = card.querySelector<HTMLElement>(`${spot.header} :is(.referenceContainer_rmCN9_, .container_rmCN9_)`);
+        const place = card.querySelector<HTMLElement>(spot.place);
         let line = card.querySelector<HTMLElement>(".vc-od-status");
         // no status: Discord only shows a "What's on your mind?" prompt there; old Discord showed nothing,
         // so no line (and no empty space) at all
         if (!bubble || !place || bubble.querySelector(".addStatusPrompt_rmCN9_, .italicPrompt_rmCN9_")) { line?.remove(); continue; }
         // the bubble keeps more than one copy of the text inside: take only the first one
         const source = bubble.querySelector<HTMLElement>(".content_rmCN9_") ?? bubble.querySelector<HTMLElement>(".outer_rmCN9_") ?? bubble;
-        const key = source.textContent + "|" + [...source.querySelectorAll("img")].map(i => i.src).join(",");
+        const userId = cardUserId(card);
+        const own = !!userId && userId === UserStore.getCurrentUser()?.id;
+        const key = userId + "|" + source.textContent + "|" + [...source.querySelectorAll("img")].map(i => i.src).join(",");
         if (line && line.dataset.key === key && line.parentElement === place) continue;
         line?.remove();
         line = document.createElement("div");
         const onlyEmoji = !source.textContent?.trim() && !!source.querySelector("img");
-        line.className = "vc-od-status" + (onlyEmoji ? " vc-od-status-big" : "");
+        line.className = "vc-od-status" + (onlyEmoji ? " vc-od-status-big" : "") + (own ? "" : " vc-od-status-other");
         line.dataset.key = key;
         line.append(...[...source.childNodes].map(n => n.cloneNode(true)));
         for (const img of line.querySelectorAll<HTMLImageElement>("img[alt]")) if (img.alt.trim()) img.dataset.odTip = img.alt;
         // big emoji: a sharper copy of the picture (Discord loads it at 44px)
         if (onlyEmoji) for (const img of line.querySelectorAll<HTMLImageElement>("img")) img.src = img.src.replace(/([?&]size=)\d+/, (_, p) => p + "96");
-        line.onclick = () => clickRealStatus(card, modal ? ".profileHeader_s3DB6Y" : ".header_NOlkhE");
+        line.onclick = e => {
+            if (own) return void clickRealStatus(card, spot.header);
+            // selecting the text with the mouse is not a click
+            const picked = getSelection();
+            if (picked && !picked.isCollapsed && (e.currentTarget as Node).contains(picked.anchorNode)) return;
+            openStatusMenu(card, spot.header, source, e.clientX, e.clientY);
+        };
         place.append(line);
     }
 }
@@ -1408,14 +1565,7 @@ function syncUserInfoTab() {
 
 // "Message" in the ⋮ menu of the big profile (the Message icon next to Add Friend is hidden by the theme)
 function profileUserId(): string | null {
-    const card = document.querySelector(".user-profile-modal-v2") as any;
-    const key = card && Object.keys(card).find(k => k.startsWith("__reactFiber"));
-    for (let f = key ? card[key] : null, i = 0; f && i < 25; f = f.return, i++) {
-        const p = f.memoizedProps;
-        const id = p?.user?.id ?? p?.userId;
-        if (typeof id === "string") return id;
-    }
-    return null;
+    return cardUserId(document.querySelector(".user-profile-modal-v2"));
 }
 // Discord now wants { recipientIds } here: given just the id (the old way) it made a group with only you in it
 function openDM(userId: string) {
@@ -1478,6 +1628,7 @@ export default definePlugin({
         document.removeEventListener("mouseout", onTipOut);
         document.removeEventListener("mousedown", hideTip, true);
         document.removeEventListener("scroll", hideTip, true);
+        closeStatusMenu();
         tipEl?.remove();
         tipEl = null;
         observer?.disconnect();

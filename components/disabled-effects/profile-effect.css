@@ -1,0 +1,9 @@
+/**
+ * @name OldDiscordTheme - No Profile Effects
+ * @description Hides profile effects (the moving pictures over a card, like falling petals or sparkles) on every profile: the small card, the big profile and the panel next to a DM. The "Change Profile Effect" window and the Settings > Profiles preview still show them, so you can still choose one.
+ * @author badr
+ * @source https://github.com/badrHello/OldDiscordTheme
+ */
+
+/* (.container_-JS7Po is the preview card inside Discord's "Change..." windows) */
+:is(.user-profile-popout:not(.container_-JS7Po), .user-profile-modal-v2, .user-profile-sidebar, .user-profile-embed) .profileEffects_ZjcCyW { display: none !important; }
