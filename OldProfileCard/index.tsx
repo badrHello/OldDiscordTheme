@@ -708,13 +708,32 @@ function useElapsed() {
 }
 
 // Discord's own display name with its style (font, colours, effect)
-const StyledName = findComponentByCodeLazy("userName:", "displayNameStyles:", "boldFontOpacity:");
+// Discord's effect modes: 0 plain, 1 one still picture, 2 animated
+const NAME_ANIMATED = 2;
+const StyledName = findComponentByCodeLazy("userName:", "displayNameStyles:", "effectDisplayType:", "inProfile:", "boldFontOpacity:");
 
-function NameText({ user, name, styles: override }: { user: any; name: string; styles?: any; }) {
+// Discord's "which theme am I in" context. It matters for the name: Discord makes its colours readable on the
+// background, and this page is drawn outside Discord's own tree, where the default is the light theme
+// (so white names turned black and yellow).
+let ThemeContext: React.Context<any> | null = null;
+waitFor((m: any) => m?.$$typeof && m._currentValue?.disableAdaptiveTheme !== undefined && m._currentValue.theme !== undefined, (m: any) => { ThemeContext = m; });
+
+function InTheme({ context, theme, children }: { context: React.Context<any>; theme: string; children: any; }) {
+    const outer = React.useContext(context);
+    const value = React.useMemo(() => ({ ...outer, theme, key: `od-${theme}` }), [outer, theme]);
+    return <context.Provider value={value}>{children}</context.Provider>;
+}
+
+function NameText({ user, name, styles: override, light }: { user: any; name: string; styles?: any; light?: boolean; }) {
     // an unsaved style (from Discord's picker) shows first; null means "removed"
     const styles = override !== undefined ? override : user.displayNameStyles;
     if (!styles) return <>{name}</>;
-    return <ErrorBoundary noop fallback={() => <>{name}</>}><StyledName userName={name} displayNameStyles={styles} inProfile /></ErrorBoundary>;
+    const styled = <StyledName userName={name} displayNameStyles={styles} effectDisplayType={NAME_ANIMATED} loop shouldWrap inProfile />;
+    return (
+        <ErrorBoundary noop fallback={() => <>{name}</>}>
+            {ThemeContext ? <InTheme context={ThemeContext} theme={light ? "light" : "dark"}>{styled}</InTheme> : styled}
+        </ErrorBoundary>
+    );
 }
 
 // a badge with a plain tooltip (only used if Discord's own badge row can't be found)
@@ -870,7 +889,7 @@ function OldCard({ user, profile, name, pronouns, bio, color, premium, theme: th
                 )}
                 <div className="vc-od-card-inner">
                     <div className="vc-od-card-sec">
-                        <div className="vc-od-card-name"><NameText user={user} name={name || user.globalName || user.username} styles={extras?.nameStyles} /></div>
+                        <div className="vc-od-card-name"><NameText user={user} name={name || user.globalName || user.username} styles={extras?.nameStyles} light={light} /></div>
                         <div className="vc-od-card-tag">{user.username}{pronouns ? ` \u2022 ${pronouns}` : ""}</div>
                     </div>
                     {(status?.state || status?.emoji) && (

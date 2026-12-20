@@ -124,7 +124,10 @@ When you update Vencord later (`git pull`), or copy a newer version of the plugi
 
 ---
 
-## What's new (version 2.2)
+## What's new (version 2.2.1)
+- **Settings → Profiles preview:** your display name style now moves and has the right colours, the same as on your real profile.
+
+## Version 2.2
 - **Status:** clicking someone's status no longer opens the emoji picker that sends them a DM. You get a small menu to copy the emoji or the text, and React / Reply are clearly marked.
 - **Profile next to a DM:** no more empty grey pill on the banner; the status is under the name.
 - **Settings → Profiles:** new **Change Frame** button, the frame shows in the preview, and the status emoji is Discord's own (not the Windows one).

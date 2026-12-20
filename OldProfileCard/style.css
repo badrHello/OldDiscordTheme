@@ -407,6 +407,8 @@
 .vc-od-card-sec { padding-top: 12px; }
 .vc-od-card-sec-last { padding-bottom: 12px; }
 .vc-od-card-name { font-size: 20px; line-height: 24px; font-weight: 600; color: var(--od-head); word-break: break-word; }
+/* as wide as the name itself, so a gradient's colours spread over the letters and not over the empty space */
+.vc-od-card-name > div { width: fit-content; max-width: 100%; }
 .vc-od-card-tag { font-size: 14px; line-height: 18px; font-weight: 500; color: var(--od-head); }
 .vc-od-card-status-text { font-size: 14px; line-height: 18px; color: var(--od-text); word-break: break-word; }
 .vc-od-card-status-emoji { width: 20px; height: 20px; margin-right: 4px; vertical-align: -5px; object-fit: contain; cursor: default; }
